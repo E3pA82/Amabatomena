@@ -1,0 +1,32 @@
+{
+    "fr": {
+      "nav.accueil": "Accueil",
+      "nav.paroisse": "La Paroisse",
+      "nav.horaires": "Horaires",
+      "nav.sacrements": "Sacrements",
+      "nav.actualites": "Actualités",
+      "nav.galerie": "Galerie",
+      "nav.don": "Faire un don",
+      "nav.contact": "Contact"
+    },
+    "mg": {
+      "nav.accueil": "Fandraisana",
+      "nav.paroisse": "Ny Paroasy",
+      "nav.horaires": "Ora",
+      "nav.sacrements": "Sakramenta",
+      "nav.actualites": "Vaovao",
+      "nav.galerie": "Sary",
+      "nav.don": "Hanome",
+      "nav.contact": "Fifandraisana"
+    },
+    "en": {
+      "nav.accueil": "Home",
+      "nav.paroisse": "The Parish",
+      "nav.horaires": "Schedule",
+      "nav.sacrements": "Sacraments",
+      "nav.actualites": "News",
+      "nav.galerie": "Gallery",
+      "nav.don": "Donate",
+      "nav.contact": "Contact"
+    }
+  }

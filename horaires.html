@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Horaires des messes — Paroisse Saint Charles Borromée Ambatomena</title>
+    <meta name="description" content="Consultez les horaires des messes, confessions, adoration et activités de la Paroisse Saint Charles Borromée Ambatomena à Fianarantsoa." />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <style>
+        /* ============================================
+           STYLES SPÉCIFIQUES — PAGE HORAIRES
+           ============================================ */
+
+        .section-horaires-page {
+            background-color: var(--blanc);
+            padding: var(--espace-4xl) 0;
+        }
+
+        /* --- Bloc horaire --- */
+        .horaires-bloc {
+            margin-bottom: var(--espace-3xl);
+        }
+
+        .horaires-bloc-titre {
+            display: flex;
+            align-items: center;
+            gap: var(--espace-md);
+            margin-bottom: var(--espace-xl);
+            padding-bottom: var(--espace-md);
+            border-bottom: 2px solid var(--gris-bordure);
+        }
+
+        .horaires-bloc-titre-icone {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--rouge-clair);
+            color: var(--rouge-profond);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .horaires-bloc-titre h2 {
+            font-family: var(--font-titre);
+            font-size: var(--text-2xl);
+            color: var(--gris-texte);
+            margin: 0;
+        }
+
+        /* --- Lignes horaires --- */
+        .horaire-ligne {
+            display: grid;
+            grid-template-columns: 180px 1fr auto;
+            align-items: center;
+            gap: var(--espace-lg);
+            padding: var(--espace-lg) var(--espace-xl);
+            background: var(--blanc);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--rouge-profond);
+            box-shadow: var(--ombre-legere);
+            margin-bottom: var(--espace-md);
+            transition: all var(--transition-normale);
+        }
+
+        .horaire-ligne:hover {
+            transform: translateX(5px);
+            box-shadow: var(--ombre-carte);
+            border-left-color: var(--or-doux);
+        }
+
+        .horaire-jour {
+            font-weight: 700;
+            font-size: var(--text-base);
+            color: var(--rouge-profond);
+            display: flex;
+            align-items: center;
+            gap: var(--espace-sm);
+        }
+
+        .horaire-description {
+            font-size: var(--text-base);
+            color: var(--gris-texte);
+            line-height: 1.5;
+        }
+
+        .horaire-heure {
+            font-family: var(--font-titre);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--gris-texte);
+            white-space: nowrap;
+            background: var(--ivoire);
+            padding: var(--espace-xs) var(--espace-md);
+            border-radius: var(--radius-md);
+        }
+
+        /* --- Grille 2 colonnes pour certaines sections --- */
+        .horaires-deux-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--espace-3xl);
+        }
+
+        /* --- Carte info spéciale --- */
+        .info-speciale {
+            background: var(--or-pale);
+            border: 1px solid var(--or-doux);
+            border-radius: var(--radius-lg);
+            padding: var(--espace-xl);
+            display: flex;
+            gap: var(--espace-lg);
+            align-items: flex-start;
+            margin-top: var(--espace-lg);
+        }
+
+        .info-speciale-icone {
+            font-size: 1.75rem;
+            color: var(--or-doux);
+            flex-shrink: 0;
+        }
+
+        .info-speciale-texte h4 {
+            font-size: var(--text-base);
+            font-weight: 700;
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-xs);
+        }
+
+        .info-speciale-texte p {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* --- Note bas de page --- */
+        .note-horaires {
+            background: var(--rouge-clair);
+            border-left: 4px solid var(--rouge-profond);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            padding: var(--espace-lg) var(--espace-xl);
+            margin-top: var(--espace-2xl);
+            display: flex;
+            gap: var(--espace-md);
+            align-items: flex-start;
+        }
+
+        .note-horaires i {
+            color: var(--rouge-profond);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .note-horaires p {
+            font-size: var(--text-sm);
+            color: var(--rouge-profond);
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        /* --- Section secrétariat --- */
+        .section-secretariat {
+            background-color: var(--ivoire);
+            padding: var(--espace-4xl) 0;
+        }
+
+        .secretariat-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--espace-3xl);
+            align-items: start;
+        }
+
+        .secretariat-carte {
+            background: var(--blanc);
+            border-radius: var(--radius-lg);
+            padding: var(--espace-2xl);
+            box-shadow: var(--ombre-legere);
+        }
+
+        .secretariat-carte h3 {
+            font-family: var(--font-titre);
+            font-size: var(--text-2xl);
+            color: var(--rouge-profond);
+            margin-bottom: var(--espace-lg);
+            padding-bottom: var(--espace-md);
+            border-bottom: 2px solid var(--rouge-clair);
+        }
+
+        .secretariat-ligne {
+            display: flex;
+            align-items: center;
+            gap: var(--espace-md);
+            padding: var(--espace-md) 0;
+            border-bottom: 1px solid var(--gris-bordure);
+            font-size: var(--text-base);
+            color: var(--gris-texte);
+        }
+
+        .secretariat-ligne:last-child {
+            border-bottom: none;
+        }
+
+        .secretariat-ligne i {
+            color: var(--rouge-profond);
+            width: 20px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* --- Section fêtes spéciales --- */
+        .section-fetes {
+            background-color: var(--rouge-profond);
+            padding: var(--espace-4xl) 0;
+        }
+
+        .fetes-grille {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--espace-lg);
+            margin-top: var(--espace-3xl);
+        }
+
+        .fete-carte {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: var(--radius-lg);
+            padding: var(--espace-xl);
+            text-align: center;
+            transition: all var(--transition-normale);
+        }
+
+        .fete-carte:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-5px);
+        }
+
+        .fete-icone {
+            font-size: 2rem;
+            color: var(--or-clair);
+            margin-bottom: var(--espace-md);
+            display: block;
+        }
+
+        .fete-nom {
+            font-family: var(--font-titre);
+            font-size: var(--text-lg);
+            color: var(--blanc);
+            margin-bottom: var(--espace-sm);
+        }
+
+        .fete-note {
+            font-size: var(--text-sm);
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1023px) {
+            .horaires-deux-col,
+            .secretariat-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .fetes-grille {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .horaire-ligne {
+                grid-template-columns: 1fr auto;
+            }
+
+            .horaire-jour {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 639px) {
+            .horaire-ligne {
+                grid-template-columns: 1fr;
+                gap: var(--espace-sm);
+            }
+
+            .horaire-heure {
+                width: fit-content;
+            }
+
+            .fetes-grille {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="header scrolled" id="header">
+    <div class="container">
+        <div class="header-inner">
+
+            <a href="index.html" class="logo" aria-label="Paroisse Saint Charles Borromée - Accueil">
+                <span class="logo-croix" aria-hidden="true">✝</span>
+                <span class="logo-texte">
+                    <span class="logo-principal">SCB Ambatomena</span>
+                    <span class="logo-secondaire">Fianarantsoa — Madagascar</span>
+                </span>
+            </a>
+
+            <nav aria-label="Navigation principale">
+                <ul class="nav nav-desktop">
+                    <li><a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" class="nav-lien" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" class="nav-lien actif" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" class="nav-lien" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" class="nav-lien" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" class="nav-lien btn-don" data-i18n="nav.don">♥ Faire un don</a></li>
+                    <li><a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="selecteur-langue selecteur-langue-desktop" role="group" aria-label="Choisir la langue">
+                <button class="btn-langue actif" data-langue="fr">FR</button>
+                <button class="btn-langue" data-langue="mg">MG</button>
+                <button class="btn-langue" data-langue="en">EN</button>
+            </div>
+
+            <button class="menu-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">
+                <span></span><span></span><span></span>
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<!-- Menu mobile -->
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu mobile">
+    <a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a>
+    <a href="paroisse.html" class="nav-lien" data-i18n="nav.paroisse">La Paroisse</a>
+    <a href="horaires.html" class="nav-lien" data-i18n="nav.horaires">Horaires</a>
+    <a href="sacrements.html" class="nav-lien" data-i18n="nav.sacrements">Sacrements</a>
+    <a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a>
+    <a href="galerie.html" class="nav-lien" data-i18n="nav.galerie">Galerie</a>
+    <a href="don.html" class="nav-lien" data-i18n="nav.don">Faire un don</a>
+    <a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a>
+    <div class="menu-mobile-langue" role="group" aria-label="Choisir la langue">
+        <button class="btn-langue actif" data-langue="fr">FR</button>
+        <button class="btn-langue" data-langue="mg">MG</button>
+        <button class="btn-langue" data-langue="en">EN</button>
+    </div>
+</nav>
+
+<main id="contenu-principal">
+
+    <!-- Bannière -->
+    <section class="banniere-page" aria-label="Bannière Horaires">
+        <img
+            class="banniere-image"
+            src="https://placehold.co/1920x600/8B1E1E/FAF7F0?text=Horaires"
+            alt="Horaires de la paroisse"
+            loading="eager"
+        />
+        <div class="banniere-overlay" aria-hidden="true"></div>
+        <div class="banniere-contenu">
+            <span class="croix-deco" aria-hidden="true">✝</span>
+            <h1 class="banniere-titre" data-i18n="horaires.page.titre">Horaires</h1>
+            <nav class="fil-ariane" aria-label="Fil d'Ariane">
+                <a href="index.html" data-i18n="nav.accueil">Accueil</a>
+                <span aria-hidden="true">›</span>
+                <span data-i18n="nav.horaires">Horaires</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ==================
+         HORAIRES PRINCIPAUX
+         ================== -->
+    <section class="section-horaires-page" aria-labelledby="titre-horaires-page">
+        <div class="container">
+
+            <span class="croix-deco fade-in" aria-hidden="true">✝</span>
+            <h2
+                class="section-titre fade-in"
+                id="titre-horaires-page"
+                data-i18n="horaires.page.titre"
+            >
+                Horaires
+            </h2>
+            <p
+                class="section-sous-titre fade-in"
+                data-i18n="horaires.page.sous.titre"
+            >
+                Toutes les célébrations et activités de la paroisse
+            </p>
+
+            <!-- Grille 2 colonnes -->
+            <div class="horaires-deux-col" style="margin-top:var(--espace-3xl);">
+
+                <!-- Colonne gauche -->
+                <div>
+
+                    <!-- Messes dominicales -->
+                    <div class="horaires-bloc fade-in delai-1">
+                        <div class="horaires-bloc-titre">
+                            <div class="horaires-bloc-titre-icone" aria-hidden="true">
+                                <i class="fas fa-church"></i>
+                            </div>
+                            <h2 data-i18n="horaires.dom">Messes du dimanche</h2>
+                        </div>
+
+                        <div class="horaire-ligne" role="row">
+                            <div class="horaire-jour">
+                                <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                                Dimanche
+                            </div>
+                            <div class="horaire-description">
+                                Messe en langue malagasy
+                            </div>
+                            <div class="horaire-heure">07h00</div>
+                        </div>
+
+                        <div class="horaire-ligne" role="row">
+                            <div class="horaire-jour">
+                                <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                                Dimanche
+                            </div>
+                            <div class="horaire-description">
+                                Messe principale (française/malagasy)
+                            </div>
+                            <div class="horaire-heure">09h30</div>
+                        </div>
+
+                        <div class="horaire-ligne" role="row">
+                            <div class="horaire-jour">
+                                <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                                Dimanche
+                            </div>
+                            <div class="horaire-description">
+                                Messe du soir
+                            </div>
+                            <div class="horaire-heure">16h00</div>
+                        </div>
+                    </div>
+
+                    <!-- Messes en semaine -->
+                    <div class="horaires-bloc fade-in delai-2">
+                        <div class="horaires-bloc-titre">
+                            <div class="horaires-bloc-titre-icone" aria-hidden="true">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h2 data-i18n="horaires.sem">Messes en semaine</h2>
+                        </div>
+
+                        <div class="horaire-ligne" role="row">
+                            <div class="horaire-jour">
+                                <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                                Lundi — Vendredi
+                            </div>
+                            <div class="horaire-description">
+                                Messe quotidienne matinale
+                            </div>
+                            <div class="horaire-heure">06h30</div>
+                        </div>
+
+                        <div class="horaire-ligne" role="row">
+                            <div class="horaire-jour">
+                                <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                                Samedi
+                            </div>
+                            <div class="horaire-description">
+                                Messe du samedi matin
+                            </div>
+                            <div class="horaire-heure">07h00</div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Colonne droite -->
+                <div>
+
+                    <!-- Chapelet -->
+                    <div class="horaires-bloc fade-in delai-2">
+                        <div class="horaires-bloc-titre">
+                            <div class="horaires-bloc-titre-icone" aria-hidden="true">
+                                <i class="fas fa-circle-notch"></i>
+                            </div>
+                            <h2 data-i18n="horaires.chap">Chapelet</h2>
+                        </div>
+
+                        <div class="horaire-ligne" role="row">
+                            <div class="horaire-jour">
+                                <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                                Tous les jours
+                            </div>
+                            <div class="horaire-description">
+                                Chapelet communautaire
+                            </div>
+                            <div class="horaire-heure">05h30</div>
+                        </div>
+                    </div>
+
+                    <!-- Confessions -->
+                    <div class="horaires-bloc fade-in delai-3">
+                        <div class="horaires-bloc-titre">
+                            <div class="horaires-bloc-titre-icone" aria-hidden="true">
+                                <i class="fas fa-hands-praying"></i>
+                            </div>
+                            <h2 data-i18n="horaires.conf">Confessions</h2>
+                        </div>
+
+                        <div class="horaire-ligne" role="row">
+                            <div class="horaire-jour">
+                                <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                                Samedi
+                            </div>
+                            <div class="horaire-description">
+                                Sacrement de la Réconciliation
+                            </div>
+                            <div class="horaire-heure">15h — 17h</div>
+                        </div>
+
+                        <div class="horaire-ligne" role="row">
+                            <div class="horaire-jour">
+                                <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                                Sur demande
+                            </div>
+                            <div class="horaire-description">
+                                Contacter le secrétariat
+                            </div>
+                            <div class="horaire-heure">À définir</div>
+                        </div>
+                    </div>
+
+                    <!-- Adoration -->
+                    <div class="horaires-bloc fade-in delai-4">
+                        <div class="horaires-bloc-titre">
+                            <div class="horaires-bloc-titre-icone" aria-hidden="true">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <h2 data-i18n="horaires.adora">Adoration eucharistique</h2>
+                        </div>
+
+                        <div class="horaire-ligne" role="row">
+                            <div class="horaire-jour">
+                                <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                                Jeudi
+                            </div>
+                            <div class="horaire-description">
+                                Adoration du Saint-Sacrement
+                            </div>
+                            <div class="horaire-heure">17h — 18h</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Info spéciale -->
+            <div class="info-speciale fade-in">
+                <i class="fas fa-star info-speciale-icone" aria-hidden="true"></i>
+                <div class="info-speciale-texte">
+                    <h4 data-i18n="horaires.spec">Horaires spéciaux</h4>
+                    <p data-i18n="horaires.spec.texte">
+                        Des horaires spéciaux sont prévus pendant les grandes
+                        fêtes liturgiques (Noël, Pâques, Pentecôte).
+                        Consultez les actualités pour les informations détaillées.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Note -->
+            <div class="note-horaires fade-in">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                <p data-i18n="horaires.note">
+                    Les horaires peuvent être modifiés selon les événements.
+                    Consultez nos actualités ou contactez-nous pour confirmation.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================
+         SECRÉTARIAT
+         ================== -->
+    <section class="section-secretariat" aria-labelledby="titre-secretariat">
+        <div class="container">
+
+            <span class="croix-deco fade-in" aria-hidden="true">✝</span>
+            <h2
+                class="section-titre fade-in"
+                id="titre-secretariat"
+                data-i18n="horaires.sec"
+            >
+                Secrétariat paroissial
+            </h2>
+
+            <div class="secretariat-inner" style="margin-top:var(--espace-3xl);">
+
+                <!-- Horaires secrétariat -->
+                <div class="secretariat-carte fade-in-left">
+                    <h3>
+                        <i class="fas fa-door-open" aria-hidden="true"></i>
+                        Heures d'ouverture
+                    </h3>
+
+                    <div class="secretariat-ligne">
+                        <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                        <span>
+                            <strong>Lundi — Vendredi</strong><br/>
+                            08h00 — 12h00
+                        </span>
+                    </div>
+
+                    <div class="secretariat-ligne">
+                        <i class="fas fa-calendar-day" aria-hidden="true"></i>
+                        <span>
+                            <strong>Samedi</strong><br/>
+                            08h00 — 11h00
+                        </span>
+                    </div>
+
+                    <div class="secretariat-ligne">
+                        <i class="fas fa-calendar-times" aria-hidden="true"></i>
+                        <span>
+                            <strong>Dimanche et jours fériés</strong><br/>
+                            Fermé
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Contact secrétariat -->
+                <div class="secretariat-carte fade-in-right">
+                    <h3>
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        Nous contacter
+                    </h3>
+
+                    <div class="secretariat-ligne">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <a href="tel:+261XXXXXXXXX" style="color:var(--gris-texte);text-decoration:none;">
+                            +261 XX XX XXX XX
+                        </a>
+                    </div>
+
+                    <div class="secretariat-ligne">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <a href="https://wa.me/261XXXXXXXXX" target="_blank" rel="noopener noreferrer" style="color:var(--gris-texte);text-decoration:none;">
+                            WhatsApp : +261 XX XX XXX XX
+                        </a>
+                    </div>
+
+                    <div class="secretariat-ligne">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:contact@saintcharlesambatomena.org" style="color:var(--gris-texte);text-decoration:none;font-size:0.9rem;">
+                            contact@saintcharlesambatomena.org
+                        </a>
+                    </div>
+
+                    <div style="margin-top:var(--espace-lg);">
+                        <a href="contact.html" class="btn btn-primaire btn-sm">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            Nous écrire
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         FÊTES SPÉCIALES
+         ================== -->
+    <section class="section-fetes" aria-labelledby="titre-fetes">
+        <div class="container">
+
+            <span class="croix-deco fade-in" style="color:var(--or-clair);" aria-hidden="true">✝</span>
+            <h2
+                class="section-titre clair fade-in"
+                id="titre-fetes"
+            >
+                Grandes fêtes liturgiques
+            </h2>
+            <p class="section-sous-titre clair fade-in">
+                Des horaires spéciaux sont prévus pour ces occasions
+            </p>
+
+            <div class="fetes-grille">
+
+                <div class="fete-carte fade-in delai-1">
+                    <span class="fete-icone" aria-hidden="true">⭐</span>
+                    <h3 class="fete-nom">Noël</h3>
+                    <p class="fete-note">
+                        Messe de minuit et messes de la Nativité.
+                        Programme publié en décembre.
+                    </p>
+                </div>
+
+                <div class="fete-carte fade-in delai-2">
+                    <span class="fete-icone" aria-hidden="true">✝</span>
+                    <h3 class="fete-nom">Semaine Sainte</h3>
+                    <p class="fete-note">
+                        Rameaux, Jeudi Saint, Vendredi Saint,
+                        Veillée Pascale. Programme publié en mars/avril.
+                    </p>
+                </div>
+
+                <div class="fete-carte fade-in delai-3">
+                    <span class="fete-icone" aria-hidden="true">🕊️</span>
+                    <h3 class="fete-nom">Pentecôte</h3>
+                    <p class="fete-note">
+                        Célébration solennelle de la venue
+                        de l'Esprit Saint. Programme spécial.
+                    </p>
+                </div>
+
+                <div class="fete-carte fade-in delai-4">
+                    <span class="fete-icone" aria-hidden="true">🌟</span>
+                    <h3 class="fete-nom">Assomption — 15 Août</h3>
+                    <p class="fete-note">
+                        Grande fête paroissiale. Messes solennelles,
+                        procession et célébrations communautaires.
+                    </p>
+                </div>
+
+            </div>
+
+            <div style="text-align:center;margin-top:var(--espace-2xl);">
+                <a href="actualites.html" class="btn btn-or">
+                    <i class="fas fa-newspaper" aria-hidden="true"></i>
+                    <span data-i18n="actualites.btn">Voir les actualités</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grille">
+
+            <div>
+                <div class="footer-logo">
+                    <a href="index.html" class="logo" aria-label="Accueil">
+                        <span class="logo-croix" style="color:var(--or-clair);" aria-hidden="true">✝</span>
+                        <span class="logo-texte">
+                            <span class="logo-principal" style="color:var(--blanc);">SCB Ambatomena</span>
+                            <span class="logo-secondaire" style="color:rgba(255,255,255,0.6);">Fianarantsoa — Madagascar</span>
+                        </span>
+                    </a>
+                </div>
+                <p class="footer-description" data-i18n="footer.description">
+                    Communauté catholique au cœur de Fianarantsoa,
+                    unie dans la prière, la charité et l'annonce de l'Évangile.
+                </p>
+                <div class="footer-reseaux" style="margin-top:1.5rem;">
+                    <a href="#" class="footer-reseau-btn" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="#" class="footer-reseau-btn" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/261XXXXXXXXX" class="footer-reseau-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.nav.titre">Navigation</h3>
+                <ul class="footer-nav">
+                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" data-i18n="nav.don">Faire un don</a></li>
+                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.horaires.titre">Horaires</h3>
+                <div class="footer-horaires">
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.dom">Dimanche</span>
+                        <span>07h00 — 09h30 — 16h00</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.sem">Semaine</span>
+                        <span>06h30 (Lun—Ven) — 07h00 (Sam)</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.conf">Confessions</span>
+                        <span>Samedi 15h00 — 17h00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.contact.titre">Contact</h3>
+                <div class="footer-info">
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <a href="tel:+261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;">+261 XX XX XXX XX</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <a href="https://wa.me/261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;" target="_blank" rel="noopener noreferrer">+261 XX XX XXX XX</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:contact@saintcharlesambatomena.org" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.8rem;">contact@saintcharlesambatomena.org</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bas">
+            <p class="footer-copyright" data-i18n="footer.droits">
+                © 2025 Paroisse Saint Charles Borromée Ambatomena — Tous droits réservés
+            </p>
+            <ul class="footer-liens-legaux">
+                <li><a href="mentions-legales.html" data-i18n="footer.mentions">Mentions légales</a></li>
+                <li><a href="confidentialite.html" data-i18n="footer.confidentialite">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+
+<script src="js/lang.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+
+</body>
+</html>

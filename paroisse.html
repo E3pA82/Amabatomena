@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO -->
+    <title>La Paroisse — Saint Charles Borromée Ambatomena, Fianarantsoa</title>
+    <meta name="description" content="Découvrez la Paroisse Saint Charles Borromée Ambatomena : son histoire, sa mission pastorale, sa vie communautaire et son appartenance au Diocèse de Fianarantsoa." />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <style>
+        /* ============================================
+           STYLES SPÉCIFIQUES — PAGE PAROISSE
+           ============================================ */
+
+        /* --- Présentation générale --- */
+        .section-presentation {
+            background-color: var(--blanc);
+            padding: var(--espace-4xl) 0;
+        }
+
+        .presentation-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--espace-3xl);
+            align-items: center;
+        }
+
+        .presentation-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--ombre-forte);
+            position: relative;
+        }
+
+        .presentation-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .presentation-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .presentation-image-badge {
+            position: absolute;
+            bottom: var(--espace-lg);
+            left: var(--espace-lg);
+            background: var(--rouge-profond);
+            color: var(--blanc);
+            padding: var(--espace-sm) var(--espace-lg);
+            border-radius: var(--radius-md);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--espace-sm);
+        }
+
+        .presentation-texte {
+            display: flex;
+            flex-direction: column;
+            gap: var(--espace-lg);
+        }
+
+        .presentation-texte p {
+            font-size: var(--text-lg);
+            line-height: 1.9;
+            color: var(--gris-texte);
+        }
+
+        .presentation-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--espace-md);
+            margin-top: var(--espace-lg);
+            padding-top: var(--espace-lg);
+            border-top: 1px solid var(--gris-bordure);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-nombre {
+            font-family: var(--font-titre);
+            font-size: var(--text-4xl);
+            font-weight: 700;
+            color: var(--rouge-profond);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            margin-top: var(--espace-xs);
+        }
+
+        /* --- Histoire --- */
+        .section-histoire {
+            background-color: var(--ivoire);
+            padding: var(--espace-4xl) 0;
+        }
+
+        .timeline {
+            position: relative;
+            margin-top: var(--espace-3xl);
+            padding-left: var(--espace-2xl);
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(
+                to bottom,
+                var(--rouge-profond),
+                var(--or-doux)
+            );
+            border-radius: var(--radius-full);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--espace-2xl);
+            padding-left: var(--espace-xl);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-1 * var(--espace-2xl) - 6px);
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--rouge-profond);
+            border: 3px solid var(--blanc);
+            box-shadow: 0 0 0 3px var(--rouge-profond);
+        }
+
+        .timeline-annee {
+            font-family: var(--font-titre);
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--rouge-profond);
+            margin-bottom: var(--espace-xs);
+        }
+
+        .timeline-titre {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-sm);
+        }
+
+        .timeline-texte {
+            font-size: var(--text-base);
+            color: var(--gris-clair);
+            line-height: 1.8;
+        }
+
+        /* --- Diocèse --- */
+        .section-diocese {
+            background-color: var(--blanc);
+            padding: var(--espace-4xl) 0;
+        }
+
+        .diocese-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--espace-3xl);
+            align-items: center;
+        }
+
+        .diocese-texte p {
+            font-size: var(--text-lg);
+            line-height: 1.9;
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-lg);
+        }
+
+        .diocese-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--ombre-forte);
+        }
+
+        .diocese-image img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- Mot du Père détaillé --- */
+        .section-pere-detail {
+            background: linear-gradient(
+                135deg,
+                var(--rouge-profond) 0%,
+                var(--rouge-liturgique) 100%
+            );
+            padding: var(--espace-4xl) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-pere-detail::before {
+            content: '✝';
+            position: absolute;
+            font-size: 25rem;
+            color: rgba(255,255,255,0.03);
+            right: -5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-family: var(--font-titre);
+            pointer-events: none;
+        }
+
+        .pere-detail-inner {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: var(--espace-3xl);
+            align-items: start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pere-detail-photo {
+            text-align: center;
+        }
+
+        .pere-detail-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.1);
+            font-size: 4rem;
+            color: rgba(255,255,255,0.6);
+            margin: 0 auto var(--espace-md);
+        }
+
+        .pere-detail-nom {
+            font-family: var(--font-titre);
+            font-size: var(--text-xl);
+            color: var(--or-clair);
+            margin-bottom: var(--espace-xs);
+        }
+
+        .pere-detail-fonction {
+            font-size: var(--text-sm);
+            color: rgba(255,255,255,0.7);
+            font-style: italic;
+        }
+
+        .pere-detail-texte {
+            color: var(--blanc);
+        }
+
+        .pere-detail-texte .section-titre {
+            color: var(--blanc);
+            text-align: left;
+        }
+
+        .pere-detail-texte .section-titre::after {
+            margin-left: 0;
+            background: linear-gradient(
+                to right,
+                var(--or-clair),
+                var(--or-doux)
+            );
+        }
+
+        .pere-detail-citation {
+            font-family: var(--font-accent);
+            font-size: var(--text-xl);
+            font-style: italic;
+            color: rgba(255,255,255,0.92);
+            line-height: 1.9;
+            margin: var(--espace-xl) 0;
+            padding-left: var(--espace-xl);
+            border-left: 3px solid var(--or-doux);
+        }
+
+        .pere-detail-signature {
+            font-family: var(--font-titre);
+            font-size: var(--text-2xl);
+            color: var(--or-clair);
+            font-style: italic;
+        }
+
+        /* --- Vie communautaire --- */
+        .section-vie {
+            background-color: var(--ivoire);
+            padding: var(--espace-4xl) 0;
+        }
+
+        .vie-grille {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--espace-xl);
+            margin-top: var(--espace-3xl);
+        }
+
+        .vie-carte {
+            background: var(--blanc);
+            border-radius: var(--radius-lg);
+            padding: var(--espace-xl);
+            text-align: center;
+            box-shadow: var(--ombre-legere);
+            transition: all var(--transition-normale);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vie-carte::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(
+                to right,
+                var(--rouge-profond),
+                var(--or-doux)
+            );
+        }
+
+        .vie-carte:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--ombre-forte);
+        }
+
+        .vie-icone {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--rouge-clair);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--espace-lg);
+            font-size: 1.75rem;
+            color: var(--rouge-profond);
+            transition: all var(--transition-normale);
+        }
+
+        .vie-carte:hover .vie-icone {
+            background: var(--rouge-profond);
+            color: var(--blanc);
+            transform: scale(1.1);
+        }
+
+        .vie-titre {
+            font-family: var(--font-titre);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-sm);
+        }
+
+        .vie-texte {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            line-height: 1.8;
+        }
+
+        /* --- Mission pastorale --- */
+        .section-mission {
+            background-color: var(--blanc);
+            padding: var(--espace-4xl) 0;
+        }
+
+        .mission-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--espace-3xl);
+            align-items: start;
+        }
+
+        .mission-liste {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--espace-md);
+        }
+
+        .mission-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--espace-md);
+            padding: var(--espace-lg);
+            background: var(--ivoire);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-normale);
+        }
+
+        .mission-item:hover {
+            background: var(--rouge-clair);
+            transform: translateX(5px);
+        }
+
+        .mission-item-icone {
+            color: var(--rouge-profond);
+            font-size: var(--text-xl);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .mission-item-texte h4 {
+            font-size: var(--text-base);
+            font-weight: 700;
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-xs);
+        }
+
+        .mission-item-texte p {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .mission-citation {
+            background: var(--rouge-profond);
+            border-radius: var(--radius-lg);
+            padding: var(--espace-2xl);
+            color: var(--blanc);
+            display: flex;
+            flex-direction: column;
+            gap: var(--espace-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-citation::before {
+            content: '"';
+            font-family: var(--font-titre);
+            font-size: 12rem;
+            color: rgba(255,255,255,0.06);
+            position: absolute;
+            top: -2rem;
+            left: 1rem;
+            line-height: 1;
+        }
+
+        .mission-citation-texte {
+            font-family: var(--font-accent);
+            font-size: var(--text-xl);
+            font-style: italic;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mission-citation-ref {
+            font-size: var(--text-sm);
+            color: var(--or-clair);
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- CTA final --- */
+        .section-cta-paroisse {
+            background-color: var(--ivoire);
+            padding: var(--espace-3xl) 0;
+            text-align: center;
+        }
+
+        .cta-boutons {
+            display: flex;
+            gap: var(--espace-md);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: var(--espace-xl);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1023px) {
+            .presentation-inner,
+            .diocese-inner,
+            .mission-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .pere-detail-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .pere-detail-citation {
+                text-align: left;
+            }
+
+            .vie-grille {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .presentation-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 639px) {
+            .vie-grille {
+                grid-template-columns: 1fr;
+            }
+
+            .presentation-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stat-nombre {
+                font-size: var(--text-3xl);
+            }
+
+            .timeline {
+                padding-left: var(--espace-xl);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ============================================
+     HEADER
+     ============================================ -->
+<header class="header scrolled" id="header">
+    <div class="container">
+        <div class="header-inner">
+
+            <a href="index.html" class="logo" aria-label="Paroisse Saint Charles Borromée - Accueil">
+                <span class="logo-croix" aria-hidden="true">✝</span>
+                <span class="logo-texte">
+                    <span class="logo-principal">SCB Ambatomena</span>
+                    <span class="logo-secondaire">Fianarantsoa — Madagascar</span>
+                </span>
+            </a>
+
+            <nav aria-label="Navigation principale">
+                <ul class="nav nav-desktop">
+                    <li><a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" class="nav-lien actif" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" class="nav-lien" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" class="nav-lien" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" class="nav-lien" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" class="nav-lien btn-don" data-i18n="nav.don">♥ Faire un don</a></li>
+                    <li><a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="selecteur-langue selecteur-langue-desktop" role="group" aria-label="Choisir la langue">
+                <button class="btn-langue actif" data-langue="fr">FR</button>
+                <button class="btn-langue" data-langue="mg">MG</button>
+                <button class="btn-langue" data-langue="en">EN</button>
+            </div>
+
+            <button class="menu-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<!-- Menu mobile -->
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu mobile">
+    <a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a>
+    <a href="paroisse.html" class="nav-lien" data-i18n="nav.paroisse">La Paroisse</a>
+    <a href="horaires.html" class="nav-lien" data-i18n="nav.horaires">Horaires</a>
+    <a href="sacrements.html" class="nav-lien" data-i18n="nav.sacrements">Sacrements</a>
+    <a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a>
+    <a href="galerie.html" class="nav-lien" data-i18n="nav.galerie">Galerie</a>
+    <a href="don.html" class="nav-lien" data-i18n="nav.don">Faire un don</a>
+    <a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a>
+    <div class="menu-mobile-langue" role="group" aria-label="Choisir la langue">
+        <button class="btn-langue actif" data-langue="fr">FR</button>
+        <button class="btn-langue" data-langue="mg">MG</button>
+        <button class="btn-langue" data-langue="en">EN</button>
+    </div>
+</nav>
+
+<!-- ============================================
+     MAIN
+     ============================================ -->
+<main id="contenu-principal">
+
+    <!-- Bannière -->
+    <section class="banniere-page" aria-label="Bannière La Paroisse">
+        <img
+            class="banniere-image"
+            src="https://placehold.co/1920x600/8B1E1E/FAF7F0?text=La+Paroisse"
+            alt="La Paroisse Saint Charles Borromée"
+            loading="eager"
+        />
+        <div class="banniere-overlay" aria-hidden="true"></div>
+        <div class="banniere-contenu">
+            <span class="croix-deco" aria-hidden="true">✝</span>
+            <h1 class="banniere-titre" data-i18n="paroisse.titre">La Paroisse</h1>
+            <nav class="fil-ariane" aria-label="Fil d'Ariane">
+                <a href="index.html" data-i18n="nav.accueil">Accueil</a>
+                <span aria-hidden="true">›</span>
+                <span data-i18n="nav.paroisse">La Paroisse</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ==================
+         PRÉSENTATION
+         ================== -->
+    <section class="section-presentation" aria-labelledby="titre-presentation">
+        <div class="container">
+            <div class="presentation-inner">
+
+                <!-- Image -->
+                <div class="presentation-image fade-in-left">
+                    <img
+                        src="https://placehold.co/800x450/8B1E1E/FAF7F0?text=Église+SCB+Ambatomena"
+                        alt="Église de la Paroisse Saint Charles Borromée Ambatomena"
+                        loading="lazy"
+                    />
+                    <div class="presentation-image-badge">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        Ambatomena, Fianarantsoa
+                    </div>
+                </div>
+
+                <!-- Texte -->
+                <div class="presentation-texte fade-in-right">
+                    <span class="croix-deco" style="text-align:left;margin-left:0;" aria-hidden="true">✝</span>
+                    <h2
+                        class="section-titre"
+                        id="titre-presentation"
+                        style="text-align:left;"
+                        data-i18n="paroisse.presentation.titre"
+                    >
+                        Notre communauté
+                    </h2>
+                    <div style="width:60px;height:3px;background:linear-gradient(to right,var(--rouge-profond),var(--or-doux));margin:1rem 0 1.5rem;border-radius:999px;" aria-hidden="true"></div>
+
+                    <p data-i18n="paroisse.presentation.texte">
+                        La Paroisse Saint Charles Borromée Ambatomena est une
+                        communauté catholique du diocèse de Fianarantsoa. Elle
+                        rassemble les fidèles autour de la célébration de
+                        l'Eucharistie, de la prière, des sacrements, de la
+                        formation chrétienne et du service des frères et sœurs.
+                    </p>
+
+                    <p>
+                        Enracinée dans le quartier d'Ambatomena, au cœur de la
+                        ville de Fianarantsoa, notre paroisse est un lieu de
+                        rencontre, de prière et de fraternité ouverte à tous.
+                    </p>
+
+                    <!-- Stats -->
+                    <div class="presentation-stats">
+                        <div class="stat-item">
+                            <span
+                                class="stat-nombre"
+                                data-compteur="3"
+                                data-duree="1500"
+                            >3</span>
+                            <p class="stat-label">Messes le dimanche</p>
+                        </div>
+                        <div class="stat-item">
+                            <span
+                                class="stat-nombre"
+                                data-compteur="7"
+                                data-duree="1500"
+                            >7</span>
+                            <p class="stat-label">Jours de célébration</p>
+                        </div>
+                        <div class="stat-item">
+                            <span
+                                class="stat-nombre"
+                                data-compteur="1"
+                                data-duree="1500"
+                            >1</span>
+                            <p class="stat-label">Diocèse de Fianarantsoa</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         HISTOIRE
+         ================== -->
+    <section class="section-histoire" aria-labelledby="titre-histoire">
+        <div class="container">
+
+            <span class="croix-deco fade-in" aria-hidden="true">✝</span>
+            <h2
+                class="section-titre fade-in"
+                id="titre-histoire"
+                data-i18n="paroisse.histoire.titre"
+            >
+                Notre histoire
+            </h2>
+            <p class="section-sous-titre fade-in">
+                Les grandes étapes de notre communauté paroissiale
+            </p>
+
+            <div class="timeline">
+
+                <div class="timeline-item fade-in delai-1">
+                    <p class="timeline-annee">Fondation</p>
+                    <h3 class="timeline-titre">Création de la paroisse</h3>
+                    <p class="timeline-texte">
+                        La Paroisse Saint Charles Borromée Ambatomena est fondée
+                        au cœur du quartier d'Ambatomena à Fianarantsoa,
+                        au sein du Diocèse de Fianarantsoa.
+                        Elle accueille dès ses débuts une communauté de fidèles
+                        fervents et engagés.
+                    </p>
+                </div>
+
+                <div class="timeline-item fade-in delai-2">
+                    <p class="timeline-annee">Développement</p>
+                    <h3 class="timeline-titre">Croissance de la communauté</h3>
+                    <p class="timeline-texte">
+                        La paroisse connaît une belle croissance.
+                        Les groupes paroissiaux se structurent :
+                        catéchèse, aumônerie des jeunes, action caritative,
+                        groupes de prière et chorales liturgiques.
+                    </p>
+                </div>
+
+                <div class="timeline-item fade-in delai-3">
+                    <p class="timeline-annee">Aujourd'hui</p>
+                    <h3 class="timeline-titre">Une paroisse vivante et missionnaire</h3>
+                    <p class="timeline-texte">
+                        Aujourd'hui, la Paroisse Saint Charles Borromée
+                        Ambatomena est une communauté dynamique et missionnaire,
+                        ancrée dans son quartier, ouverte sur le monde
+                        et portée par la foi de ses fidèles.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         DIOCÈSE
+         ================== -->
+    <section class="section-diocese" aria-labelledby="titre-diocese">
+        <div class="container">
+            <div class="diocese-inner">
+
+                <!-- Texte -->
+                <div class="fade-in-left">
+                    <span class="croix-deco" style="text-align:left;margin-left:0;" aria-hidden="true">✝</span>
+                    <h2
+                        class="section-titre"
+                        id="titre-diocese"
+                        style="text-align:left;"
+                        data-i18n="paroisse.diocese.titre"
+                    >
+                        Diocèse de Fianarantsoa
+                    </h2>
+                    <div style="width:60px;height:3px;background:linear-gradient(to right,var(--rouge-profond),var(--or-doux));margin:1rem 0 1.5rem;border-radius:999px;" aria-hidden="true"></div>
+
+                    <p class="diocese-texte">
+                        La Paroisse Saint Charles Borromée Ambatomena fait partie
+                        du <strong>Diocèse de Fianarantsoa</strong>, l'un des
+                        diocèses catholiques de Madagascar.
+                        Le diocèse couvre la région des Hautes Terres du Sud
+                        et rassemble de nombreuses paroisses et communautés
+                        chrétiennes.
+                    </p>
+
+                    <p class="diocese-texte">
+                        Sous la direction de l'Évêque du Diocèse de Fianarantsoa,
+                        notre paroisse s'inscrit pleinement dans la mission
+                        évangélisatrice de l'Église catholique à Madagascar
+                        et dans le monde.
+                    </p>
+
+                    <a
+                        href="contact.html"
+                        class="btn btn-contour"
+                        style="margin-top:var(--espace-lg);"
+                    >
+                        <i class="fas fa-info-circle" aria-hidden="true"></i>
+                        En savoir plus
+                    </a>
+                </div>
+
+                <!-- Image -->
+                <div class="diocese-image fade-in-right">
+                    <img
+                        src="https://placehold.co/800x380/D6A84F/FAF7F0?text=Diocèse+de+Fianarantsoa"
+                        alt="Diocèse de Fianarantsoa"
+                        loading="lazy"
+                    />
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         MOT DU PÈRE
+         ================== -->
+    <section class="section-pere-detail" aria-labelledby="titre-pere-detail">
+        <div class="container">
+            <div class="pere-detail-inner">
+
+                <!-- Photo -->
+                <div class="pere-detail-photo fade-in-left">
+                    <div class="pere-detail-avatar" role="img" aria-label="Photo du Père">
+                        <i class="fas fa-user-tie" aria-hidden="true"></i>
+                    </div>
+                    <p class="pere-detail-nom" data-i18n="pere.nom">
+                        Père [Nom à compléter]
+                    </p>
+                    <p class="pere-detail-fonction" data-i18n="pere.fonction">
+                        Curé de la Paroisse Saint Charles Borromée
+                    </p>
+                </div>
+
+                <!-- Texte -->
+                <div class="pere-detail-texte fade-in-right">
+                    <h2
+                        class="section-titre"
+                        id="titre-pere-detail"
+                        data-i18n="pere.titre"
+                    >
+                        Mot du Père
+                    </h2>
+
+                    <p class="pere-detail-citation">
+                        Bienvenue dans notre communauté paroissiale.
+                        Que votre visite ici soit un moment de grâce
+                        et de rencontre avec le Seigneur. Notre porte
+                        est ouverte à tous, quelles que soient vos situations
+                        ou vos questions. Venez prier avec nous, partager
+                        notre foi et trouver ici un foyer spirituel.
+                    </p>
+
+                    <p style="color:rgba(255,255,255,0.8);font-size:var(--text-base);line-height:1.8;margin-bottom:var(--espace-lg);">
+                        Notre paroisse est une famille. Chacun y a sa place,
+                        chacun y est le bienvenu. Ensemble, nous marchons
+                        vers Dieu dans la joie et la fraternité.
+                    </p>
+
+                    <p class="pere-detail-signature">
+                        — Père [Nom à compléter]
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         VIE COMMUNAUTAIRE
+         ================== -->
+    <section class="section-vie" aria-labelledby="titre-vie">
+        <div class="container">
+
+            <span class="croix-deco fade-in" aria-hidden="true">✝</span>
+            <h2
+                class="section-titre fade-in"
+                id="titre-vie"
+                data-i18n="paroisse.vie.titre"
+            >
+                Vie communautaire
+            </h2>
+            <p class="section-sous-titre fade-in">
+                Les piliers de notre communauté paroissiale
+            </p>
+
+            <div class="vie-grille">
+
+                <div class="vie-carte fade-in delai-1">
+                    <div class="vie-icone" aria-hidden="true">
+                        <i class="fas fa-hands-praying"></i>
+                    </div>
+                    <h3 class="vie-titre" data-i18n="vie.priere">Prière</h3>
+                    <p class="vie-texte" data-i18n="vie.priere.texte">
+                        La prière est au cœur de notre communauté,
+                        dans la célébration quotidienne et l'adoration.
+                    </p>
+                </div>
+
+                <div class="vie-carte fade-in delai-2">
+                    <div class="vie-icone" aria-hidden="true">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="vie-titre" data-i18n="vie.catechese">Catéchèse</h3>
+                    <p class="vie-texte" data-i18n="vie.catechese.texte">
+                        Formation chrétienne pour les enfants, les jeunes
+                        et les adultes tout au long de l'année.
+                    </p>
+                </div>
+
+                <div class="vie-carte fade-in delai-3">
+                    <div class="vie-icone" aria-hidden="true">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="vie-titre" data-i18n="vie.jeunesse">Jeunesse</h3>
+                    <p class="vie-texte" data-i18n="vie.jeunesse.texte">
+                        Un espace vivant pour les jeunes de la paroisse :
+                        aumônerie, rencontres, retraites.
+                    </p>
+                </div>
+
+                <div class="vie-carte fade-in delai-4">
+                    <div class="vie-icone" aria-hidden="true">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="vie-titre" data-i18n="vie.charite">Charité</h3>
+                    <p class="vie-texte" data-i18n="vie.charite.texte">
+                        Action caritative au service des plus vulnérables
+                        de notre communauté et au-delà.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         MISSION PASTORALE
+         ================== -->
+    <section class="section-mission" aria-labelledby="titre-mission">
+        <div class="container">
+
+            <span class="croix-deco fade-in" aria-hidden="true">✝</span>
+            <h2
+                class="section-titre fade-in"
+                id="titre-mission"
+                data-i18n="paroisse.mission.titre"
+            >
+                Mission pastorale
+            </h2>
+
+            <div class="mission-inner" style="margin-top:var(--espace-3xl);">
+
+                <!-- Liste -->
+                <ul class="mission-liste">
+                    <li class="mission-item fade-in delai-1">
+                        <i class="fas fa-church mission-item-icone" aria-hidden="true"></i>
+                        <div class="mission-item-texte">
+                            <h4>Célébrer les sacrements</h4>
+                            <p>
+                                Offrir à tous les fidèles la grâce
+                                des sacrements de l'Église catholique.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="mission-item fade-in delai-2">
+                        <i class="fas fa-bullhorn mission-item-icone" aria-hidden="true"></i>
+                        <div class="mission-item-texte">
+                            <h4>Annoncer l'Évangile</h4>
+                            <p>
+                                Porter la Bonne Nouvelle à tous,
+                                près et loin, par la parole et le témoignage.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="mission-item fade-in delai-3">
+                        <i class="fas fa-graduation-cap mission-item-icone" aria-hidden="true"></i>
+                        <div class="mission-item-texte">
+                            <h4>Former des disciples</h4>
+                            <p>
+                                Accompagner chaque baptisé dans sa croissance
+                                dans la foi et la vie chrétienne.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="mission-item fade-in delai-4">
+                        <i class="fas fa-hands-helping mission-item-icone" aria-hidden="true"></i>
+                        <div class="mission-item-texte">
+                            <h4>Servir les plus pauvres</h4>
+                            <p>
+                                Agir concrètement auprès des plus vulnérables
+                                par l'amour et la solidarité.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="mission-item fade-in delai-5">
+                        <i class="fas fa-globe mission-item-icone" aria-hidden="true"></i>
+                        <div class="mission-item-texte">
+                            <h4>Rayonner dans le quartier</h4>
+                            <p>
+                                Être une présence active et bienveillante
+                                au cœur d'Ambatomena et de Fianarantsoa.
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Citation -->
+                <div class="mission-citation fade-in-right">
+                    <p class="mission-citation-texte">
+                        «&nbsp;Allez donc, de toutes les nations faites
+                        des disciples, les baptisant au nom du Père,
+                        du Fils et du Saint-Esprit, et leur apprenant
+                        à observer tout ce que je vous ai commandé.
+                        Et moi, je suis avec vous tous les jours jusqu'à
+                        la fin du monde.&nbsp;»
+                    </p>
+                    <p class="mission-citation-ref">
+                        — Matthieu 28, 19-20
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         CTA FINAL
+         ================== -->
+    <section class="section-cta-paroisse fade-in" aria-label="Actions rapides">
+        <div class="container">
+            <h2 class="section-titre">Rejoignez-nous</h2>
+            <p class="section-sous-titre">
+                Venez vivre la foi ensemble au sein de notre communauté paroissiale
+            </p>
+            <div class="cta-boutons">
+                <a href="horaires.html" class="btn btn-primaire">
+                    <i class="fas fa-clock" aria-hidden="true"></i>
+                    <span data-i18n="horaires.btn">Voir les horaires</span>
+                </a>
+                <a href="contact.html" class="btn btn-contour">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <span data-i18n="nav.contact">Nous contacter</span>
+                </a>
+                <a href="don.html" class="btn btn-or">
+                    <i class="fas fa-heart" aria-hidden="true"></i>
+                    <span data-i18n="nav.don">Faire un don</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grille">
+
+            <div>
+                <div class="footer-logo">
+                    <a href="index.html" class="logo" aria-label="Accueil">
+                        <span class="logo-croix" style="color:var(--or-clair);" aria-hidden="true">✝</span>
+                        <span class="logo-texte">
+                            <span class="logo-principal" style="color:var(--blanc);">SCB Ambatomena</span>
+                            <span class="logo-secondaire" style="color:rgba(255,255,255,0.6);">Fianarantsoa — Madagascar</span>
+                        </span>
+                    </a>
+                </div>
+                <p class="footer-description" data-i18n="footer.description">
+                    Communauté catholique au cœur de Fianarantsoa,
+                    unie dans la prière, la charité et l'annonce de l'Évangile.
+                </p>
+                <div class="footer-reseaux" style="margin-top:1.5rem;">
+                    <a href="#" class="footer-reseau-btn" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="#" class="footer-reseau-btn" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/261XXXXXXXXX" class="footer-reseau-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.nav.titre">Navigation</h3>
+                <ul class="footer-nav">
+                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" data-i18n="nav.don">Faire un don</a></li>
+                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.horaires.titre">Horaires</h3>
+                <div class="footer-horaires">
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.dom">Dimanche</span>
+                        <span>07h00 — 09h30 — 16h00</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.sem">Semaine</span>
+                        <span>06h30 (Lun—Ven) — 07h00 (Sam)</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.conf">Confessions</span>
+                        <span>Samedi 15h00 — 17h00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.contact.titre">Contact</h3>
+                <div class="footer-info">
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <a href="tel:+261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;">+261 XX XX XXX XX</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <a href="https://wa.me/261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;" target="_blank" rel="noopener noreferrer">+261 XX XX XXX XX</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:contact@saintcharlesambatomena.org" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.8rem;">contact@saintcharlesambatomena.org</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bas">
+            <p class="footer-copyright" data-i18n="footer.droits">
+                © 2025 Paroisse Saint Charles Borromée Ambatomena — Tous droits réservés
+            </p>
+            <ul class="footer-liens-legaux">
+                <li><a href="mentions-legales.html" data-i18n="footer.mentions">Mentions légales</a></li>
+                <li><a href="confidentialite.html" data-i18n="footer.confidentialite">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="js/lang.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+
+</body>
+</html>

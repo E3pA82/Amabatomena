@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Faire un don — Paroisse Saint Charles Borromée Ambatomena</title>
+    <meta name="description" content="Soutenez la Paroisse Saint Charles Borromée Ambatomena par un don en ligne via Mobile Money (MVola, Orange Money, Airtel Money). Simple, sécurisé et reconnaissant." />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <style>
+        /* ============================================
+           STYLES SPÉCIFIQUES — PAGE DON
+           ============================================ */
+
+        /* --- Intro don --- */
+        .section-don-intro {
+            background: var(--blanc);
+            padding: var(--espace-4xl) 0;
+        }
+
+        .don-intro-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--espace-3xl);
+            align-items: center;
+        }
+
+        .don-intro-texte p {
+            font-size: var(--text-lg);
+            line-height: 1.9;
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-lg);
+        }
+
+        .don-usage-liste {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--espace-sm);
+            margin-top: var(--espace-lg);
+        }
+
+        .don-usage-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--espace-md);
+            font-size: var(--text-sm);
+            color: var(--gris-texte);
+            padding: var(--espace-sm) 0;
+        }
+
+        .don-usage-item i {
+            color: var(--or-doux);
+            font-size: var(--text-base);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* Citation don */
+        .don-citation-bloc {
+            background: var(--rouge-profond);
+            border-radius: var(--radius-lg);
+            padding: var(--espace-2xl);
+            color: var(--blanc);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .don-citation-bloc::before {
+            content: '"';
+            font-family: var(--font-titre);
+            font-size: 12rem;
+            color: rgba(255,255,255,0.05);
+            position: absolute;
+            top: -3rem;
+            left: 1rem;
+            line-height: 1;
+        }
+
+        .don-citation-texte {
+            font-family: var(--font-accent);
+            font-size: var(--text-xl);
+            font-style: italic;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.9;
+            position: relative;
+            z-index: 1;
+            margin-bottom: var(--espace-lg);
+        }
+
+        .don-citation-ref {
+            font-size: var(--text-sm);
+            color: var(--or-clair);
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .don-confiance-liste {
+            display: flex;
+            gap: var(--espace-xl);
+            margin-top: var(--espace-xl);
+            padding-top: var(--espace-xl);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .don-confiance-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--espace-xs);
+            text-align: center;
+        }
+
+        .don-confiance-item i {
+            font-size: 1.5rem;
+            color: var(--or-clair);
+        }
+
+        .don-confiance-item span {
+            font-size: var(--text-xs);
+            color: rgba(255,255,255,0.75);
+            font-weight: 600;
+        }
+
+        /* --- Section Mobile Money --- */
+        .section-mobile-money {
+            background: var(--ivoire);
+            padding: var(--espace-4xl) 0;
+        }
+
+        .mobile-money-grille {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--espace-xl);
+            margin-top: var(--espace-3xl);
+        }
+
+        /* Carte Mobile Money */
+        .carte-mobile-money {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--ombre-legere);
+            transition: all var(--transition-normale);
+        }
+
+        .carte-mobile-money:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--ombre-forte);
+        }
+
+        .mobile-money-header {
+            display: flex;
+            align-items: center;
+            gap: var(--espace-md);
+            padding: var(--espace-lg) var(--espace-xl);
+            border-bottom: 3px solid;
+            background: var(--blanc);
+        }
+
+        .mobile-money-icone {
+            font-size: 2rem;
+        }
+
+        .mobile-money-nom {
+            font-family: var(--font-titre);
+            font-size: var(--text-xl);
+            color: var(--gris-texte);
+            margin: 0;
+        }
+
+        .mobile-money-numero {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            font-family: monospace;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .mobile-money-instructions-titre {
+            font-size: var(--text-sm);
+            font-weight: 700;
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-md);
+            display: flex;
+            align-items: center;
+            gap: var(--espace-xs);
+        }
+
+        .mobile-money-instructions-titre i {
+            color: var(--rouge-profond);
+        }
+
+        .mobile-money-instructions {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--espace-sm);
+            margin-bottom: var(--espace-lg);
+        }
+
+        .mobile-money-instructions li {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--espace-sm);
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            line-height: 1.6;
+        }
+
+        .etape-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--rouge-clair);
+            color: var(--rouge-profond);
+            font-size: var(--text-xs);
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* --- Section Formulaire --- */
+        .section-formulaire-don {
+            background: var(--blanc);
+            padding: var(--espace-4xl) 0;
+        }
+
+        .formulaire-don-inner {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: var(--espace-3xl);
+            align-items: start;
+        }
+
+        /* Montants suggérés */
+        .montants-titre {
+            font-size: var(--text-base);
+            font-weight: 700;
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-md);
+        }
+
+        .montants-grille {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--espace-sm);
+            margin-bottom: var(--espace-lg);
+        }
+
+        .btn-montant {
+            padding: 0.6rem var(--espace-sm);
+            font-family: var(--font-corps);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            border: 2px solid var(--gris-bordure);
+            border-radius: var(--radius-md);
+            background: var(--blanc);
+            color: var(--gris-texte);
+            cursor: pointer;
+            transition: all var(--transition-normale);
+        }
+
+        .btn-montant:hover {
+            border-color: var(--rouge-profond);
+            color: var(--rouge-profond);
+        }
+
+        .btn-montant.actif {
+            background: var(--rouge-profond);
+            border-color: var(--rouge-profond);
+            color: var(--blanc);
+        }
+
+        /* Formulaire don */
+        .don-formulaire-carte {
+            background: var(--blanc);
+            border-radius: var(--radius-lg);
+            padding: var(--espace-2xl);
+            box-shadow: var(--ombre-forte);
+            border: 1px solid var(--gris-bordure);
+        }
+
+        .don-formulaire-titre {
+            font-family: var(--font-titre);
+            font-size: var(--text-2xl);
+            color: var(--rouge-profond);
+            margin-bottom: var(--espace-xs);
+            display: flex;
+            align-items: center;
+            gap: var(--espace-sm);
+        }
+
+        .don-formulaire-sous-titre {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            margin-bottom: var(--espace-xl);
+        }
+
+        /* Colonne gauche explication */
+        .don-explication {
+            display: flex;
+            flex-direction: column;
+            gap: var(--espace-xl);
+        }
+
+        .don-etape {
+            display: flex;
+            gap: var(--espace-lg);
+            align-items: flex-start;
+        }
+
+        .don-etape-num {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--rouge-profond);
+            color: var(--blanc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-titre);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .don-etape-texte h4 {
+            font-size: var(--text-base);
+            font-weight: 700;
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-xs);
+        }
+
+        .don-etape-texte p {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* --- Section WhatsApp --- */
+        .section-whatsapp-don {
+            background: var(--ivoire);
+            padding: var(--espace-3xl) 0;
+            text-align: center;
+        }
+
+        .whatsapp-don-inner {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .whatsapp-icone-grand {
+            font-size: 4rem;
+            color: #25D366;
+            margin-bottom: var(--espace-lg);
+            display: block;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1023px) {
+            .don-intro-inner,
+            .formulaire-don-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-money-grille {
+                grid-template-columns: 1fr;
+            }
+
+            .montants-grille {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .don-confiance-liste {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 639px) {
+            .montants-grille {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .don-formulaire-carte {
+                padding: var(--espace-lg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="header scrolled" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="Paroisse Saint Charles Borromée - Accueil">
+                <span class="logo-croix" aria-hidden="true">✝</span>
+                <span class="logo-texte">
+                    <span class="logo-principal">SCB Ambatomena</span>
+                    <span class="logo-secondaire">Fianarantsoa — Madagascar</span>
+                </span>
+            </a>
+            <nav aria-label="Navigation principale">
+                <ul class="nav nav-desktop">
+                    <li><a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" class="nav-lien" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" class="nav-lien" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" class="nav-lien" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" class="nav-lien" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" class="nav-lien btn-don actif" data-i18n="nav.don">♥ Faire un don</a></li>
+                    <li><a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="selecteur-langue selecteur-langue-desktop" role="group" aria-label="Choisir la langue">
+                <button class="btn-langue actif" data-langue="fr">FR</button>
+                <button class="btn-langue" data-langue="mg">MG</button>
+                <button class="btn-langue" data-langue="en">EN</button>
+            </div>
+            <button class="menu-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Menu mobile -->
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu mobile">
+    <a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a>
+    <a href="paroisse.html" class="nav-lien" data-i18n="nav.paroisse">La Paroisse</a>
+    <a href="horaires.html" class="nav-lien" data-i18n="nav.horaires">Horaires</a>
+    <a href="sacrements.html" class="nav-lien" data-i18n="nav.sacrements">Sacrements</a>
+    <a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a>
+    <a href="galerie.html" class="nav-lien" data-i18n="nav.galerie">Galerie</a>
+    <a href="don.html" class="nav-lien" data-i18n="nav.don">Faire un don</a>
+    <a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a>
+    <div class="menu-mobile-langue" role="group" aria-label="Choisir la langue">
+        <button class="btn-langue actif" data-langue="fr">FR</button>
+        <button class="btn-langue" data-langue="mg">MG</button>
+        <button class="btn-langue" data-langue="en">EN</button>
+    </div>
+</nav>
+
+<main id="contenu-principal">
+
+    <!-- Bannière -->
+    <section class="banniere-page" aria-label="Bannière Faire un don">
+        <img
+            class="banniere-image"
+            src="https://placehold.co/1920x600/8B1E1E/FAF7F0?text=Faire+un+don"
+            alt="Faire un don à la paroisse"
+            loading="eager"
+        />
+        <div class="banniere-overlay" aria-hidden="true"></div>
+        <div class="banniere-contenu">
+            <span class="croix-deco" aria-hidden="true">✝</span>
+            <h1 class="banniere-titre" data-i18n="don.page.titre">Faire un don</h1>
+            <nav class="fil-ariane" aria-label="Fil d'Ariane">
+                <a href="index.html" data-i18n="nav.accueil">Accueil</a>
+                <span aria-hidden="true">›</span>
+                <span data-i18n="don.page.titre">Faire un don</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ==================
+         INTRO
+         ================== -->
+    <section class="section-don-intro" aria-labelledby="titre-don-page">
+        <div class="container">
+
+            <span class="croix-deco fade-in" aria-hidden="true">✝</span>
+            <h2
+                class="section-titre fade-in"
+                id="titre-don-page"
+                data-i18n="don.page.titre"
+            >
+                Faire un don
+            </h2>
+            <p
+                class="section-sous-titre fade-in"
+                data-i18n="don.page.sous.titre"
+            >
+                Soutenez la mission de notre paroisse
+            </p>
+
+            <div class="don-intro-inner">
+
+                <!-- Texte gauche -->
+                <div class="fade-in-left">
+                    <span class="croix-deco" style="text-align:left;margin-left:0;" aria-hidden="true">✝</span>
+                    <h3
+                        class="section-titre"
+                        style="text-align:left;font-size:var(--text-3xl);"
+                        data-i18n="don.pastoral.titre"
+                    >
+                        Un geste de générosité
+                    </h3>
+                    <div style="width:60px;height:3px;background:linear-gradient(to right,var(--rouge-profond),var(--or-doux));margin:1rem 0 1.5rem;border-radius:999px;" aria-hidden="true"></div>
+
+                    <p data-i18n="don.texte">
+                        Votre don soutient concrètement la mission de la Paroisse
+                        Saint Charles Borromée Ambatomena : célébrations, entretien
+                        de la paroisse, œuvres pastorales, actions de charité
+                        et projets communautaires.
+                    </p>
+
+                    <p data-i18n="don.pastoral.texte">
+                        Même à distance, vous pouvez participer à la vie de
+                        la paroisse par un don simple et sécurisé.
+                        Votre soutien est précieux pour notre communauté.
+                    </p>
+
+                    <h4 class="don-usage-titre" style="font-size:var(--text-base);font-weight:700;color:var(--gris-texte);margin-top:var(--espace-lg);margin-bottom:var(--espace-sm);" data-i18n="don.usage.titre">
+                        Vos dons permettent de :
+                    </h4>
+
+                    <ul class="don-usage-liste">
+                        <li class="don-usage-item">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            <span data-i18n="don.usage.1">Financer les célébrations et activités liturgiques</span>
+                        </li>
+                        <li class="don-usage-item">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            <span data-i18n="don.usage.2">Entretenir et rénover les bâtiments paroissiaux</span>
+                        </li>
+                        <li class="don-usage-item">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            <span data-i18n="don.usage.3">Soutenir les œuvres caritatives et les familles dans le besoin</span>
+                        </li>
+                        <li class="don-usage-item">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            <span data-i18n="don.usage.4">Former les catéchistes et animateurs</span>
+                        </li>
+                        <li class="don-usage-item">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            <span data-i18n="don.usage.5">Financer les activités des jeunes et de l'aumônerie</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Citation droite -->
+                <div class="don-citation-bloc fade-in-right">
+                    <p class="don-citation-texte" data-i18n="don.citation">
+                        «&nbsp;Que chacun donne selon ce qu'il a décidé dans son cœur,
+                        sans tristesse ni contrainte, car Dieu aime celui
+                        qui donne avec joie.&nbsp;»
+                    </p>
+                    <p class="don-citation-ref" data-i18n="don.citation.ref">
+                        2 Corinthiens 9, 7
+                    </p>
+
+                    <div class="don-confiance-liste">
+                        <div class="don-confiance-item">
+                            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                            <span data-i18n="don.confiance.securise">Sécurisé</span>
+                        </div>
+                        <div class="don-confiance-item">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                            <span data-i18n="don.confiance.transparent">Transparent</span>
+                        </div>
+                        <div class="don-confiance-item">
+                            <i class="fas fa-heart" aria-hidden="true"></i>
+                            <span data-i18n="don.confiance.reconnaissant">Reconnaissant</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         MOBILE MONEY
+         ================== -->
+    <section class="section-mobile-money" aria-labelledby="titre-mobile-money">
+        <div class="container">
+
+            <span class="croix-deco fade-in" aria-hidden="true">✝</span>
+            <h2
+                class="section-titre fade-in"
+                id="titre-mobile-money"
+                data-i18n="don.mobile.titre"
+            >
+                Mobile Money
+            </h2>
+            <p class="section-sous-titre fade-in">
+                Effectuez votre don via Mobile Money en quelques étapes simples
+            </p>
+
+            <!-- Grille générée par don.js -->
+            <div class="mobile-money-grille" id="section-mobile-money">
+                <!-- Les cartes Mobile Money sont générées par don.js -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================
+         FORMULAIRE DÉCLARATION
+         ================== -->
+    <section class="section-formulaire-don" aria-labelledby="titre-formulaire-don">
+        <div class="container">
+
+            <span class="croix-deco fade-in" aria-hidden="true">✝</span>
+            <h2
+                class="section-titre fade-in"
+                id="titre-formulaire-don"
+                data-i18n="don.formulaire.titre"
+            >
+                Déclarer votre don
+            </h2>
+            <p
+                class="section-sous-titre fade-in"
+                data-i18n="don.formulaire.texte"
+            >
+                Après votre paiement, remplissez ce formulaire pour nous informer
+            </p>
+
+            <div class="formulaire-don-inner">
+
+                <!-- Explication étapes -->
+                <div class="don-explication fade-in-left">
+
+                    <div class="don-etape">
+                        <div class="don-etape-num" aria-hidden="true">1</div>
+                        <div class="don-etape-texte">
+                            <h4>Choisissez votre moyen de paiement</h4>
+                            <p>
+                                Sélectionnez votre opérateur Mobile Money
+                                parmi MVola/Yas, Orange Money ou Airtel Money.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="don-etape">
+                        <div class="don-etape-num" aria-hidden="true">2</div>
+                        <div class="don-etape-texte">
+                            <h4>Effectuez le paiement</h4>
+                            <p>
+                                Suivez les instructions de votre opérateur
+                                pour envoyer votre don au numéro de la paroisse.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="don-etape">
+                        <div class="don-etape-num" aria-hidden="true">3</div>
+                        <div class="don-etape-texte">
+                            <h4>Remplissez le formulaire</h4>
+                            <p>
+                                Déclarez votre don en remplissant le formulaire
+                                ci-contre. Cela nous permet de vous confirmer
+                                la réception.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="don-etape">
+                        <div class="don-etape-num" aria-hidden="true">4</div>
+                        <div class="don-etape-texte">
+                            <h4>Confirmation</h4>
+                            <p>
+                                Un responsable de la paroisse vous confirmera
+                                la réception de votre don. Merci pour votre
+                                générosité !
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bouton WhatsApp alternatif -->
+                    <div
+                        style="background:var(--ivoire);border-radius:var(--radius-lg);padding:var(--espace-xl);margin-top:var(--espace-md);"
+                    >
+                        <h4 style="font-size:var(--text-base);font-weight:700;color:var(--gris-texte);margin-bottom:var(--espace-sm);">
+                            Vous préférez WhatsApp ?
+                        </h4>
+                        <p style="font-size:var(--text-sm);color:var(--gris-clair);margin-bottom:var(--espace-lg);">
+                            Contactez-nous directement sur WhatsApp pour
+                            signaler votre don ou poser une question.
+                        </p>
+                        <a
+                            href="https://wa.me/261XXXXXXXXX?text=Bonjour%2C+je+souhaite+faire+un+don+%C3%A0+la+Paroisse+Saint+Charles+Borrom%C3%A9e+Ambatomena."
+                            class="btn btn-whatsapp btn-plein btn-whatsapp-don"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            <span data-i18n="don.whatsapp.btn">Contacter par WhatsApp</span>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- Formulaire -->
+                <div class="don-formulaire-carte fade-in-right">
+
+                    <h3 class="don-formulaire-titre">
+                        <i class="fas fa-heart" aria-hidden="true"></i>
+                        <span data-i18n="don.formulaire.titre">Déclarer votre don</span>
+                    </h3>
+                    <p class="don-formulaire-sous-titre" data-i18n="don.formulaire.texte">
+                        Après votre paiement, remplissez ce formulaire.
+                    </p>
+
+                    <!-- Montants suggérés -->
+                    <p class="montants-titre">Montant suggéré</p>
+                    <div class="montants-grille" id="montants-suggeres">
+                        <!-- Générés par don.js -->
+                    </div>
+
+                    <form id="formulaire-don" novalidate>
+
+                        <!-- Honeypot -->
+                        <div class="champ-honeypot" aria-hidden="true">
+                            <label for="site-web">Ne pas remplir</label>
+                            <input type="text" id="site-web" name="site_web" tabindex="-1" autocomplete="off" />
+                        </div>
+
+                        <!-- Nom -->
+                        <div class="form-groupe">
+                            <label class="form-label" for="don-nom" data-i18n="don.form.nom">
+                                Nom complet <span style="color:var(--rouge-profond);">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="don-nom"
+                                name="nom"
+                                class="form-input"
+                                placeholder="Votre nom complet"
+                                autocomplete="name"
+                                required
+                            />
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-groupe">
+                            <label class="form-label" for="don-email" data-i18n="don.form.email">
+                                Email <span style="color:var(--gris-clair);font-weight:400;">(optionnel)</span>
+                            </label>
+                            <input
+                                type="email"
+                                id="don-email"
+                                name="email"
+                                class="form-input"
+                                placeholder="votre@email.com"
+                                autocomplete="email"
+                            />
+                        </div>
+
+                        <!-- Téléphone -->
+                        <div class="form-groupe">
+                            <label class="form-label" for="don-telephone" data-i18n="don.form.telephone">
+                                Téléphone <span style="color:var(--rouge-profond);">*</span>
+                            </label>
+                            <input
+                                type="tel"
+                                id="don-telephone"
+                                name="telephone"
+                                class="form-input"
+                                placeholder="+261 XX XX XXX XX"
+                                autocomplete="tel"
+                                required
+                            />
+                        </div>
+
+                        <!-- Montant -->
+                        <div class="form-groupe">
+                            <label class="form-label" for="don-montant" data-i18n="don.form.montant">
+                                Montant (en Ariary) <span style="color:var(--rouge-profond);">*</span>
+                            </label>
+                            <input
+                                type="number"
+                                id="don-montant"
+                                name="montant"
+                                class="form-input"
+                                placeholder="Ex : 10000"
+                                min="1000"
+                                required
+                            />
+                        </div>
+
+                        <!-- Moyen de paiement -->
+                        <div class="form-groupe">
+                            <label class="form-label" for="don-moyen" data-i18n="don.form.moyen">
+                                Moyen de paiement <span style="color:var(--rouge-profond);">*</span>
+                            </label>
+                            <select id="don-moyen" name="moyen" class="form-select" required>
+                                <option value="">-- Choisir --</option>
+                                <option value="MVola / Yas">MVola / Yas</option>
+                                <option value="Orange Money">Orange Money</option>
+                                <option value="Airtel Money">Airtel Money</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+
+                        <!-- Message optionnel -->
+                        <div class="form-groupe">
+                            <label class="form-label" for="don-message" data-i18n="don.form.message">
+                                Message (optionnel)
+                            </label>
+                            <textarea
+                                id="don-message"
+                                name="message"
+                                class="form-textarea"
+                                placeholder="Un message pour la paroisse..."
+                                rows="3"
+                                style="min-height: 90px;"
+                            ></textarea>
+                        </div>
+
+                        <!-- Bouton -->
+                        <button type="submit" class="btn btn-primaire btn-plein btn-lg anim-pulse-don">
+                            <i class="fas fa-heart" aria-hidden="true"></i>
+                            <span data-i18n="don.form.btn">Déclarer mon don</span>
+                        </button>
+
+                        <p style="font-size:var(--text-xs);color:var(--gris-clair);margin-top:var(--espace-md);text-align:center;line-height:1.6;">
+                            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                            Vos données sont utilisées uniquement pour confirmer
+                            votre don. Aucune diffusion à des tiers.
+                        </p>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         WHATSAPP
+         ================== -->
+    <section class="section-whatsapp-don" aria-labelledby="titre-whatsapp-don">
+        <div class="container">
+            <div class="whatsapp-don-inner">
+                <span class="whatsapp-icone-grand fade-in" aria-hidden="true">
+                    <i class="fab fa-whatsapp"></i>
+                </span>
+                <h2 class="section-titre fade-in" id="titre-whatsapp-don">
+                    Une question sur votre don ?
+                </h2>
+                <p class="section-sous-titre fade-in">
+                    Contactez-nous directement sur WhatsApp.
+                    Nous sommes là pour vous aider.
+                </p>
+                <a
+                    href="https://wa.me/261XXXXXXXXX?text=Bonjour%2C+j%27ai+une+question+concernant+un+don+%C3%A0+la+paroisse."
+                    class="btn btn-whatsapp btn-lg fade-in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                    <span data-i18n="don.whatsapp.btn">Contacter par WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grille">
+            <div>
+                <div class="footer-logo">
+                    <a href="index.html" class="logo" aria-label="Accueil">
+                        <span class="logo-croix" style="color:var(--or-clair);" aria-hidden="true">✝</span>
+                        <span class="logo-texte">
+                            <span class="logo-principal" style="color:var(--blanc);">SCB Ambatomena</span>
+                            <span class="logo-secondaire" style="color:rgba(255,255,255,0.6);">Fianarantsoa — Madagascar</span>
+                        </span>
+                    </a>
+                </div>
+                <p class="footer-description" data-i18n="footer.description">
+                    Communauté catholique au cœur de Fianarantsoa,
+                    unie dans la prière, la charité et l'annonce de l'Évangile.
+                </p>
+                <div class="footer-reseaux" style="margin-top:1.5rem;">
+                    <a href="#" class="footer-reseau-btn" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="#" class="footer-reseau-btn" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/261XXXXXXXXX" class="footer-reseau-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.nav.titre">Navigation</h3>
+                <ul class="footer-nav">
+                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" data-i18n="nav.don">Faire un don</a></li>
+                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.horaires.titre">Horaires</h3>
+                <div class="footer-horaires">
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.dom">Dimanche</span>
+                        <span>07h00 — 09h30 — 16h00</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.sem">Semaine</span>
+                        <span>06h30 (Lun—Ven) — 07h00 (Sam)</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.conf">Confessions</span>
+                        <span>Samedi 15h00 — 17h00</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.contact.titre">Contact</h3>
+                <div class="footer-info">
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <a href="tel:+261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;">+261 XX XX XXX XX</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <a href="https://wa.me/261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;" target="_blank" rel="noopener noreferrer">+261 XX XX XXX XX</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:contact@saintcharlesambatomena.org" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.8rem;">contact@saintcharlesambatomena.org</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bas">
+            <p class="footer-copyright" data-i18n="footer.droits">
+                © 2025 Paroisse Saint Charles Borromée Ambatomena — Tous droits réservés
+            </p>
+            <ul class="footer-liens-legaux">
+                <li><a href="mentions-legales.html" data-i18n="footer.mentions">Mentions légales</a></li>
+                <li><a href="confidentialite.html" data-i18n="footer.confidentialite">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+<script src="js/lang.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/don.js"></script>
+
+</body>
+</html>

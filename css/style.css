@@ -1,0 +1,1229 @@
+/* ============================================
+   STYLE.CSS — Paroisse Saint Charles Borromée
+   Ambatomena, Fianarantsoa, Madagascar
+   ============================================ */
+
+/* ============================================
+   1. IMPORTS GOOGLE FONTS
+   ============================================ */
+
+   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;1,400;1,600&display=swap');
+
+   /* ============================================
+      2. VARIABLES CSS
+      ============================================ */
+   
+   :root {
+       /* Couleurs principales */
+       --rouge-profond: #8B1E1E;
+       --rouge-liturgique: #B32424;
+       --rouge-hover: #9A2020;
+       --rouge-clair: #F5E8E8;
+   
+       /* Couleurs neutres */
+       --ivoire: #FAF7F0;
+       --ivoire-fonce: #F0EBE0;
+       --or-doux: #D6A84F;
+       --or-clair: #E8C97A;
+       --or-pale: #FBF3E2;
+   
+       /* Couleurs texte */
+       --gris-texte: #2E2E2E;
+       --gris-clair: #6B6B6B;
+       --gris-bordure: #E0D8CC;
+       --gris-fond: #F5F5F5;
+   
+       /* Couleurs utilitaires */
+       --blanc: #FFFFFF;
+       --noir: #000000;
+       --noir-transparent: rgba(0, 0, 0, 0.6);
+       --rouge-transparent: rgba(139, 30, 30, 0.85);
+   
+       /* Ombres */
+       --ombre-legere: 0 2px 15px rgba(0, 0, 0, 0.08);
+       --ombre-carte: 0 4px 20px rgba(139, 30, 30, 0.1);
+       --ombre-forte: 0 8px 30px rgba(0, 0, 0, 0.15);
+       --ombre-header: 0 2px 20px rgba(0, 0, 0, 0.1);
+   
+       /* Typographies */
+       --font-titre: 'Playfair Display', Georgia, serif;
+       --font-corps: 'Inter', Arial, sans-serif;
+       --font-accent: 'Lora', Georgia, serif;
+   
+       /* Tailles de police */
+       --text-xs: 0.75rem;      /* 12px */
+       --text-sm: 0.875rem;     /* 14px */
+       --text-base: 1rem;       /* 16px */
+       --text-lg: 1.125rem;     /* 18px */
+       --text-xl: 1.25rem;      /* 20px */
+       --text-2xl: 1.5rem;      /* 24px */
+       --text-3xl: 1.875rem;    /* 30px */
+       --text-4xl: 2.25rem;     /* 36px */
+       --text-5xl: 3rem;        /* 48px */
+       --text-6xl: 3.75rem;     /* 60px */
+   
+       /* Espacements */
+       --espace-xs: 0.25rem;    /* 4px */
+       --espace-sm: 0.5rem;     /* 8px */
+       --espace-md: 1rem;       /* 16px */
+       --espace-lg: 1.5rem;     /* 24px */
+       --espace-xl: 2rem;       /* 32px */
+       --espace-2xl: 3rem;      /* 48px */
+       --espace-3xl: 4rem;      /* 64px */
+       --espace-4xl: 6rem;      /* 96px */
+   
+       /* Bordures */
+       --radius-sm: 4px;
+       --radius-md: 8px;
+       --radius-lg: 12px;
+       --radius-xl: 20px;
+       --radius-full: 9999px;
+   
+       /* Transitions */
+       --transition-rapide: 0.2s ease;
+       --transition-normale: 0.3s ease;
+       --transition-lente: 0.5s ease;
+   
+       /* Largeur max du contenu */
+       --container-max: 1200px;
+       --container-padding: 1.5rem;
+   }
+   
+   /* ============================================
+      3. RESET ET BASE
+      ============================================ */
+   
+   *,
+   *::before,
+   *::after {
+       box-sizing: border-box;
+       margin: 0;
+       padding: 0;
+   }
+   
+   html {
+       scroll-behavior: smooth;
+       font-size: 16px;
+       -webkit-text-size-adjust: 100%;
+   }
+   
+   body {
+       font-family: var(--font-corps);
+       font-size: var(--text-base);
+       color: var(--gris-texte);
+       background-color: var(--ivoire);
+       line-height: 1.7;
+       -webkit-font-smoothing: antialiased;
+       -moz-osx-font-smoothing: grayscale;
+       overflow-x: hidden;
+   }
+   
+   /* ============================================
+      4. TYPOGRAPHIE
+      ============================================ */
+   
+   h1, h2, h3, h4, h5, h6 {
+       font-family: var(--font-titre);
+       color: var(--gris-texte);
+       line-height: 1.3;
+       font-weight: 700;
+   }
+   
+   h1 { font-size: var(--text-5xl); }
+   h2 { font-size: var(--text-4xl); }
+   h3 { font-size: var(--text-3xl); }
+   h4 { font-size: var(--text-2xl); }
+   h5 { font-size: var(--text-xl); }
+   h6 { font-size: var(--text-lg); }
+   
+   p {
+       font-family: var(--font-corps);
+       font-size: var(--text-base);
+       color: var(--gris-texte);
+       line-height: 1.8;
+       margin-bottom: var(--espace-md);
+   }
+   
+   p:last-child {
+       margin-bottom: 0;
+   }
+   
+   a {
+       color: var(--rouge-profond);
+       text-decoration: none;
+       transition: color var(--transition-normale);
+   }
+   
+   a:hover {
+       color: var(--rouge-liturgique);
+   }
+   
+   strong {
+       font-weight: 600;
+       color: var(--gris-texte);
+   }
+   
+   em {
+       font-family: var(--font-accent);
+       font-style: italic;
+   }
+   
+   ul, ol {
+       padding-left: var(--espace-lg);
+       margin-bottom: var(--espace-md);
+   }
+   
+   li {
+       margin-bottom: var(--espace-xs);
+       line-height: 1.7;
+   }
+   
+   blockquote {
+       font-family: var(--font-accent);
+       font-style: italic;
+       font-size: var(--text-xl);
+       color: var(--rouge-profond);
+       border-left: 4px solid var(--or-doux);
+       padding: var(--espace-md) var(--espace-xl);
+       margin: var(--espace-xl) 0;
+       background-color: var(--or-pale);
+       border-radius: 0 var(--radius-md) var(--radius-md) 0;
+   }
+   
+   blockquote cite {
+       display: block;
+       font-size: var(--text-sm);
+       font-style: normal;
+       font-family: var(--font-corps);
+       color: var(--gris-clair);
+       margin-top: var(--espace-sm);
+   }
+   
+   img {
+       max-width: 100%;
+       height: auto;
+       display: block;
+   }
+   
+   /* ============================================
+      5. CONTENEUR GÉNÉRAL
+      ============================================ */
+   
+   .container {
+       max-width: var(--container-max);
+       margin: 0 auto;
+       padding: 0 var(--container-padding);
+       width: 100%;
+   }
+   
+   .container-narrow {
+       max-width: 800px;
+       margin: 0 auto;
+       padding: 0 var(--container-padding);
+       width: 100%;
+   }
+   
+   /* ============================================
+      6. SECTIONS
+      ============================================ */
+   
+   section {
+       padding: var(--espace-4xl) 0;
+   }
+   
+   .section-titre {
+       font-family: var(--font-titre);
+       font-size: var(--text-4xl);
+       color: var(--gris-texte);
+       text-align: center;
+       margin-bottom: var(--espace-sm);
+       position: relative;
+   }
+   
+   .section-titre.clair {
+       color: var(--blanc);
+   }
+   
+   .section-sous-titre {
+       font-family: var(--font-corps);
+       font-size: var(--text-lg);
+       color: var(--gris-clair);
+       text-align: center;
+       margin-bottom: var(--espace-3xl);
+       max-width: 600px;
+       margin-left: auto;
+       margin-right: auto;
+   }
+   
+   .section-sous-titre.clair {
+       color: rgba(255, 255, 255, 0.8);
+   }
+   
+   /* Ligne décorative sous les titres */
+   .section-titre::after {
+       content: '';
+       display: block;
+       width: 60px;
+       height: 3px;
+       background: linear-gradient(to right, var(--rouge-profond), var(--or-doux));
+       margin: var(--espace-md) auto 0;
+       border-radius: var(--radius-full);
+   }
+   
+   .section-titre.clair::after {
+       background: linear-gradient(to right, var(--or-doux), var(--or-clair));
+   }
+   
+   /* Croix décorative au-dessus des titres */
+   .croix-deco {
+       display: block;
+       text-align: center;
+       font-size: var(--text-2xl);
+       color: var(--or-doux);
+       margin-bottom: var(--espace-sm);
+       letter-spacing: 4px;
+   }
+   
+   /* ============================================
+      7. BOUTONS
+      ============================================ */
+   
+   .btn {
+       display: inline-flex;
+       align-items: center;
+       justify-content: center;
+       gap: var(--espace-sm);
+       padding: 0.75rem 1.75rem;
+       font-family: var(--font-corps);
+       font-size: var(--text-sm);
+       font-weight: 600;
+       letter-spacing: 0.5px;
+       border-radius: var(--radius-md);
+       border: 2px solid transparent;
+       cursor: pointer;
+       transition: all var(--transition-normale);
+       text-decoration: none;
+       white-space: nowrap;
+   }
+   
+   /* Bouton principal rouge */
+   .btn-primaire {
+       background-color: var(--rouge-profond);
+       color: var(--blanc);
+       border-color: var(--rouge-profond);
+   }
+   
+   .btn-primaire:hover {
+       background-color: var(--rouge-hover);
+       border-color: var(--rouge-hover);
+       color: var(--blanc);
+       transform: translateY(-2px);
+       box-shadow: var(--ombre-carte);
+   }
+   
+   /* Bouton contour rouge */
+   .btn-contour {
+       background-color: transparent;
+       color: var(--rouge-profond);
+       border-color: var(--rouge-profond);
+   }
+   
+   .btn-contour:hover {
+       background-color: var(--rouge-profond);
+       color: var(--blanc);
+       transform: translateY(-2px);
+   }
+   
+   /* Bouton contour blanc (sur fond sombre) */
+   .btn-contour-blanc {
+       background-color: transparent;
+       color: var(--blanc);
+       border-color: var(--blanc);
+   }
+   
+   .btn-contour-blanc:hover {
+       background-color: var(--blanc);
+       color: var(--rouge-profond);
+       transform: translateY(-2px);
+   }
+   
+   /* Bouton or/don */
+   .btn-or {
+       background-color: var(--or-doux);
+       color: var(--blanc);
+       border-color: var(--or-doux);
+   }
+   
+   .btn-or:hover {
+       background-color: var(--or-clair);
+       border-color: var(--or-clair);
+       color: var(--gris-texte);
+       transform: translateY(-2px);
+       box-shadow: var(--ombre-forte);
+   }
+   
+   /* Bouton WhatsApp */
+   .btn-whatsapp {
+       background-color: #25D366;
+       color: var(--blanc);
+       border-color: #25D366;
+   }
+   
+   .btn-whatsapp:hover {
+       background-color: #1EBE5A;
+       border-color: #1EBE5A;
+       color: var(--blanc);
+       transform: translateY(-2px);
+   }
+   
+   /* Tailles de boutons */
+   .btn-sm {
+       padding: 0.5rem 1.25rem;
+       font-size: var(--text-xs);
+   }
+   
+   .btn-lg {
+       padding: 1rem 2.5rem;
+       font-size: var(--text-lg);
+   }
+   
+   .btn-plein {
+       width: 100%;
+   }
+   
+   /* ============================================
+      8. CARTES
+      ============================================ */
+   
+   .carte {
+       background-color: var(--blanc);
+       border-radius: var(--radius-lg);
+       box-shadow: var(--ombre-legere);
+       overflow: hidden;
+       transition: all var(--transition-normale);
+   }
+   
+   .carte:hover {
+       transform: translateY(-5px);
+       box-shadow: var(--ombre-forte);
+   }
+   
+   .carte-corps {
+       padding: var(--espace-xl);
+   }
+   
+   .carte-image {
+       width: 100%;
+       height: 220px;
+       object-fit: cover;
+       display: block;
+   }
+   
+   /* ============================================
+      9. BADGES / ÉTIQUETTES
+      ============================================ */
+   
+   .badge {
+       display: inline-block;
+       padding: 0.25rem 0.75rem;
+       font-size: var(--text-xs);
+       font-weight: 600;
+       letter-spacing: 0.5px;
+       text-transform: uppercase;
+       border-radius: var(--radius-full);
+   }
+   
+   .badge-rouge {
+       background-color: var(--rouge-clair);
+       color: var(--rouge-profond);
+   }
+   
+   .badge-or {
+       background-color: var(--or-pale);
+       color: var(--or-doux);
+   }
+   
+   .badge-vert {
+       background-color: #E8F5E9;
+       color: #2E7D32;
+   }
+   
+   /* ============================================
+      10. GRILLES
+      ============================================ */
+   
+   .grille-3 {
+       display: grid;
+       grid-template-columns: repeat(3, 1fr);
+       gap: var(--espace-xl);
+   }
+   
+   .grille-2 {
+       display: grid;
+       grid-template-columns: repeat(2, 1fr);
+       gap: var(--espace-xl);
+   }
+   
+   .grille-4 {
+       display: grid;
+       grid-template-columns: repeat(4, 1fr);
+       gap: var(--espace-xl);
+   }
+   
+   /* ============================================
+      11. HEADER
+      ============================================ */
+   
+   .header {
+       position: fixed;
+       top: 0;
+       left: 0;
+       right: 0;
+       z-index: 1000;
+       background-color: transparent;
+       transition: all var(--transition-normale);
+       padding: var(--espace-lg) 0;
+   }
+   
+   .header.scrolled {
+       background-color: var(--blanc);
+       box-shadow: var(--ombre-header);
+       padding: var(--espace-md) 0;
+   }
+   
+   .header-inner {
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+       gap: var(--espace-xl);
+   }
+   
+   /* Logo */
+   .logo {
+       display: flex;
+       align-items: center;
+       gap: var(--espace-sm);
+       text-decoration: none;
+       flex-shrink: 0;
+   }
+   
+   .logo-croix {
+       font-size: var(--text-2xl);
+       color: var(--or-doux);
+       line-height: 1;
+   }
+   
+   .logo-texte {
+       display: flex;
+       flex-direction: column;
+       line-height: 1.1;
+   }
+   
+   .logo-principal {
+       font-family: var(--font-titre);
+       font-size: var(--text-xl);
+       font-weight: 700;
+       color: var(--rouge-profond);
+       transition: color var(--transition-normale);
+   }
+   
+   .logo-secondaire {
+       font-family: var(--font-corps);
+       font-size: var(--text-xs);
+       font-weight: 300;
+       color: var(--gris-clair);
+       letter-spacing: 1px;
+       text-transform: uppercase;
+       transition: color var(--transition-normale);
+   }
+   
+   /* Navigation */
+   .nav {
+       display: flex;
+       align-items: center;
+       gap: var(--espace-sm);
+       list-style: none;
+       padding: 0;
+       margin: 0;
+   }
+   
+   .nav-lien {
+       font-family: var(--font-corps);
+       font-size: var(--text-sm);
+       font-weight: 500;
+       color: var(--blanc);
+       text-decoration: none;
+       padding: var(--espace-xs) var(--espace-sm);
+       border-radius: var(--radius-sm);
+       transition: all var(--transition-normale);
+       white-space: nowrap;
+   }
+   
+   .header.scrolled .nav-lien {
+       color: var(--gris-texte);
+   }
+   
+   .nav-lien:hover {
+       color: var(--or-doux);
+   }
+   
+   .header.scrolled .nav-lien:hover {
+       color: var(--rouge-profond);
+   }
+   
+   .nav-lien.actif {
+       color: var(--or-doux);
+   }
+   
+   .header.scrolled .nav-lien.actif {
+       color: var(--rouge-profond);
+   }
+   
+   /* Bouton Don dans la nav */
+   .nav-lien.btn-don {
+       background-color: var(--rouge-profond);
+       color: var(--blanc) !important;
+       padding: 0.5rem 1.25rem;
+       border-radius: var(--radius-md);
+       font-weight: 600;
+   }
+   
+   .nav-lien.btn-don:hover {
+       background-color: var(--rouge-hover);
+       color: var(--blanc) !important;
+       transform: translateY(-1px);
+   }
+   
+   /* Sélecteur de langue */
+   .selecteur-langue {
+       display: flex;
+       align-items: center;
+       gap: 2px;
+       border: 1px solid rgba(255, 255, 255, 0.4);
+       border-radius: var(--radius-full);
+       padding: 2px;
+       flex-shrink: 0;
+   }
+   
+   .header.scrolled .selecteur-langue {
+       border-color: var(--gris-bordure);
+   }
+   
+   .btn-langue {
+       font-family: var(--font-corps);
+       font-size: var(--text-xs);
+       font-weight: 600;
+       color: rgba(255, 255, 255, 0.7);
+       background: none;
+       border: none;
+       padding: 0.3rem 0.6rem;
+       border-radius: var(--radius-full);
+       cursor: pointer;
+       transition: all var(--transition-normale);
+       letter-spacing: 0.5px;
+   }
+   
+   .header.scrolled .btn-langue {
+       color: var(--gris-clair);
+   }
+   
+   .btn-langue:hover {
+       color: var(--blanc);
+   }
+   
+   .header.scrolled .btn-langue:hover {
+       color: var(--gris-texte);
+   }
+   
+   .btn-langue.actif {
+       background-color: var(--or-doux);
+       color: var(--blanc) !important;
+   }
+   
+   /* Menu hamburger */
+   .menu-hamburger {
+       display: none;
+       flex-direction: column;
+       gap: 5px;
+       cursor: pointer;
+       padding: var(--espace-sm);
+       background: none;
+       border: none;
+   }
+   
+   .menu-hamburger span {
+       display: block;
+       width: 25px;
+       height: 2px;
+       background-color: var(--blanc);
+       border-radius: var(--radius-full);
+       transition: all var(--transition-normale);
+   }
+   
+   .header.scrolled .menu-hamburger span {
+       background-color: var(--gris-texte);
+   }
+   
+   /* ============================================
+      12. HERO / BANNIÈRE
+      ============================================ */
+   
+   .hero {
+       position: relative;
+       min-height: 100vh;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       overflow: hidden;
+   }
+   
+   .hero-image {
+       position: absolute;
+       inset: 0;
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+       object-position: center;
+       z-index: 0;
+   }
+   
+   .hero-overlay {
+       position: absolute;
+       inset: 0;
+       background: linear-gradient(
+           to bottom,
+           rgba(0, 0, 0, 0.4) 0%,
+           rgba(139, 30, 30, 0.7) 60%,
+           rgba(139, 30, 30, 0.85) 100%
+       );
+       z-index: 1;
+   }
+   
+   .hero-contenu {
+       position: relative;
+       z-index: 2;
+       text-align: center;
+       color: var(--blanc);
+       padding: var(--espace-2xl) var(--container-padding);
+       max-width: 900px;
+       margin: 0 auto;
+   }
+   
+   .hero-croix {
+       font-size: var(--text-3xl);
+       color: var(--or-doux);
+       margin-bottom: var(--espace-lg);
+       display: block;
+       animation: briller 3s ease-in-out infinite;
+   }
+   
+   .hero-titre {
+       font-family: var(--font-titre);
+       font-size: var(--text-6xl);
+       color: var(--blanc);
+       font-weight: 700;
+       margin-bottom: var(--espace-sm);
+       text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+   }
+   
+   .hero-lieu {
+       font-family: var(--font-corps);
+       font-size: var(--text-lg);
+       color: var(--or-clair);
+       letter-spacing: 3px;
+       text-transform: uppercase;
+       margin-bottom: var(--espace-xl);
+   }
+   
+   .hero-description {
+       font-family: var(--font-accent);
+       font-size: var(--text-xl);
+       color: rgba(255, 255, 255, 0.9);
+       font-style: italic;
+       line-height: 1.8;
+       margin-bottom: var(--espace-2xl);
+       max-width: 650px;
+       margin-left: auto;
+       margin-right: auto;
+   }
+   
+   .hero-boutons {
+       display: flex;
+       gap: var(--espace-md);
+       justify-content: center;
+       flex-wrap: wrap;
+   }
+   
+   /* Bannière des pages internes */
+   .banniere-page {
+       position: relative;
+       min-height: 320px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       overflow: hidden;
+       padding-top: 80px;
+   }
+   
+   .banniere-image {
+       position: absolute;
+       inset: 0;
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+       z-index: 0;
+   }
+   
+   .banniere-overlay {
+       position: absolute;
+       inset: 0;
+       background: var(--rouge-transparent);
+       z-index: 1;
+   }
+   
+   .banniere-contenu {
+       position: relative;
+       z-index: 2;
+       text-align: center;
+       color: var(--blanc);
+       padding: var(--espace-2xl);
+   }
+   
+   .banniere-titre {
+       font-family: var(--font-titre);
+       font-size: var(--text-5xl);
+       color: var(--blanc);
+       margin-bottom: var(--espace-sm);
+       text-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+   }
+   
+   /* Fil d'Ariane */
+   .fil-ariane {
+       display: flex;
+       align-items: center;
+       gap: var(--espace-sm);
+       font-size: var(--text-sm);
+       color: rgba(255, 255, 255, 0.8);
+       justify-content: center;
+       margin-top: var(--espace-sm);
+   }
+   
+   .fil-ariane a {
+       color: rgba(255, 255, 255, 0.8);
+       text-decoration: none;
+       transition: color var(--transition-normale);
+   }
+   
+   .fil-ariane a:hover {
+       color: var(--or-clair);
+   }
+   
+   .fil-ariane span {
+       color: rgba(255, 255, 255, 0.5);
+   }
+   
+   /* ============================================
+      13. FOOTER
+      ============================================ */
+   
+   .footer {
+       background-color: var(--rouge-profond);
+       color: var(--blanc);
+       padding: var(--espace-4xl) 0 0;
+   }
+   
+   .footer-grille {
+       display: grid;
+       grid-template-columns: 2fr 1fr 1fr 1fr;
+       gap: var(--espace-2xl);
+       padding-bottom: var(--espace-3xl);
+   }
+   
+   .footer-logo {
+       margin-bottom: var(--espace-lg);
+   }
+   
+   .footer-logo .logo-principal {
+       color: var(--blanc);
+   }
+   
+   .footer-logo .logo-secondaire {
+       color: rgba(255, 255, 255, 0.6);
+   }
+   
+   .footer-logo .logo-croix {
+       color: var(--or-clair);
+   }
+   
+   .footer-description {
+       font-size: var(--text-sm);
+       color: rgba(255, 255, 255, 0.75);
+       line-height: 1.8;
+       margin-bottom: var(--espace-lg);
+   }
+   
+   .footer-info {
+       display: flex;
+       flex-direction: column;
+       gap: var(--espace-sm);
+   }
+   
+   .footer-info-ligne {
+       display: flex;
+       align-items: flex-start;
+       gap: var(--espace-sm);
+       font-size: var(--text-sm);
+       color: rgba(255, 255, 255, 0.75);
+   }
+   
+   .footer-info-ligne i {
+       color: var(--or-doux);
+       margin-top: 3px;
+       flex-shrink: 0;
+       width: 16px;
+   }
+   
+   .footer-titre-col {
+       font-family: var(--font-titre);
+       font-size: var(--text-lg);
+       color: var(--or-clair);
+       margin-bottom: var(--espace-lg);
+       padding-bottom: var(--espace-sm);
+       border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+   }
+   
+   .footer-nav {
+       list-style: none;
+       padding: 0;
+       display: flex;
+       flex-direction: column;
+       gap: var(--espace-sm);
+   }
+   
+   .footer-nav li a {
+       font-size: var(--text-sm);
+       color: rgba(255, 255, 255, 0.75);
+       text-decoration: none;
+       transition: all var(--transition-normale);
+       display: flex;
+       align-items: center;
+       gap: var(--espace-xs);
+   }
+   
+   .footer-nav li a:hover {
+       color: var(--or-clair);
+       padding-left: var(--espace-xs);
+   }
+   
+   .footer-horaires {
+       display: flex;
+       flex-direction: column;
+       gap: var(--espace-sm);
+   }
+   
+   .footer-horaire-ligne {
+       font-size: var(--text-sm);
+       color: rgba(255, 255, 255, 0.75);
+       display: flex;
+       flex-direction: column;
+       gap: 2px;
+   }
+   
+   .footer-horaire-type {
+       color: var(--or-clair);
+       font-weight: 600;
+       font-size: var(--text-xs);
+       text-transform: uppercase;
+       letter-spacing: 0.5px;
+   }
+   
+   /* Réseaux sociaux */
+   .footer-reseaux {
+       display: flex;
+       gap: var(--espace-sm);
+       margin-top: var(--espace-md);
+   }
+   
+   .footer-reseau-btn {
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       width: 38px;
+       height: 38px;
+       border-radius: var(--radius-full);
+       background-color: rgba(255, 255, 255, 0.1);
+       color: var(--blanc);
+       text-decoration: none;
+       font-size: var(--text-sm);
+       transition: all var(--transition-normale);
+   }
+   
+   .footer-reseau-btn:hover {
+       background-color: var(--or-doux);
+       color: var(--blanc);
+       transform: translateY(-3px);
+   }
+   
+   /* Barre basse du footer */
+   .footer-bas {
+       border-top: 1px solid rgba(255, 255, 255, 0.15);
+       padding: var(--espace-lg) 0;
+       display: flex;
+       align-items: center;
+       justify-content: space-between;
+       flex-wrap: wrap;
+       gap: var(--espace-md);
+   }
+   
+   .footer-copyright {
+       font-size: var(--text-sm);
+       color: rgba(255, 255, 255, 0.6);
+   }
+   
+   .footer-liens-legaux {
+       display: flex;
+       gap: var(--espace-lg);
+       list-style: none;
+       padding: 0;
+   }
+   
+   .footer-liens-legaux a {
+       font-size: var(--text-sm);
+       color: rgba(255, 255, 255, 0.6);
+       text-decoration: none;
+       transition: color var(--transition-normale);
+   }
+   
+   .footer-liens-legaux a:hover {
+       color: var(--or-clair);
+   }
+   
+   /* ============================================
+      14. BOUTON RETOUR EN HAUT
+      ============================================ */
+   
+   .btn-top {
+       position: fixed;
+       bottom: var(--espace-xl);
+       right: var(--espace-xl);
+       width: 45px;
+       height: 45px;
+       background-color: var(--rouge-profond);
+       color: var(--blanc);
+       border: none;
+       border-radius: var(--radius-full);
+       cursor: pointer;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       font-size: var(--text-lg);
+       box-shadow: var(--ombre-forte);
+       opacity: 0;
+       visibility: hidden;
+       transform: translateY(20px);
+       transition: all var(--transition-normale);
+       z-index: 999;
+   }
+   
+   .btn-top.visible {
+       opacity: 1;
+       visibility: visible;
+       transform: translateY(0);
+   }
+   
+   .btn-top:hover {
+       background-color: var(--rouge-hover);
+       transform: translateY(-3px);
+   }
+   
+   /* ============================================
+      15. FORMULAIRES
+      ============================================ */
+   
+   .form-groupe {
+       margin-bottom: var(--espace-lg);
+   }
+   
+   .form-label {
+       display: block;
+       font-size: var(--text-sm);
+       font-weight: 600;
+       color: var(--gris-texte);
+       margin-bottom: var(--espace-xs);
+   }
+   
+   .form-input,
+   .form-select,
+   .form-textarea {
+       width: 100%;
+       padding: 0.75rem 1rem;
+       font-family: var(--font-corps);
+       font-size: var(--text-base);
+       color: var(--gris-texte);
+       background-color: var(--blanc);
+       border: 2px solid var(--gris-bordure);
+       border-radius: var(--radius-md);
+       outline: none;
+       transition: all var(--transition-normale);
+       appearance: none;
+   }
+   
+   .form-input:focus,
+   .form-select:focus,
+   .form-textarea:focus {
+       border-color: var(--rouge-profond);
+       box-shadow: 0 0 0 4px rgba(139, 30, 30, 0.08);
+   }
+   
+   .form-input.erreur,
+   .form-select.erreur,
+   .form-textarea.erreur {
+       border-color: #E53E3E;
+   }
+   
+   .form-textarea {
+       min-height: 150px;
+       resize: vertical;
+   }
+   
+   .form-erreur {
+       display: none;
+       font-size: var(--text-xs);
+       color: #E53E3E;
+       margin-top: var(--espace-xs);
+   }
+   
+   .form-erreur.visible {
+       display: block;
+   }
+   
+   .form-succes {
+       background-color: #F0FFF4;
+       border: 1px solid #68D391;
+       border-radius: var(--radius-md);
+       padding: var(--espace-lg);
+       text-align: center;
+       color: #276749;
+       display: none;
+   }
+   
+   .form-succes.visible {
+       display: block;
+   }
+   
+   /* Honeypot anti-spam */
+   .champ-honeypot {
+       display: none !important;
+       visibility: hidden;
+       position: absolute;
+       left: -9999px;
+   }
+   
+   /* ============================================
+      16. SECTION FOND ALTERNATIF
+      ============================================ */
+   
+   .fond-ivoire {
+       background-color: var(--ivoire);
+   }
+   
+   .fond-blanc {
+       background-color: var(--blanc);
+   }
+   
+   .fond-rouge {
+       background-color: var(--rouge-profond);
+   }
+   
+   .fond-gris {
+       background-color: var(--gris-fond);
+   }
+   
+   /* ============================================
+      17. ICÔNES DÉCORATIVES
+      ============================================ */
+   
+   .icone-ronde {
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       width: 60px;
+       height: 60px;
+       border-radius: var(--radius-full);
+       background-color: var(--rouge-clair);
+       color: var(--rouge-profond);
+       font-size: var(--text-2xl);
+       margin-bottom: var(--espace-md);
+       flex-shrink: 0;
+   }
+   
+   .icone-ronde.or {
+       background-color: var(--or-pale);
+       color: var(--or-doux);
+   }
+   
+   /* ============================================
+      18. ANIMATIONS CSS DE BASE
+      ============================================ */
+   
+   @keyframes briller {
+       0%, 100% { opacity: 1; transform: scale(1); }
+       50% { opacity: 0.8; transform: scale(1.05); }
+   }
+   
+   @keyframes pulse-don {
+       0%, 100% { box-shadow: 0 0 0 0 rgba(139, 30, 30, 0.4); }
+       50% { box-shadow: 0 0 0 12px rgba(139, 30, 30, 0); }
+   }
+   
+   @keyframes glisser-haut {
+       from { opacity: 0; transform: translateY(30px); }
+       to { opacity: 1; transform: translateY(0); }
+   }
+   
+   .animation-entree {
+       animation: glisser-haut 0.8s ease forwards;
+   }
+   
+   /* ============================================
+      19. UTILITAIRES
+      ============================================ */
+   
+   .texte-centre { text-align: center; }
+   .texte-gauche { text-align: left; }
+   .texte-droite { text-align: right; }
+   
+   .texte-rouge { color: var(--rouge-profond); }
+   .texte-or { color: var(--or-doux); }
+   .texte-blanc { color: var(--blanc); }
+   .texte-gris { color: var(--gris-clair); }
+   
+   .marge-haut-sm { margin-top: var(--espace-sm); }
+   .marge-haut-md { margin-top: var(--espace-md); }
+   .marge-haut-lg { margin-top: var(--espace-lg); }
+   .marge-haut-xl { margin-top: var(--espace-xl); }
+   .marge-haut-2xl { margin-top: var(--espace-2xl); }
+   
+   .marge-bas-sm { margin-bottom: var(--espace-sm); }
+   .marge-bas-md { margin-bottom: var(--espace-md); }
+   .marge-bas-lg { margin-bottom: var(--espace-lg); }
+   .marge-bas-xl { margin-bottom: var(--espace-xl); }
+   .marge-bas-2xl { margin-bottom: var(--espace-2xl); }
+   
+   .cache { display: none; }
+   .visible { display: block; }
+   
+   .separateur {
+       width: 100%;
+       height: 1px;
+       background-color: var(--gris-bordure);
+       margin: var(--espace-2xl) 0;
+   }
+   
+   .separateur-or {
+       width: 80px;
+       height: 2px;
+       background: linear-gradient(to right, var(--rouge-profond), var(--or-doux));
+       margin: var(--espace-lg) auto;
+       border-radius: var(--radius-full);
+   }

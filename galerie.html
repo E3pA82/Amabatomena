@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Galerie photos — Paroisse Saint Charles Borromée Ambatomena</title>
+    <meta name="description" content="Découvrez les photos de la vie de la Paroisse Saint Charles Borromée Ambatomena : messes, sacrements, activités des jeunes, actions sociales et fêtes paroissiales." />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <style>
+        /* ============================================
+           STYLES SPÉCIFIQUES — PAGE GALERIE
+           ============================================ */
+
+        .section-galerie-page {
+            background-color: var(--blanc);
+            padding: var(--espace-4xl) 0;
+        }
+
+        /* --- Filtres --- */
+        .galerie-filtres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--espace-sm);
+            justify-content: center;
+            margin-bottom: var(--espace-3xl);
+        }
+
+        .galerie-filtre {
+            padding: 0.5rem 1.25rem;
+            font-family: var(--font-corps);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            border: 2px solid var(--gris-bordure);
+            border-radius: var(--radius-full);
+            background: var(--blanc);
+            color: var(--gris-clair);
+            cursor: pointer;
+            transition: all var(--transition-normale);
+            letter-spacing: 0.3px;
+        }
+
+        .galerie-filtre:hover {
+            border-color: var(--rouge-profond);
+            color: var(--rouge-profond);
+        }
+
+        .galerie-filtre.actif {
+            background: var(--rouge-profond);
+            border-color: var(--rouge-profond);
+            color: var(--blanc);
+        }
+
+        /* --- Grille albums --- */
+        .albums-grille {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--espace-xl);
+        }
+
+        /* --- Carte album --- */
+        .galerie-album {
+            background: var(--blanc);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--ombre-legere);
+            transition: all var(--transition-normale);
+            cursor: pointer;
+        }
+
+        .galerie-album:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--ombre-forte);
+        }
+
+        .album-image-conteneur {
+            position: relative;
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .album-image-principale {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .galerie-album:hover .album-image-principale {
+            transform: scale(1.07);
+        }
+
+        .album-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(139, 30, 30, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .galerie-album:hover .album-overlay {
+            opacity: 1;
+        }
+
+        .album-overlay-texte {
+            color: var(--blanc);
+            font-size: var(--text-base);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: var(--espace-sm);
+        }
+
+        .album-badge-count {
+            position: absolute;
+            top: var(--espace-md);
+            right: var(--espace-md);
+            background: rgba(0,0,0,0.65);
+            color: var(--blanc);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .album-categorie-badge {
+            position: absolute;
+            top: var(--espace-md);
+            left: var(--espace-md);
+            background: var(--rouge-profond);
+            color: var(--blanc);
+            font-size: var(--text-xs);
+            font-weight: 700;
+            padding: 0.2rem 0.65rem;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .album-corps {
+            padding: var(--espace-lg) var(--espace-xl);
+        }
+
+        .album-titre {
+            font-family: var(--font-titre);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-xs);
+            line-height: 1.3;
+        }
+
+        .album-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--espace-md);
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            margin-bottom: var(--espace-md);
+        }
+
+        .album-meta i {
+            color: var(--rouge-profond);
+        }
+
+        .album-description {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            line-height: 1.7;
+            margin-bottom: var(--espace-lg);
+        }
+
+        .album-lien {
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--rouge-profond);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--espace-xs);
+            text-decoration: none;
+            transition: gap var(--transition-normale);
+        }
+
+        .album-lien:hover {
+            gap: var(--espace-sm);
+            color: var(--rouge-liturgique);
+        }
+
+        /* --- Modal album --- */
+        .modal-album {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            background: rgba(0,0,0,0.92);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .modal-album.ouverte {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-album-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--espace-lg) var(--espace-2xl);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            flex-shrink: 0;
+        }
+
+        .modal-album-titre {
+            font-family: var(--font-titre);
+            font-size: var(--text-2xl);
+            color: var(--blanc);
+        }
+
+        .modal-album-fermer {
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.7);
+            font-size: var(--text-2xl);
+            cursor: pointer;
+            transition: all var(--transition-normale);
+            padding: var(--espace-sm);
+            border-radius: var(--radius-full);
+        }
+
+        .modal-album-fermer:hover {
+            color: var(--blanc);
+            background: rgba(255,255,255,0.1);
+            transform: rotate(90deg);
+        }
+
+        .modal-album-grille {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--espace-sm);
+            padding: var(--espace-xl);
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-album-item {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+        }
+
+        .modal-album-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        .modal-album-item:hover img {
+            transform: scale(1.06);
+        }
+
+        /* --- Section stats galerie --- */
+        .section-stats-galerie {
+            background: var(--ivoire);
+            padding: var(--espace-3xl) 0;
+        }
+
+        .stats-galerie-grille {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--espace-xl);
+            text-align: center;
+        }
+
+        .stat-galerie {
+            padding: var(--espace-xl);
+            background: var(--blanc);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--ombre-legere);
+        }
+
+        .stat-galerie-nombre {
+            font-family: var(--font-titre);
+            font-size: var(--text-5xl);
+            font-weight: 700;
+            color: var(--rouge-profond);
+            display: block;
+            line-height: 1;
+            margin-bottom: var(--espace-sm);
+        }
+
+        .stat-galerie-label {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+        }
+
+        /* --- Section CTA galerie --- */
+        .section-cta-galerie {
+            background: var(--rouge-profond);
+            padding: var(--espace-3xl) 0;
+            text-align: center;
+        }
+
+        /* --- Aucun résultat --- */
+        .galerie-vide {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: var(--espace-4xl);
+            color: var(--gris-clair);
+        }
+
+        .galerie-vide i {
+            font-size: 3rem;
+            color: var(--gris-bordure);
+            margin-bottom: var(--espace-md);
+            display: block;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1023px) {
+            .albums-grille {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modal-album-grille {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stats-galerie-grille {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 639px) {
+            .albums-grille {
+                grid-template-columns: 1fr;
+            }
+
+            .galerie-filtres {
+                gap: var(--espace-xs);
+            }
+
+            .galerie-filtre {
+                font-size: var(--text-xs);
+                padding: 0.4rem 1rem;
+            }
+
+            .modal-album-grille {
+                grid-template-columns: repeat(2, 1fr);
+                padding: var(--espace-md);
+                gap: var(--espace-xs);
+            }
+
+            .modal-album-header {
+                padding: var(--espace-md);
+            }
+
+            .stats-galerie-grille {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ============================================
+     HEADER
+     ============================================ -->
+<header class="header scrolled" id="header">
+    <div class="container">
+        <div class="header-inner">
+
+            <a href="index.html" class="logo" aria-label="Paroisse Saint Charles Borromée - Accueil">
+                <span class="logo-croix" aria-hidden="true">✝</span>
+                <span class="logo-texte">
+                    <span class="logo-principal">SCB Ambatomena</span>
+                    <span class="logo-secondaire">Fianarantsoa — Madagascar</span>
+                </span>
+            </a>
+
+            <nav aria-label="Navigation principale">
+                <ul class="nav nav-desktop">
+                    <li><a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" class="nav-lien" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" class="nav-lien" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" class="nav-lien" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" class="nav-lien actif" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" class="nav-lien btn-don" data-i18n="nav.don">♥ Faire un don</a></li>
+                    <li><a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="selecteur-langue selecteur-langue-desktop" role="group" aria-label="Choisir la langue">
+                <button class="btn-langue actif" data-langue="fr">FR</button>
+                <button class="btn-langue" data-langue="mg">MG</button>
+                <button class="btn-langue" data-langue="en">EN</button>
+            </div>
+
+            <button class="menu-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">
+                <span></span><span></span><span></span>
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<!-- Menu mobile -->
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu mobile">
+    <a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a>
+    <a href="paroisse.html" class="nav-lien" data-i18n="nav.paroisse">La Paroisse</a>
+    <a href="horaires.html" class="nav-lien" data-i18n="nav.horaires">Horaires</a>
+    <a href="sacrements.html" class="nav-lien" data-i18n="nav.sacrements">Sacrements</a>
+    <a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a>
+    <a href="galerie.html" class="nav-lien" data-i18n="nav.galerie">Galerie</a>
+    <a href="don.html" class="nav-lien" data-i18n="nav.don">Faire un don</a>
+    <a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a>
+    <div class="menu-mobile-langue" role="group" aria-label="Choisir la langue">
+        <button class="btn-langue actif" data-langue="fr">FR</button>
+        <button class="btn-langue" data-langue="mg">MG</button>
+        <button class="btn-langue" data-langue="en">EN</button>
+    </div>
+</nav>
+
+<!-- ============================================
+     MAIN
+     ============================================ -->
+<main id="contenu-principal">
+
+    <!-- Bannière -->
+    <section class="banniere-page" aria-label="Bannière Galerie">
+        <img
+            class="banniere-image"
+            src="https://placehold.co/1920x600/8B1E1E/FAF7F0?text=Galerie"
+            alt="Galerie de la paroisse"
+            loading="eager"
+        />
+        <div class="banniere-overlay" aria-hidden="true"></div>
+        <div class="banniere-contenu">
+            <span class="croix-deco" aria-hidden="true">✝</span>
+            <h1 class="banniere-titre" data-i18n="galerie.page.titre">Galerie</h1>
+            <nav class="fil-ariane" aria-label="Fil d'Ariane">
+                <a href="index.html" data-i18n="nav.accueil">Accueil</a>
+                <span aria-hidden="true">›</span>
+                <span data-i18n="nav.galerie">Galerie</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ==================
+         ALBUMS
+         ================== -->
+    <section class="section-galerie-page" aria-labelledby="titre-galerie-page">
+        <div class="container">
+
+            <span class="croix-deco fade-in" aria-hidden="true">✝</span>
+            <h2
+                class="section-titre fade-in"
+                id="titre-galerie-page"
+                data-i18n="galerie.page.titre"
+            >
+                Galerie
+            </h2>
+            <p
+                class="section-sous-titre fade-in"
+                data-i18n="galerie.page.sous.titre"
+            >
+                Les moments de grâce de notre communauté
+            </p>
+
+            <!-- Filtres -->
+            <div
+                class="galerie-filtres fade-in"
+                role="group"
+                aria-label="Filtrer par catégorie"
+            >
+                <button
+                    class="galerie-filtre actif"
+                    data-categorie="tous"
+                    data-i18n="galerie.filtre.tous"
+                >
+                    Tous
+                </button>
+                <button
+                    class="galerie-filtre"
+                    data-categorie="messes"
+                    data-i18n="galerie.categorie.messes"
+                >
+                    Messes
+                </button>
+                <button
+                    class="galerie-filtre"
+                    data-categorie="sacrements"
+                    data-i18n="galerie.categorie.sacrements"
+                >
+                    Sacrements
+                </button>
+                <button
+                    class="galerie-filtre"
+                    data-categorie="jeunesse"
+                    data-i18n="galerie.categorie.jeunesse"
+                >
+                    Jeunesse
+                </button>
+                <button
+                    class="galerie-filtre"
+                    data-categorie="actions"
+                    data-i18n="galerie.categorie.actions"
+                >
+                    Actions sociales
+                </button>
+                <button
+                    class="galerie-filtre"
+                    data-categorie="fetes"
+                    data-i18n="galerie.categorie.fetes"
+                >
+                    Fêtes
+                </button>
+                <button
+                    class="galerie-filtre"
+                    data-categorie="pelerinages"
+                    data-i18n="galerie.categorie.pelerinages"
+                >
+                    Pèlerinages
+                </button>
+                <button
+                    class="galerie-filtre"
+                    data-categorie="archives"
+                    data-i18n="galerie.categorie.archives"
+                >
+                    Archives
+                </button>
+            </div>
+
+            <!-- Grille albums -->
+            <div class="albums-grille" id="albums-grille">
+
+                <!-- Album 1 — Pâques 2025 -->
+                <article
+                    class="galerie-album fade-in delai-1"
+                    data-categorie="messes"
+                    data-album-id="1"
+                    data-album-titre="Messe de Pâques 2025"
+                >
+                    <div class="album-image-conteneur">
+                        <img
+                            class="album-image-principale"
+                            src="https://placehold.co/800x500/8B1E1E/FAF7F0?text=Pâques+2025"
+                            alt="Messe de Pâques 2025"
+                            loading="lazy"
+                        />
+                        <div class="album-overlay" aria-hidden="true">
+                            <span class="album-overlay-texte">
+                                <i class="fas fa-images"></i>
+                                Voir l'album
+                            </span>
+                        </div>
+                        <span class="album-badge-count">
+                            <i class="fas fa-camera" aria-hidden="true"></i>
+                            8 photos
+                        </span>
+                        <span class="album-categorie-badge">Messes</span>
+                    </div>
+                    <div class="album-corps">
+                        <h3 class="album-titre">Messe de Pâques 2025</h3>
+                        <div class="album-meta">
+                            <span>
+                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                Avril 2025
+                            </span>
+                            <span>
+                                <i class="fas fa-images" aria-hidden="true"></i>
+                                8 photos
+                            </span>
+                        </div>
+                        <p class="album-description">
+                            La grande célébration de la Résurrection du Seigneur.
+                            Veillée pascale, baptêmes des catéchumènes
+                            et messe solennelle de Pâques.
+                        </p>
+                        <span class="album-lien" data-i18n="galerie.voir">
+                            Voir l'album
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Album 2 — Jeunesse -->
+                <article
+                    class="galerie-album fade-in delai-2"
+                    data-categorie="jeunesse"
+                    data-album-id="2"
+                    data-album-titre="Activités des jeunes — Mars 2025"
+                >
+                    <div class="album-image-conteneur">
+                        <img
+                            class="album-image-principale"
+                            src="https://placehold.co/800x500/D6A84F/FAF7F0?text=Jeunesse+2025"
+                            alt="Activités des jeunes Mars 2025"
+                            loading="lazy"
+                        />
+                        <div class="album-overlay" aria-hidden="true">
+                            <span class="album-overlay-texte">
+                                <i class="fas fa-images"></i>
+                                Voir l'album
+                            </span>
+                        </div>
+                        <span class="album-badge-count">
+                            <i class="fas fa-camera" aria-hidden="true"></i>
+                            12 photos
+                        </span>
+                        <span class="album-categorie-badge">Jeunesse</span>
+                    </div>
+                    <div class="album-corps">
+                        <h3 class="album-titre">Activités des jeunes — Mars 2025</h3>
+                        <div class="album-meta">
+                            <span>
+                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                Mars 2025
+                            </span>
+                            <span>
+                                <i class="fas fa-images" aria-hidden="true"></i>
+                                12 photos
+                            </span>
+                        </div>
+                        <p class="album-description">
+                            Weekend de retraite et activités de l'aumônerie
+                            des jeunes. Temps de prière, d'échanges
+                            et de fraternité.
+                        </p>
+                        <span class="album-lien" data-i18n="galerie.voir">
+                            Voir l'album
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Album 3 — Pèlerinage -->
+                <article
+                    class="galerie-album fade-in delai-3"
+                    data-categorie="pelerinages"
+                    data-album-id="3"
+                    data-album-titre="Pèlerinage diocésain 2025"
+                >
+                    <div class="album-image-conteneur">
+                        <img
+                            class="album-image-principale"
+                            src="https://placehold.co/800x500/B32424/FAF7F0?text=Pèlerinage+2025"
+                            alt="Pèlerinage diocésain 2025"
+                            loading="lazy"
+                        />
+                        <div class="album-overlay" aria-hidden="true">
+                            <span class="album-overlay-texte">
+                                <i class="fas fa-images"></i>
+                                Voir l'album
+                            </span>
+                        </div>
+                        <span class="album-badge-count">
+                            <i class="fas fa-camera" aria-hidden="true"></i>
+                            15 photos
+                        </span>
+                        <span class="album-categorie-badge">Pèlerinages</span>
+                    </div>
+                    <div class="album-corps">
+                        <h3 class="album-titre">Pèlerinage diocésain 2025</h3>
+                        <div class="album-meta">
+                            <span>
+                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                Février 2025
+                            </span>
+                            <span>
+                                <i class="fas fa-images" aria-hidden="true"></i>
+                                15 photos
+                            </span>
+                        </div>
+                        <p class="album-description">
+                            Participation au grand pèlerinage annuel
+                            du Diocèse de Fianarantsoa. Une marche de foi
+                            en communion avec tous les fidèles du diocèse.
+                        </p>
+                        <span class="album-lien" data-i18n="galerie.voir">
+                            Voir l'album
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Album 4 — Sacrements -->
+                <article
+                    class="galerie-album fade-in delai-1"
+                    data-categorie="sacrements"
+                    data-album-id="4"
+                    data-album-titre="Baptêmes et Confirmations 2024"
+                >
+                    <div class="album-image-conteneur">
+                        <img
+                            class="album-image-principale"
+                            src="https://placehold.co/800x500/2E2E2E/FAF7F0?text=Sacrements+2024"
+                            alt="Baptêmes et Confirmations 2024"
+                            loading="lazy"
+                        />
+                        <div class="album-overlay" aria-hidden="true">
+                            <span class="album-overlay-texte">
+                                <i class="fas fa-images"></i>
+                                Voir l'album
+                            </span>
+                        </div>
+                        <span class="album-badge-count">
+                            <i class="fas fa-camera" aria-hidden="true"></i>
+                            10 photos
+                        </span>
+                        <span class="album-categorie-badge">Sacrements</span>
+                    </div>
+                    <div class="album-corps">
+                        <h3 class="album-titre">Baptêmes et Confirmations 2024</h3>
+                        <div class="album-meta">
+                            <span>
+                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                Décembre 2024
+                            </span>
+                            <span>
+                                <i class="fas fa-images" aria-hidden="true"></i>
+                                10 photos
+                            </span>
+                        </div>
+                        <p class="album-description">
+                            Célébration des sacrements de l'initiation
+                            chrétienne pour les enfants et adultes
+                            de la paroisse en fin d'année 2024.
+                        </p>
+                        <span class="album-lien" data-i18n="galerie.voir">
+                            Voir l'album
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Album 5 — Actions sociales -->
+                <article
+                    class="galerie-album fade-in delai-2"
+                    data-categorie="actions"
+                    data-album-id="5"
+                    data-album-titre="Actions caritatives 2024"
+                >
+                    <div class="album-image-conteneur">
+                        <img
+                            class="album-image-principale"
+                            src="https://placehold.co/800x500/8B1E1E/E8C97A?text=Charité+2024"
+                            alt="Actions caritatives 2024"
+                            loading="lazy"
+                        />
+                        <div class="album-overlay" aria-hidden="true">
+                            <span class="album-overlay-texte">
+                                <i class="fas fa-images"></i>
+                                Voir l'album
+                            </span>
+                        </div>
+                        <span class="album-badge-count">
+                            <i class="fas fa-camera" aria-hidden="true"></i>
+                            9 photos
+                        </span>
+                        <span class="album-categorie-badge">Actions sociales</span>
+                    </div>
+                    <div class="album-corps">
+                        <h3 class="album-titre">Actions caritatives 2024</h3>
+                        <div class="album-meta">
+                            <span>
+                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                Novembre 2024
+                            </span>
+                            <span>
+                                <i class="fas fa-images" aria-hidden="true"></i>
+                                9 photos
+                            </span>
+                        </div>
+                        <p class="album-description">
+                            Distribution de vivres et de vêtements
+                            aux familles dans le besoin du quartier
+                            d'Ambatomena et des environs.
+                        </p>
+                        <span class="album-lien" data-i18n="galerie.voir">
+                            Voir l'album
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Album 6 — Fête paroissiale -->
+                <article
+                    class="galerie-album fade-in delai-3"
+                    data-categorie="fetes"
+                    data-album-id="6"
+                    data-album-titre="Fête de l'Assomption 2024"
+                >
+                    <div class="album-image-conteneur">
+                        <img
+                            class="album-image-principale"
+                            src="https://placehold.co/800x500/D6A84F/8B1E1E?text=Assomption+2024"
+                            alt="Fête de l'Assomption 2024"
+                            loading="lazy"
+                        />
+                        <div class="album-overlay" aria-hidden="true">
+                            <span class="album-overlay-texte">
+                                <i class="fas fa-images"></i>
+                                Voir l'album
+                            </span>
+                        </div>
+                        <span class="album-badge-count">
+                            <i class="fas fa-camera" aria-hidden="true"></i>
+                            20 photos
+                        </span>
+                        <span class="album-categorie-badge">Fêtes</span>
+                    </div>
+                    <div class="album-corps">
+                        <h3 class="album-titre">Fête de l'Assomption 2024</h3>
+                        <div class="album-meta">
+                            <span>
+                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                Août 2024
+                            </span>
+                            <span>
+                                <i class="fas fa-images" aria-hidden="true"></i>
+                                20 photos
+                            </span>
+                        </div>
+                        <p class="album-description">
+                            Grande fête paroissiale du 15 août.
+                            Messe solennelle, procession mariale,
+                            animations culturelles et repas communautaire.
+                        </p>
+                        <span class="album-lien" data-i18n="galerie.voir">
+                            Voir l'album
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         STATS GALERIE
+         ================== -->
+    <section class="section-stats-galerie" aria-label="Statistiques galerie">
+        <div class="container">
+            <div class="stats-galerie-grille">
+
+                <div class="stat-galerie fade-in delai-1">
+                    <span
+                        class="stat-galerie-nombre"
+                        data-compteur="6"
+                        data-duree="1500"
+                    >6</span>
+                    <p class="stat-galerie-label">Albums photos</p>
+                </div>
+
+                <div class="stat-galerie fade-in delai-2">
+                    <span
+                        class="stat-galerie-nombre"
+                        data-compteur="74"
+                        data-duree="2000"
+                    >74</span>
+                    <p class="stat-galerie-label">Photos publiées</p>
+                </div>
+
+                <div class="stat-galerie fade-in delai-3">
+                    <span
+                        class="stat-galerie-nombre"
+                        data-compteur="7"
+                        data-duree="1500"
+                    >7</span>
+                    <p class="stat-galerie-label">Catégories</p>
+                </div>
+
+                <div class="stat-galerie fade-in delai-4">
+                    <span
+                        class="stat-galerie-nombre"
+                        data-compteur="2024"
+                        data-duree="2000"
+                    >2024</span>
+                    <p class="stat-galerie-label">Depuis</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         CTA
+         ================== -->
+    <section class="section-cta-galerie" aria-label="Partager vos photos">
+        <div class="container">
+            <div style="max-width:600px;margin:0 auto;text-align:center;">
+                <span style="font-size:3rem;color:var(--or-doux);display:block;margin-bottom:var(--espace-lg);" aria-hidden="true">
+                    <i class="fas fa-camera"></i>
+                </span>
+                <h2 class="section-titre clair fade-in">
+                    Partagez vos photos
+                </h2>
+                <p class="section-sous-titre clair fade-in">
+                    Vous avez des photos de la vie de notre paroisse ?
+                    Envoyez-les nous pour enrichir notre galerie.
+                </p>
+                <div style="display:flex;gap:var(--espace-md);justify-content:center;flex-wrap:wrap;margin-top:var(--espace-xl);" class="fade-in">
+                    <a href="contact.html" class="btn btn-or">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        <span data-i18n="nav.contact">Nous contacter</span>
+                    </a>
+                    <a
+                        href="https://wa.me/261XXXXXXXXX"
+                        class="btn btn-whatsapp"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ============================================
+     MODAL ALBUM (généré par JS)
+     ============================================ -->
+<div
+    class="modal-album"
+    id="modal-album"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Album photos"
+>
+    <div class="modal-album-header">
+        <h2 class="modal-album-titre" id="modal-album-titre">Album</h2>
+        <button
+            class="modal-album-fermer"
+            id="modal-album-fermer"
+            aria-label="Fermer l'album"
+        >
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="modal-album-grille" id="modal-album-grille"></div>
+</div>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grille">
+
+            <div>
+                <div class="footer-logo">
+                    <a href="index.html" class="logo" aria-label="Accueil">
+                        <span class="logo-croix" style="color:var(--or-clair);" aria-hidden="true">✝</span>
+                        <span class="logo-texte">
+                            <span class="logo-principal" style="color:var(--blanc);">SCB Ambatomena</span>
+                            <span class="logo-secondaire" style="color:rgba(255,255,255,0.6);">Fianarantsoa — Madagascar</span>
+                        </span>
+                    </a>
+                </div>
+                <p class="footer-description" data-i18n="footer.description">
+                    Communauté catholique au cœur de Fianarantsoa,
+                    unie dans la prière, la charité et l'annonce de l'Évangile.
+                </p>
+                <div class="footer-reseaux" style="margin-top:1.5rem;">
+                    <a href="#" class="footer-reseau-btn" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="#" class="footer-reseau-btn" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/261XXXXXXXXX" class="footer-reseau-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.nav.titre">Navigation</h3>
+                <ul class="footer-nav">
+                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" data-i18n="nav.don">Faire un don</a></li>
+                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.horaires.titre">Horaires</h3>
+                <div class="footer-horaires">
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.dom">Dimanche</span>
+                        <span>07h00 — 09h30 — 16h00</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.sem">Semaine</span>
+                        <span>06h30 (Lun—Ven) — 07h00 (Sam)</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.conf">Confessions</span>
+                        <span>Samedi 15h00 — 17h00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.contact.titre">Contact</h3>
+                <div class="footer-info">
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <a href="tel:+261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;">+261 XX XX XXX XX</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <a href="https://wa.me/261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;" target="_blank" rel="noopener noreferrer">+261 XX XX XXX XX</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:contact@saintcharlesambatomena.org" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.8rem;">contact@saintcharlesambatomena.org</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bas">
+            <p class="footer-copyright" data-i18n="footer.droits">
+                © 2025 Paroisse Saint Charles Borromée Ambatomena — Tous droits réservés
+            </p>
+            <ul class="footer-liens-legaux">
+                <li><a href="mentions-legales.html" data-i18n="footer.mentions">Mentions légales</a></li>
+                <li><a href="confidentialite.html" data-i18n="footer.confidentialite">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+
+<script src="js/lang.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/gallery.js"></script>
+
+<!-- Script spécifique galerie page -->
+<script>
+/* ============================================
+   GALERIE PAGE — Données albums et modal
+   ============================================ */
+
+const DonneesAlbums = {
+    1: {
+        titre: 'Messe de Pâques 2025',
+        images: [
+            { src: 'https://placehold.co/800x600/8B1E1E/FAF7F0?text=Pâques+1', alt: 'Veillée pascale', legende: 'Veillée pascale' },
+            { src: 'https://placehold.co/800x600/9A2020/FAF7F0?text=Pâques+2', alt: 'Baptême catéchumènes', legende: 'Baptême des catéchumènes' },
+            { src: 'https://placehold.co/800x600/B32424/FAF7F0?text=Pâques+3', alt: 'Messe solennelle', legende: 'Messe solennelle de Pâques' },
+            { src: 'https://placehold.co/800x600/8B1E1E/E8C97A?text=Pâques+4', alt: 'Procession', legende: 'Procession pascale' },
+            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Pâques+5', alt: 'Communion', legende: 'Première communion' },
+            { src: 'https://placehold.co/800x600/2E2E2E/FAF7F0?text=Pâques+6', alt: 'Assemblée', legende: 'L\'assemblée des fidèles' },
+            { src: 'https://placehold.co/800x600/8B1E1E/FAF7F0?text=Pâques+7', alt: 'Enfants de chœur', legende: 'Les enfants de chœur' },
+            { src: 'https://placehold.co/800x600/B32424/E8C97A?text=Pâques+8', alt: 'Chorale', legende: 'La chorale paroissiale' }
+        ]
+    },
+    2: {
+        titre: 'Activités des jeunes — Mars 2025',
+        images: [
+            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Jeunes+1', alt: 'Retraite jeunes', legende: 'Retraite spirituelle' },
+            { src: 'https://placehold.co/800x600/E8C97A/2E2E2E?text=Jeunes+2', alt: 'Prière jeunes', legende: 'Temps de prière' },
+            { src: 'https://placehold.co/800x600/D6A84F/8B1E1E?text=Jeunes+3', alt: 'Partage', legende: 'Partage en groupe' },
+            { src: 'https://placehold.co/800x600/FAF7F0/8B1E1E?text=Jeunes+4', alt: 'Messe jeunes', legende: 'Messe des jeunes' },
+            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Jeunes+5', alt: 'Activité', legende: 'Activité créative' },
+            { src: 'https://placehold.co/800x600/8B1E1E/E8C97A?text=Jeunes+6', alt: 'Équipe', legende: 'L\'équipe d\'animation' }
+        ]
+    },
+    3: {
+        titre: 'Pèlerinage diocésain 2025',
+        images: [
+            { src: 'https://placehold.co/800x600/B32424/FAF7F0?text=Pèle+1', alt: 'Départ pèlerinage', legende: 'Départ du pèlerinage' },
+            { src: 'https://placehold.co/800x600/8B1E1E/FAF7F0?text=Pèle+2', alt: 'Marche', legende: 'La marche des pèlerins' },
+            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Pèle+3', alt: 'Célébration', legende: 'Célébration eucharistique' },
+            { src: 'https://placehold.co/800x600/2E2E2E/FAF7F0?text=Pèle+4', alt: 'Groupe paroisse', legende: 'Groupe de la paroisse' },
+            { src: 'https://placehold.co/800x600/B32424/E8C97A?text=Pèle+5', alt: 'Prière collective', legende: 'Prière collective' }
+        ]
+    },
+    4: {
+        titre: 'Baptêmes et Confirmations 2024',
+        images: [
+            { src: 'https://placehold.co/800x600/2E2E2E/FAF7F0?text=Sacr+1', alt: 'Baptême', legende: 'Cérémonie du baptême' },
+            { src: 'https://placehold.co/800x600/8B1E1E/FAF7F0?text=Sacr+2', alt: 'Confirmation', legende: 'Sacrement de la confirmation' },
+            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Sacr+3', alt: 'Famille', legende: 'Les familles' },
+            { src: 'https://placehold.co/800x600/B32424/FAF7F0?text=Sacr+4', alt: 'Imposition des mains', legende: 'Imposition des mains' }
+        ]
+    },
+    5: {
+        titre: 'Actions caritatives 2024',
+        images: [
+            { src: 'https://placehold.co/800x600/8B1E1E/E8C97A?text=Cari+1', alt: 'Distribution', legende: 'Distribution de vivres' },
+            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Cari+2', alt: 'Bénévoles', legende: 'Les bénévoles de la paroisse' },
+            { src: 'https://placehold.co/800x600/B32424/FAF7F0?text=Cari+3', alt: 'Familles', legende: 'Familles bénéficiaires' },
+            { src: 'https://placehold.co/800x600/2E2E2E/E8C97A?text=Cari+4', alt: 'Préparation', legende: 'Préparation des colis' }
+        ]
+    },
+    6: {
+        titre: 'Fête de l\'Assomption 2024',
+        images: [
+            { src: 'https://placehold.co/800x600/D6A84F/8B1E1E?text=Fête+1', alt: 'Procession', legende: 'Grande procession mariale' },
+            { src: 'https://placehold.co/800x600/8B1E1E/E8C97A?text=Fête+2', alt: 'Messe solennelle', legende: 'Messe solennelle du 15 août' },
+            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Fête+3', alt: 'Décoration', legende: 'Décoration de l\'église' },
+            { src: 'https://placehold.co/800x600/B32424/E8C97A?text=Fête+4', alt: 'Animation', legende: 'Animations culturelles' },
+            { src: 'https://placehold.co/800x600/2E2E2E/FAF7F0?text=Fête+5', alt: 'Repas', legende: 'Repas communautaire' },
+            { src: 'https://placehold.co/800x600/8B1E1E/FAF7F0?text=Fête+6', alt: 'Groupe', legende: 'Photo de groupe' }
+        ]
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function () {
+    initModalAlbum();
+    initClicsAlbums();
+});
+
+function initClicsAlbums() {
+    const albums = document.querySelectorAll('.galerie-album');
+    albums.forEach(function (album) {
+        album.addEventListener('click', function () {
+            const albumId = parseInt(this.getAttribute('data-album-id'));
+            const albumTitre = this.getAttribute('data-album-titre');
+            ouvrirModalAlbum(albumId, albumTitre);
+        });
+
+        album.setAttribute('tabindex', '0');
+        album.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const albumId = parseInt(this.getAttribute('data-album-id'));
+                const albumTitre = this.getAttribute('data-album-titre');
+                ouvrirModalAlbum(albumId, albumTitre);
+            }
+        });
+    });
+}
+
+function initModalAlbum() {
+    const modal = document.getElementById('modal-album');
+    const btnFermer = document.getElementById('modal-album-fermer');
+
+    if (!modal || !btnFermer) return;
+
+    btnFermer.addEventListener('click', fermerModalAlbum);
+
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) fermerModalAlbum();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('ouverte')) {
+            fermerModalAlbum();
+        }
+    });
+}
+
+function ouvrirModalAlbum(albumId, titre) {
+    const modal = document.getElementById('modal-album');
+    const titrElement = document.getElementById('modal-album-titre');
+    const grille = document.getElementById('modal-album-grille');
+
+    if (!modal || !grille) return;
+
+    const donnees = DonneesAlbums[albumId];
+    if (!donnees) return;
+
+    titrElement.textContent = titre || donnees.titre;
+    grille.innerHTML = '';
+
+    donnees.images.forEach(function (img, index) {
+        const item = document.createElement('div');
+        item.className = 'modal-album-item galerie-item';
+        item.setAttribute('data-src-grande', img.src);
+        item.setAttribute('data-legende', img.legende || '');
+        item.setAttribute('tabindex', '0');
+        item.setAttribute('role', 'button');
+        item.setAttribute('aria-label', img.alt);
+
+        const imgEl = document.createElement('img');
+        imgEl.src = img.src;
+        imgEl.alt = img.alt;
+        imgEl.loading = 'lazy';
+
+        item.appendChild(imgEl);
+        grille.appendChild(item);
+    });
+
+    modal.classList.add('ouverte');
+    document.body.style.overflow = 'hidden';
+
+    // Réinitialiser la lightbox avec les nouvelles images
+    if (window.SCBGalerie) {
+        setTimeout(function () {
+            window.SCBGalerie.reinitImagesDansAlbumsVisibles();
+            initGalerie();
+        }, 100);
+    }
+}
+
+function fermerModalAlbum() {
+    const modal = document.getElementById('modal-album');
+    if (!modal) return;
+    modal.classList.remove('ouverte');
+    document.body.style.overflow = '';
+}
+</script>
+
+</body>
+</html>

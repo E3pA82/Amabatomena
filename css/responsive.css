@@ -1,0 +1,442 @@
+/* ============================================
+   RESPONSIVE.CSS — Paroisse Saint Charles Borromée
+   Mobile First — Breakpoints
+   ============================================ */
+
+/* ============================================
+   BREAKPOINTS
+   Mobile  : < 640px
+   Tablette: 640px — 1024px
+   Desktop : > 1024px
+   Large   : > 1280px
+   ============================================ */
+
+/* ============================================
+   1. GRAND ÉCRAN (> 1280px)
+   ============================================ */
+
+   @media (min-width: 1280px) {
+    :root {
+        --container-max: 1200px;
+    }
+
+    .hero-titre {
+        font-size: 4.5rem;
+    }
+}
+
+/* ============================================
+   2. DESKTOP NORMAL (1024px — 1279px)
+   ============================================ */
+
+@media (max-width: 1279px) {
+    :root {
+        --container-max: 960px;
+    }
+
+    .footer-grille {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .footer-grille > *:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ============================================
+   3. TABLETTE (640px — 1023px)
+   ============================================ */
+
+@media (max-width: 1023px) {
+
+    /* Typographie */
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.6rem; }
+
+    .hero-titre {
+        font-size: 3rem;
+    }
+
+    .banniere-titre {
+        font-size: 2.5rem;
+    }
+
+    .section-titre {
+        font-size: 2rem;
+    }
+
+    /* Navigation — passer en hamburger */
+    .nav-desktop {
+        display: none;
+    }
+
+    .selecteur-langue-desktop {
+        display: none;
+    }
+
+    .menu-hamburger {
+        display: flex;
+    }
+
+    /* Grilles */
+    .grille-3 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .grille-4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .grille-2 {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    /* Section */
+    section {
+        padding: 3.5rem 0;
+    }
+
+    /* Hero */
+    .hero {
+        min-height: 90vh;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+    /* Footer */
+    .footer-grille {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .footer-grille > *:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bas {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    /* Lightbox navigation */
+    .lightbox-nav {
+        width: 42px;
+        height: 42px;
+        font-size: 1.2rem;
+    }
+
+    .lightbox-nav.precedent { left: 1rem; }
+    .lightbox-nav.suivant { right: 1rem; }
+}
+
+/* ============================================
+   4. MOBILE (< 640px)
+   ============================================ */
+
+@media (max-width: 639px) {
+
+    /* Variables ajustées */
+    :root {
+        --container-padding: 1rem;
+        --espace-4xl: 3.5rem;
+        --espace-3xl: 2.5rem;
+        --espace-2xl: 2rem;
+    }
+
+    /* Typographie */
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+    h3 { font-size: 1.4rem; }
+    h4 { font-size: 1.2rem; }
+
+    .hero-titre {
+        font-size: 2.25rem;
+    }
+
+    .banniere-titre {
+        font-size: 2rem;
+    }
+
+    .section-titre {
+        font-size: 1.75rem;
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+    }
+
+    /* Section */
+    section {
+        padding: 3rem 0;
+    }
+
+    /* Hero */
+    .hero {
+        min-height: 100svh;
+    }
+
+    .hero-boutons {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .hero-boutons .btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+    }
+
+    .banniere-page {
+        min-height: 220px;
+    }
+
+    /* Grilles — tout en colonne */
+    .grille-3,
+    .grille-4,
+    .grille-2 {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    /* Cartes */
+    .carte-corps {
+        padding: 1.25rem;
+    }
+
+    /* Boutons */
+    .btn-lg {
+        font-size: 1rem;
+        padding: 0.85rem 1.75rem;
+    }
+
+    /* Header */
+    .header {
+        padding: 1rem 0;
+    }
+
+    .header.scrolled {
+        padding: 0.75rem 0;
+    }
+
+    /* Footer */
+    .footer-grille {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bas {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .footer-liens-legaux {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .footer {
+        padding-top: 2.5rem;
+    }
+
+    /* Formulaires */
+    .form-input,
+    .form-select,
+    .form-textarea {
+        font-size: 1rem;
+    }
+
+    /* Lightbox */
+    .lightbox-image {
+        max-width: 95vw;
+        max-height: 70vh;
+    }
+
+    .lightbox-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .lightbox-nav.precedent { left: 0.5rem; }
+    .lightbox-nav.suivant { right: 0.5rem; }
+
+    .lightbox-fermer {
+        top: 1rem;
+        right: 1rem;
+        font-size: 1.5rem;
+    }
+
+    /* Blockquote */
+    blockquote {
+        font-size: 1.05rem;
+        padding: 1rem 1.25rem;
+    }
+
+    /* Bouton retour en haut */
+    .btn-top {
+        bottom: 1.25rem;
+        right: 1.25rem;
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    /* Fil d'Ariane */
+    .fil-ariane {
+        font-size: 0.8rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Séparateur */
+    .separateur {
+        margin: 1.5rem 0;
+    }
+
+    /* Toast */
+    .toast {
+        width: 90%;
+        text-align: center;
+        white-space: normal;
+    }
+
+    /* Modal */
+    .modal-boite {
+        padding: 1.5rem;
+        border-radius: 12px;
+    }
+
+    /* Menu mobile — sélecteur langue */
+    .menu-mobile-langue {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .menu-mobile-langue .btn-langue {
+        font-size: 0.875rem;
+        padding: 0.4rem 0.9rem;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 999px;
+        color: rgba(255, 255, 255, 0.8);
+        background: none;
+        cursor: pointer;
+    }
+
+    .menu-mobile-langue .btn-langue.actif {
+        background-color: var(--or-doux);
+        color: var(--blanc);
+        border-color: var(--or-doux);
+    }
+}
+
+/* ============================================
+   5. TRÈS PETIT MOBILE (< 380px)
+   ============================================ */
+
+@media (max-width: 379px) {
+
+    .hero-titre {
+        font-size: 1.85rem;
+    }
+
+    .section-titre {
+        font-size: 1.5rem;
+    }
+
+    .banniere-titre {
+        font-size: 1.75rem;
+    }
+
+    :root {
+        --container-padding: 0.875rem;
+    }
+}
+
+/* ============================================
+   6. PRÉFÉRENCE MOUVEMENT RÉDUIT
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .fade-in,
+    .fade-in-left,
+    .fade-in-right,
+    .fade-in-haut,
+    .scale-in {
+        opacity: 1;
+        transform: none;
+    }
+
+    .anim-ken-burns,
+    .anim-croix,
+    .anim-pulse-don,
+    .anim-flotter {
+        animation: none;
+    }
+}
+
+/* ============================================
+   7. MODE IMPRESSION
+   ============================================ */
+
+@media print {
+
+    .header,
+    .footer,
+    .btn-top,
+    .menu-hamburger,
+    .selecteur-langue {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 2rem 0;
+    }
+
+    .hero-overlay {
+        display: none;
+    }
+
+    .hero-titre,
+    .hero-description {
+        color: black;
+        text-shadow: none;
+    }
+
+    a {
+        color: black;
+        text-decoration: underline;
+    }
+
+    section {
+        padding: 1.5rem 0;
+        break-inside: avoid;
+    }
+}

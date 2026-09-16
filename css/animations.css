@@ -1,0 +1,607 @@
+/* ============================================
+   ANIMATIONS.CSS — Paroisse Saint Charles Borromée
+   Animations au scroll + transitions
+   ============================================ */
+
+/* ============================================
+   1. ÉTATS INITIAUX — éléments cachés
+   ============================================ */
+
+   .fade-in {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scale-in {
+    opacity: 0;
+    transform: scale(0.88);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in-haut {
+    opacity: 0;
+    transform: translateY(-30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* ============================================
+   2. ÉTAT VISIBLE — classe ajoutée par JS
+   ============================================ */
+
+.fade-in.visible,
+.fade-in-left.visible,
+.fade-in-right.visible,
+.fade-in-haut.visible {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+.scale-in.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ============================================
+   3. DÉLAIS ÉCHELONNÉS
+   ============================================ */
+
+.delai-1 { transition-delay: 0.1s; }
+.delai-2 { transition-delay: 0.2s; }
+.delai-3 { transition-delay: 0.3s; }
+.delai-4 { transition-delay: 0.4s; }
+.delai-5 { transition-delay: 0.5s; }
+.delai-6 { transition-delay: 0.6s; }
+.delai-7 { transition-delay: 0.7s; }
+
+/* ============================================
+   4. ANIMATIONS KEYFRAMES
+   ============================================ */
+
+/* Brillance de la croix hero */
+@keyframes briller-croix {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        text-shadow: 0 0 10px rgba(214, 168, 79, 0.3);
+    }
+    50% {
+        opacity: 0.85;
+        transform: scale(1.08);
+        text-shadow: 0 0 25px rgba(214, 168, 79, 0.6);
+    }
+}
+
+/* Pulsation bouton don */
+@keyframes pulse-don {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(214, 168, 79, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 0 14px rgba(214, 168, 79, 0);
+    }
+}
+
+/* Flottement léger */
+@keyframes flotter {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Ken Burns sur l'image hero */
+@keyframes ken-burns {
+    0% {
+        transform: scale(1) translate(0, 0);
+    }
+    50% {
+        transform: scale(1.06) translate(-1%, -0.5%);
+    }
+    100% {
+        transform: scale(1) translate(0, 0);
+    }
+}
+
+/* Glissement depuis le bas — hero texte */
+@keyframes glisser-bas-vers-haut {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apparition douce */
+@keyframes apparition {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Rotation lente */
+@keyframes rotation-lente {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Clignotement doux */
+@keyframes clignotement-doux {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Ligne qui s'étend */
+@keyframes ligne-etend {
+    from { width: 0; }
+    to { width: 60px; }
+}
+
+/* Shake pour erreur formulaire */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+/* Bounce doux */
+@keyframes bounce-doux {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-12px); }
+    60% { transform: translateY(-6px); }
+}
+
+/* ============================================
+   5. CLASSES D'ANIMATION DIRECTE
+   ============================================ */
+
+/* Croix hero animée */
+.anim-croix {
+    animation: briller-croix 3.5s ease-in-out infinite;
+}
+
+/* Bouton don pulsant */
+.anim-pulse-don {
+    animation: pulse-don 2.5s ease-in-out infinite;
+}
+
+/* Flottement (icônes, illustrations) */
+.anim-flotter {
+    animation: flotter 4s ease-in-out infinite;
+}
+
+/* Image hero Ken Burns */
+.anim-ken-burns {
+    animation: ken-burns 18s ease-in-out infinite;
+}
+
+/* Entrée hero titre */
+.anim-hero-titre {
+    animation: glisser-bas-vers-haut 1s ease 0.3s both;
+}
+
+/* Entrée hero lieu */
+.anim-hero-lieu {
+    animation: glisser-bas-vers-haut 1s ease 0.5s both;
+}
+
+/* Entrée hero description */
+.anim-hero-description {
+    animation: glisser-bas-vers-haut 1s ease 0.7s both;
+}
+
+/* Entrée hero boutons */
+.anim-hero-boutons {
+    animation: glisser-bas-vers-haut 1s ease 0.9s both;
+}
+
+/* Entrée hero croix */
+.anim-hero-croix {
+    animation: apparition 1.2s ease 0.1s both;
+}
+
+/* Erreur formulaire */
+.anim-erreur {
+    animation: shake 0.5s ease;
+}
+
+/* ============================================
+   6. TRANSITIONS DES CARTES
+   ============================================ */
+
+.carte-actualite {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.carte-actualite:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 35px rgba(139, 30, 30, 0.15);
+}
+
+/* Image dans la carte au hover */
+.carte-actualite:hover .carte-image {
+    transform: scale(1.06);
+}
+
+.carte-image {
+    transition: transform 0.5s ease;
+    overflow: hidden;
+}
+
+/* ============================================
+   7. TRANSITIONS DES IMAGES GALERIE
+   ============================================ */
+
+.galerie-item {
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.galerie-item img {
+    transition: transform 0.5s ease;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.galerie-item:hover img {
+    transform: scale(1.08);
+}
+
+/* Overlay au hover */
+.galerie-item-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(139, 30, 30, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.galerie-item:hover .galerie-item-overlay {
+    opacity: 1;
+}
+
+.galerie-item-overlay i {
+    color: var(--blanc);
+    font-size: 2rem;
+    transform: scale(0.7);
+    transition: transform 0.35s ease;
+}
+
+.galerie-item:hover .galerie-item-overlay i {
+    transform: scale(1);
+}
+
+/* ============================================
+   8. TRANSITIONS DES BOUTONS
+   ============================================ */
+
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Effet ripple au clic */
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.15);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: inherit;
+}
+
+.btn:active::after {
+    opacity: 1;
+}
+
+/* ============================================
+   9. TRANSITIONS DU HEADER
+   ============================================ */
+
+.header {
+    transition:
+        background-color 0.4s ease,
+        box-shadow 0.4s ease,
+        padding 0.4s ease;
+}
+
+/* ============================================
+   10. LIGHTBOX — GALERIE
+   ============================================ */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.lightbox.ouverte {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-image {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 4px;
+    transform: scale(0.88);
+    transition: transform 0.35s ease;
+}
+
+.lightbox.ouverte .lightbox-image {
+    transform: scale(1);
+}
+
+.lightbox-fermer {
+    position: absolute;
+    top: var(--espace-xl);
+    right: var(--espace-xl);
+    background: none;
+    border: none;
+    color: var(--blanc);
+    font-size: 2rem;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 1;
+    line-height: 1;
+}
+
+.lightbox-fermer:hover {
+    opacity: 1;
+    transform: rotate(90deg) scale(1.1);
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--blanc);
+    font-size: 1.5rem;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.lightbox-nav.precedent { left: var(--espace-xl); }
+.lightbox-nav.suivant { right: var(--espace-xl); }
+
+.lightbox-compteur {
+    position: absolute;
+    bottom: var(--espace-xl);
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--text-sm);
+    font-family: var(--font-corps);
+}
+
+/* ============================================
+   11. MENU MOBILE — ANIMATIONS
+   ============================================ */
+
+.menu-mobile {
+    position: fixed;
+    inset: 0;
+    background-color: var(--rouge-profond);
+    z-index: 998;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease,
+        transform 0.4s ease;
+}
+
+.menu-mobile.ouvert {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.menu-mobile .nav-lien {
+    font-size: var(--text-2xl);
+    font-family: var(--font-titre);
+    color: var(--blanc);
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        color 0.2s ease;
+}
+
+.menu-mobile.ouvert .nav-lien {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Délais pour l'apparition des liens */
+.menu-mobile.ouvert .nav-lien:nth-child(1) { transition-delay: 0.1s; }
+.menu-mobile.ouvert .nav-lien:nth-child(2) { transition-delay: 0.15s; }
+.menu-mobile.ouvert .nav-lien:nth-child(3) { transition-delay: 0.2s; }
+.menu-mobile.ouvert .nav-lien:nth-child(4) { transition-delay: 0.25s; }
+.menu-mobile.ouvert .nav-lien:nth-child(5) { transition-delay: 0.3s; }
+.menu-mobile.ouvert .nav-lien:nth-child(6) { transition-delay: 0.35s; }
+.menu-mobile.ouvert .nav-lien:nth-child(7) { transition-delay: 0.4s; }
+.menu-mobile.ouvert .nav-lien:nth-child(8) { transition-delay: 0.45s; }
+
+.menu-mobile .nav-lien:hover {
+    color: var(--or-clair);
+}
+
+/* Transformation hamburger → croix */
+.menu-hamburger.ouvert span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-hamburger.ouvert span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.menu-hamburger.ouvert span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.menu-hamburger span {
+    transition:
+        transform 0.35s ease,
+        opacity 0.35s ease;
+}
+
+/* ============================================
+   12. MODAL — GÉNÉRIQUE
+   ============================================ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--espace-xl);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.ouverte {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-boite {
+    background: var(--blanc);
+    border-radius: var(--radius-xl);
+    padding: var(--espace-2xl);
+    max-width: 550px;
+    width: 100%;
+    position: relative;
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.35s ease;
+    box-shadow: var(--ombre-forte);
+}
+
+.modal-overlay.ouverte .modal-boite {
+    transform: scale(1) translateY(0);
+}
+
+/* ============================================
+   13. NOTIFICATIONS / TOASTS
+   ============================================ */
+
+.toast {
+    position: fixed;
+    bottom: var(--espace-2xl);
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--gris-texte);
+    color: var(--blanc);
+    padding: var(--espace-md) var(--espace-xl);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    z-index: 9000;
+    opacity: 0;
+    transition: all 0.4s ease;
+    white-space: nowrap;
+    box-shadow: var(--ombre-forte);
+}
+
+.toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast.succes {
+    background: #276749;
+}
+
+.toast.erreur {
+    background: #C53030;
+}
+
+/* ============================================
+   14. SÉPARATEUR ANIMÉ
+   ============================================ */
+
+.ligne-animee {
+    width: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--rouge-profond), var(--or-doux));
+    border-radius: 999px;
+    margin: var(--espace-md) auto;
+    transition: width 1s ease;
+}
+
+.ligne-animee.visible {
+    width: 60px;
+}
+
+/* ============================================
+   15. SKELETON LOADING (placeholder)
+   ============================================ */
+
+@keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.skeleton {
+    background: var(--gris-bordure);
+    border-radius: var(--radius-md);
+    animation: skeleton-pulse 1.8s ease-in-out infinite;
+}

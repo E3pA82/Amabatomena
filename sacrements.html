@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Les Sacrements — Paroisse Saint Charles Borromée Ambatomena</title>
+    <meta name="description" content="Découvrez les 7 sacrements de l'Église catholique célébrés à la Paroisse Saint Charles Borromée Ambatomena : baptême, eucharistie, confirmation, réconciliation, mariage, onction des malades et funérailles." />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <style>
+        /* ============================================
+           STYLES SPÉCIFIQUES — PAGE SACREMENTS
+           ============================================ */
+
+        /* --- Intro --- */
+        .section-sacrements-intro {
+            background: var(--blanc);
+            padding: var(--espace-4xl) 0 var(--espace-2xl);
+        }
+
+        .sacrements-intro-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--espace-3xl);
+            align-items: center;
+            margin-top: var(--espace-3xl);
+        }
+
+        .sacrements-intro-texte p {
+            font-size: var(--text-lg);
+            line-height: 1.9;
+            color: var(--gris-texte);
+        }
+
+        .sacrements-intro-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--ombre-forte);
+        }
+
+        .sacrements-intro-image img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- Navigation rapide --- */
+        .nav-sacrements {
+            background: var(--ivoire);
+            padding: var(--espace-xl) 0;
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+            border-bottom: 1px solid var(--gris-bordure);
+        }
+
+        .nav-sacrements-liste {
+            display: flex;
+            gap: var(--espace-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-sacrement-btn {
+            padding: 0.45rem 1rem;
+            font-size: var(--text-xs);
+            font-weight: 600;
+            font-family: var(--font-corps);
+            color: var(--gris-clair);
+            background: var(--blanc);
+            border: 2px solid var(--gris-bordure);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all var(--transition-normale);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-sacrement-btn:hover,
+        .nav-sacrement-btn.actif {
+            background: var(--rouge-profond);
+            border-color: var(--rouge-profond);
+            color: var(--blanc);
+        }
+
+        /* --- Section sacrements --- */
+        .section-sacrements-liste {
+            background: var(--blanc);
+            padding: var(--espace-4xl) 0;
+        }
+
+        /* --- Carte sacrement --- */
+        .sacrement-item {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 0;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--ombre-legere);
+            margin-bottom: var(--espace-2xl);
+            background: var(--blanc);
+            border: 1px solid var(--gris-bordure);
+            transition: box-shadow var(--transition-normale);
+        }
+
+        .sacrement-item:hover {
+            box-shadow: var(--ombre-forte);
+        }
+
+        .sacrement-item.inverse {
+            grid-template-columns: 1fr 380px;
+        }
+
+        .sacrement-item.inverse .sacrement-image {
+            order: 2;
+        }
+
+        .sacrement-item.inverse .sacrement-contenu {
+            order: 1;
+        }
+
+        .sacrement-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sacrement-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+            min-height: 320px;
+        }
+
+        .sacrement-item:hover .sacrement-image img {
+            transform: scale(1.05);
+        }
+
+        .sacrement-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to right,
+                transparent 60%,
+                rgba(139, 30, 30, 0.15)
+            );
+        }
+
+        .sacrement-item.inverse .sacrement-image-overlay {
+            background: linear-gradient(
+                to left,
+                transparent 60%,
+                rgba(139, 30, 30, 0.15)
+            );
+        }
+
+        .sacrement-numero {
+            position: absolute;
+            top: var(--espace-lg);
+            left: var(--espace-lg);
+            width: 45px;
+            height: 45px;
+            background: var(--rouge-profond);
+            color: var(--blanc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-titre);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            box-shadow: var(--ombre-legere);
+        }
+
+        .sacrement-contenu {
+            padding: var(--espace-2xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: var(--espace-md);
+        }
+
+        .sacrement-header {
+            display: flex;
+            align-items: center;
+            gap: var(--espace-md);
+            margin-bottom: var(--espace-sm);
+        }
+
+        .sacrement-icone {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--rouge-clair);
+            color: var(--rouge-profond);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            transition: all var(--transition-normale);
+        }
+
+        .sacrement-item:hover .sacrement-icone {
+            background: var(--rouge-profond);
+            color: var(--blanc);
+        }
+
+        .sacrement-nom {
+            font-family: var(--font-titre);
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            color: var(--rouge-profond);
+            margin: 0;
+        }
+
+        .sacrement-description {
+            font-size: var(--text-base);
+            color: var(--gris-texte);
+            line-height: 1.9;
+        }
+
+        .sacrement-infos {
+            background: var(--ivoire);
+            border-radius: var(--radius-md);
+            padding: var(--espace-lg);
+            border-left: 4px solid var(--or-doux);
+        }
+
+        .sacrement-infos h4 {
+            font-size: var(--text-sm);
+            font-weight: 700;
+            color: var(--gris-texte);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--espace-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--espace-xs);
+        }
+
+        .sacrement-infos h4 i {
+            color: var(--or-doux);
+        }
+
+        .sacrement-infos p {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .sacrement-boutons {
+            display: flex;
+            gap: var(--espace-sm);
+            flex-wrap: wrap;
+        }
+
+        /* --- Citation centrale --- */
+        .section-citation-sacrements {
+            background: var(--rouge-profond);
+            padding: var(--espace-3xl) 0;
+            text-align: center;
+        }
+
+        .citation-sacrements-texte {
+            font-family: var(--font-accent);
+            font-size: var(--text-2xl);
+            font-style: italic;
+            color: rgba(255,255,255,0.95);
+            line-height: 1.9;
+            max-width: 750px;
+            margin: 0 auto var(--espace-lg);
+        }
+
+        .citation-sacrements-ref {
+            font-size: var(--text-sm);
+            color: var(--or-clair);
+            font-weight: 600;
+        }
+
+        /* --- CTA contact --- */
+        .section-cta-sacrements {
+            background: var(--ivoire);
+            padding: var(--espace-3xl) 0;
+            text-align: center;
+        }
+
+        .cta-sacrements-grille {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--espace-xl);
+            margin-top: var(--espace-3xl);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-sacrement-carte {
+            background: var(--blanc);
+            border-radius: var(--radius-lg);
+            padding: var(--espace-xl);
+            text-align: center;
+            box-shadow: var(--ombre-legere);
+            transition: all var(--transition-normale);
+        }
+
+        .cta-sacrement-carte:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--ombre-forte);
+        }
+
+        .cta-sacrement-icone {
+            font-size: 2rem;
+            color: var(--rouge-profond);
+            margin-bottom: var(--espace-md);
+            display: block;
+        }
+
+        .cta-sacrement-titre {
+            font-family: var(--font-titre);
+            font-size: var(--text-lg);
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-sm);
+        }
+
+        .cta-sacrement-texte {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            line-height: 1.7;
+            margin-bottom: var(--espace-lg);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 1023px) {
+            .sacrement-item,
+            .sacrement-item.inverse {
+                grid-template-columns: 1fr;
+            }
+
+            .sacrement-item.inverse .sacrement-image,
+            .sacrement-item.inverse .sacrement-contenu {
+                order: unset;
+            }
+
+            .sacrement-image img {
+                min-height: 250px;
+                height: 250px;
+            }
+
+            .sacrements-intro-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-sacrements-grille {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 639px) {
+            .nav-sacrements {
+                top: 60px;
+            }
+
+            .sacrement-nom {
+                font-size: var(--text-2xl);
+            }
+
+            .sacrement-boutons {
+                flex-direction: column;
+            }
+
+            .sacrement-boutons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .citation-sacrements-texte {
+                font-size: var(--text-xl);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="header scrolled" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="Paroisse Saint Charles Borromée - Accueil">
+                <span class="logo-croix" aria-hidden="true">✝</span>
+                <span class="logo-texte">
+                    <span class="logo-principal">SCB Ambatomena</span>
+                    <span class="logo-secondaire">Fianarantsoa — Madagascar</span>
+                </span>
+            </a>
+            <nav aria-label="Navigation principale">
+                <ul class="nav nav-desktop">
+                    <li><a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" class="nav-lien" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" class="nav-lien" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" class="nav-lien actif" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" class="nav-lien" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" class="nav-lien btn-don" data-i18n="nav.don">♥ Faire un don</a></li>
+                    <li><a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="selecteur-langue selecteur-langue-desktop" role="group" aria-label="Choisir la langue">
+                <button class="btn-langue actif" data-langue="fr">FR</button>
+                <button class="btn-langue" data-langue="mg">MG</button>
+                <button class="btn-langue" data-langue="en">EN</button>
+            </div>
+            <button class="menu-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Menu mobile -->
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu mobile">
+    <a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a>
+    <a href="paroisse.html" class="nav-lien" data-i18n="nav.paroisse">La Paroisse</a>
+    <a href="horaires.html" class="nav-lien" data-i18n="nav.horaires">Horaires</a>
+    <a href="sacrements.html" class="nav-lien" data-i18n="nav.sacrements">Sacrements</a>
+    <a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a>
+    <a href="galerie.html" class="nav-lien" data-i18n="nav.galerie">Galerie</a>
+    <a href="don.html" class="nav-lien" data-i18n="nav.don">Faire un don</a>
+    <a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a>
+    <div class="menu-mobile-langue" role="group" aria-label="Choisir la langue">
+        <button class="btn-langue actif" data-langue="fr">FR</button>
+        <button class="btn-langue" data-langue="mg">MG</button>
+        <button class="btn-langue" data-langue="en">EN</button>
+    </div>
+</nav>
+
+<main id="contenu-principal">
+
+    <!-- Bannière -->
+    <section class="banniere-page" aria-label="Bannière Sacrements">
+        <img
+            class="banniere-image"
+            src="https://placehold.co/1920x600/8B1E1E/FAF7F0?text=Les+Sacrements"
+            alt="Les sacrements de la paroisse"
+            loading="eager"
+        />
+        <div class="banniere-overlay" aria-hidden="true"></div>
+        <div class="banniere-contenu">
+            <span class="croix-deco" aria-hidden="true">✝</span>
+            <h1 class="banniere-titre" data-i18n="sacrements.titre">Les Sacrements</h1>
+            <nav class="fil-ariane" aria-label="Fil d'Ariane">
+                <a href="index.html" data-i18n="nav.accueil">Accueil</a>
+                <span aria-hidden="true">›</span>
+                <span data-i18n="nav.sacrements">Sacrements</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ==================
+         INTRO
+         ================== -->
+    <section class="section-sacrements-intro" aria-labelledby="titre-sacrements">
+        <div class="container">
+            <span class="croix-deco fade-in" aria-hidden="true">✝</span>
+            <h2 class="section-titre fade-in" id="titre-sacrements" data-i18n="sacrements.titre">
+                Les Sacrements
+            </h2>
+            <p class="section-sous-titre fade-in" data-i18n="sacrements.sous.titre">
+                La paroisse vous accompagne dans votre cheminement de foi
+            </p>
+
+            <div class="sacrements-intro-inner">
+                <div class="sacrements-intro-texte fade-in-left">
+                    <p data-i18n="sacrements.intro">
+                        Les sacrements sont au cœur de la vie chrétienne.
+                        La paroisse accompagne les enfants, les jeunes,
+                        les adultes et les familles dans leur cheminement
+                        de foi et dans la préparation aux sacrements.
+                    </p>
+                    <p style="margin-top: var(--espace-md);">
+                        Pour toute demande concernant un sacrement,
+                        contactez le secrétariat paroissial ou venez
+                        nous rencontrer aux heures d'ouverture.
+                    </p>
+                    <div style="margin-top: var(--espace-xl); display:flex; gap: var(--espace-md); flex-wrap: wrap;">
+                        <a href="contact.html" class="btn btn-primaire">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <span data-i18n="sacrement.contact.btn">Contacter le secrétariat</span>
+                        </a>
+                        <a href="horaires.html" class="btn btn-contour">
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            <span data-i18n="nav.horaires">Horaires</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="sacrements-intro-image fade-in-right">
+                    <img
+                        src="https://placehold.co/800x360/8B1E1E/FAF7F0?text=Sacrements+de+l'Église"
+                        alt="Les sacrements de l'Église catholique"
+                        loading="lazy"
+                    />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================
+         NAVIGATION RAPIDE
+         ================== -->
+    <nav class="nav-sacrements" aria-label="Navigation sacrements">
+        <div class="container">
+            <ul class="nav-sacrements-liste">
+                <li>
+                    <a href="#bapteme" class="nav-sacrement-btn">
+                        <i class="fas fa-water" aria-hidden="true"></i>
+                        <span data-i18n="sacrement.bapteme">Baptême</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#eucharistie" class="nav-sacrement-btn">
+                        <i class="fas fa-bread-slice" aria-hidden="true"></i>
+                        <span data-i18n="sacrement.eucharistie">Eucharistie</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#confirmation" class="nav-sacrement-btn">
+                        <i class="fas fa-dove" aria-hidden="true"></i>
+                        <span data-i18n="sacrement.confirmation">Confirmation</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#reconciliation" class="nav-sacrement-btn">
+                        <i class="fas fa-hands-praying" aria-hidden="true"></i>
+                        <span data-i18n="sacrement.reconciliation">Réconciliation</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#mariage" class="nav-sacrement-btn">
+                        <i class="fas fa-ring" aria-hidden="true"></i>
+                        <span data-i18n="sacrement.mariage">Mariage</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#onction" class="nav-sacrement-btn">
+                        <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
+                        <span data-i18n="sacrement.onction">Onction des malades</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#funerailles" class="nav-sacrement-btn">
+                        <i class="fas fa-cross" aria-hidden="true"></i>
+                        <span data-i18n="sacrement.funerailles">Funérailles</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================
+         LISTE DES SACREMENTS
+         ================== -->
+    <section class="section-sacrements-liste" aria-label="Les 7 sacrements">
+        <div class="container">
+
+            <!-- 1. BAPTÊME -->
+            <article class="sacrement-item fade-in" id="bapteme" aria-labelledby="titre-bapteme">
+                <div class="sacrement-image">
+                    <img
+                        src="https://placehold.co/380x400/8B1E1E/FAF7F0?text=Baptême"
+                        alt="Le sacrement du Baptême"
+                        loading="lazy"
+                    />
+                    <div class="sacrement-image-overlay" aria-hidden="true"></div>
+                    <div class="sacrement-numero" aria-hidden="true">1</div>
+                </div>
+                <div class="sacrement-contenu">
+                    <div class="sacrement-header">
+                        <div class="sacrement-icone" aria-hidden="true">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h2 class="sacrement-nom" id="titre-bapteme" data-i18n="sacrement.bapteme">
+                            Baptême
+                        </h2>
+                    </div>
+                    <p class="sacrement-description">
+                        Le baptême est le premier des sacrements, la porte
+                        d'entrée dans la vie chrétienne. Il efface le péché
+                        originel, fait naître à la vie divine et incorpore
+                        à l'Église. Nous baptisons les enfants, les jeunes
+                        et les adultes qui le demandent.
+                    </p>
+                    <div class="sacrement-infos">
+                        <h4>
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                            Informations pratiques
+                        </h4>
+                        <p>
+                            Pour baptiser un enfant, contactez le secrétariat
+                            au moins 2 mois à l'avance. Une préparation
+                            des parents et parrains est obligatoire.
+                            Les adultes souhaitant se faire baptiser suivent
+                            un parcours catéchuménal d'environ un an.
+                        </p>
+                    </div>
+                    <div class="sacrement-boutons">
+                        <a href="contact.html" class="btn btn-primaire btn-sm">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <span data-i18n="sacrement.contact.btn">Contacter le secrétariat</span>
+                        </a>
+                        <a href="horaires.html" class="btn btn-contour btn-sm">
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            <span data-i18n="nav.horaires">Horaires</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. EUCHARISTIE -->
+            <article class="sacrement-item inverse fade-in" id="eucharistie" aria-labelledby="titre-eucharistie">
+                <div class="sacrement-image">
+                    <img
+                        src="https://placehold.co/380x400/D6A84F/FAF7F0?text=Eucharistie"
+                        alt="Le sacrement de l'Eucharistie"
+                        loading="lazy"
+                    />
+                    <div class="sacrement-image-overlay" aria-hidden="true"></div>
+                    <div class="sacrement-numero" aria-hidden="true">2</div>
+                </div>
+                <div class="sacrement-contenu">
+                    <div class="sacrement-header">
+                        <div class="sacrement-icone" aria-hidden="true">
+                            <i class="fas fa-bread-slice"></i>
+                        </div>
+                        <h2 class="sacrement-nom" id="titre-eucharistie" data-i18n="sacrement.eucharistie">
+                            Eucharistie
+                        </h2>
+                    </div>
+                    <p class="sacrement-description">
+                        L'Eucharistie est le sacrement central de la vie
+                        chrétienne. C'est la mémoire du sacrifice du Christ,
+                        sa présence réelle sous les espèces du pain et du vin.
+                        La première communion est un moment fondateur
+                        dans la vie du chrétien.
+                    </p>
+                    <div class="sacrement-infos">
+                        <h4>
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                            Informations pratiques
+                        </h4>
+                        <p>
+                            La préparation à la première communion se fait
+                            généralement sur une année de catéchèse.
+                            Les enfants reçoivent habituellement ce sacrement
+                            vers l'âge de 9-10 ans. Renseignez-vous
+                            au secrétariat pour les inscriptions.
+                        </p>
+                    </div>
+                    <div class="sacrement-boutons">
+                        <a href="contact.html" class="btn btn-primaire btn-sm">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <span data-i18n="sacrement.contact.btn">Contacter le secrétariat</span>
+                        </a>
+                        <a href="horaires.html" class="btn btn-contour btn-sm">
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            <span data-i18n="nav.horaires">Horaires</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. CONFIRMATION -->
+            <article class="sacrement-item fade-in" id="confirmation" aria-labelledby="titre-confirmation">
+                <div class="sacrement-image">
+                    <img
+                        src="https://placehold.co/380x400/B32424/FAF7F0?text=Confirmation"
+                        alt="Le sacrement de la Confirmation"
+                        loading="lazy"
+                    />
+                    <div class="sacrement-image-overlay" aria-hidden="true"></div>
+                    <div class="sacrement-numero" aria-hidden="true">3</div>
+                </div>
+                <div class="sacrement-contenu">
+                    <div class="sacrement-header">
+                        <div class="sacrement-icone" aria-hidden="true">
+                            <i class="fas fa-dove"></i>
+                        </div>
+                        <h2 class="sacrement-nom" id="titre-confirmation" data-i18n="sacrement.confirmation">
+                            Confirmation
+                        </h2>
+                    </div>
+                    <p class="sacrement-description">
+                        La confirmation achève le baptême et renforce
+                        les dons de l'Esprit Saint reçus à cette occasion.
+                        Elle marque l'engagement personnel du baptisé
+                        dans sa foi chrétienne et son appartenance
+                        pleine à l'Église.
+                    </p>
+                    <div class="sacrement-infos">
+                        <h4>
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                            Informations pratiques
+                        </h4>
+                        <p>
+                            La préparation à la confirmation dure environ
+                            deux ans et s'adresse aux jeunes à partir de 14-15 ans.
+                            Elle comprend des sessions de formation, des retraites
+                            et un engagement communautaire. Renseignez-vous
+                            auprès du responsable de catéchèse.
+                        </p>
+                    </div>
+                    <div class="sacrement-boutons">
+                        <a href="contact.html" class="btn btn-primaire btn-sm">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <span data-i18n="sacrement.contact.btn">Contacter le secrétariat</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. RÉCONCILIATION -->
+            <article class="sacrement-item inverse fade-in" id="reconciliation" aria-labelledby="titre-reconciliation">
+                <div class="sacrement-image">
+                    <img
+                        src="https://placehold.co/380x400/2E2E2E/FAF7F0?text=Réconciliation"
+                        alt="Le sacrement de la Réconciliation"
+                        loading="lazy"
+                    />
+                    <div class="sacrement-image-overlay" aria-hidden="true"></div>
+                    <div class="sacrement-numero" aria-hidden="true">4</div>
+                </div>
+                <div class="sacrement-contenu">
+                    <div class="sacrement-header">
+                        <div class="sacrement-icone" aria-hidden="true">
+                            <i class="fas fa-hands-praying"></i>
+                        </div>
+                        <h2 class="sacrement-nom" id="titre-reconciliation" data-i18n="sacrement.reconciliation">
+                            Réconciliation
+                        </h2>
+                    </div>
+                    <p class="sacrement-description">
+                        Le sacrement de réconciliation, aussi appelé confession,
+                        permet au pécheur de recevoir le pardon de Dieu
+                        pour les fautes commises après le baptême. C'est
+                        un sacrement de guérison et de miséricorde
+                        qui réconcilie avec Dieu et avec l'Église.
+                    </p>
+                    <div class="sacrement-infos">
+                        <h4>
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            Horaires des confessions
+                        </h4>
+                        <p>
+                            Les confessions sont célébrées chaque samedi
+                            de 15h00 à 17h00. Il est aussi possible
+                            de demander rendez-vous avec un prêtre
+                            à tout moment en contactant le secrétariat.
+                        </p>
+                    </div>
+                    <div class="sacrement-boutons">
+                        <a href="horaires.html" class="btn btn-primaire btn-sm">
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            Voir les horaires
+                        </a>
+                        <a href="contact.html" class="btn btn-contour btn-sm">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <span data-i18n="sacrement.contact.btn">Contact</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. MARIAGE -->
+            <article class="sacrement-item fade-in" id="mariage" aria-labelledby="titre-mariage">
+                <div class="sacrement-image">
+                    <img
+                        src="https://placehold.co/380x400/8B1E1E/E8C97A?text=Mariage"
+                        alt="Le sacrement du Mariage"
+                        loading="lazy"
+                    />
+                    <div class="sacrement-image-overlay" aria-hidden="true"></div>
+                    <div class="sacrement-numero" aria-hidden="true">5</div>
+                </div>
+                <div class="sacrement-contenu">
+                    <div class="sacrement-header">
+                        <div class="sacrement-icone" aria-hidden="true">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <h2 class="sacrement-nom" id="titre-mariage" data-i18n="sacrement.mariage">
+                            Mariage
+                        </h2>
+                    </div>
+                    <p class="sacrement-description">
+                        Le mariage est l'alliance d'un homme et d'une femme
+                        qui s'engagent librement dans un amour fidèle,
+                        exclusif et ouvert à la vie. Ce sacrement fait
+                        de leur union un signe de l'amour du Christ
+                        pour son Église.
+                    </p>
+                    <div class="sacrement-infos">
+                        <h4>
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                            Informations pratiques
+                        </h4>
+                        <p>
+                            La préparation au mariage est obligatoire
+                            et dure plusieurs mois. Il faut contacter
+                            la paroisse au moins 6 mois avant la date souhaitée.
+                            Un dossier de mariage sera constitué
+                            avec les documents nécessaires.
+                        </p>
+                    </div>
+                    <div class="sacrement-boutons">
+                        <a href="contact.html" class="btn btn-primaire btn-sm">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <span data-i18n="sacrement.contact.btn">Contacter le secrétariat</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. ONCTION DES MALADES -->
+            <article class="sacrement-item inverse fade-in" id="onction" aria-labelledby="titre-onction">
+                <div class="sacrement-image">
+                    <img
+                        src="https://placehold.co/380x400/D6A84F/8B1E1E?text=Onction+des+Malades"
+                        alt="Le sacrement de l'Onction des malades"
+                        loading="lazy"
+                    />
+                    <div class="sacrement-image-overlay" aria-hidden="true"></div>
+                    <div class="sacrement-numero" aria-hidden="true">6</div>
+                </div>
+                <div class="sacrement-contenu">
+                    <div class="sacrement-header">
+                        <div class="sacrement-icone" aria-hidden="true">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h2 class="sacrement-nom" id="titre-onction" data-i18n="sacrement.onction">
+                            Onction des malades
+                        </h2>
+                    </div>
+                    <p class="sacrement-description">
+                        L'onction des malades est un sacrement de guérison
+                        et de force spirituelle offert aux chrétiens
+                        gravement malades, âgés ou en danger de mort.
+                        Il apporte la paix, le courage et parfois
+                        la guérison physique.
+                    </p>
+                    <div class="sacrement-infos">
+                        <h4>
+                            <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                            Urgence et demande
+                        </h4>
+                        <p>
+                            En cas d'urgence (maladie grave, accident,
+                            danger de mort), contactez immédiatement
+                            le secrétariat ou le prêtre directement.
+                            Nous nous déplaçons à domicile ou à l'hôpital
+                            sur demande.
+                        </p>
+                    </div>
+                    <div class="sacrement-boutons">
+                        <a href="tel:+261XXXXXXXXX" class="btn btn-primaire btn-sm">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            Appeler maintenant
+                        </a>
+                        <a
+                            href="https://wa.me/261XXXXXXXXX"
+                            class="btn btn-whatsapp btn-sm"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 7. FUNÉRAILLES -->
+            <article class="sacrement-item fade-in" id="funerailles" aria-labelledby="titre-funerailles">
+                <div class="sacrement-image">
+                    <img
+                        src="https://placehold.co/380x400/2E2E2E/D6A84F?text=Funérailles"
+                        alt="Les funérailles chrétiennes"
+                        loading="lazy"
+                    />
+                    <div class="sacrement-image-overlay" aria-hidden="true"></div>
+                    <div class="sacrement-numero" aria-hidden="true">7</div>
+                </div>
+                <div class="sacrement-contenu">
+                    <div class="sacrement-header">
+                        <div class="sacrement-icone" aria-hidden="true">
+                            <i class="fas fa-cross"></i>
+                        </div>
+                        <h2 class="sacrement-nom" id="titre-funerailles" data-i18n="sacrement.funerailles">
+                            Funérailles chrétiennes
+                        </h2>
+                    </div>
+                    <p class="sacrement-description">
+                        Les funérailles chrétiennes accompagnent le défunt
+                        dans son passage vers Dieu et soutiennent les familles
+                        dans leur deuil. L'Église célèbre la résurrection
+                        du Christ et l'espérance de la vie éternelle
+                        pour ceux qui sont morts dans la foi.
+                    </p>
+                    <div class="sacrement-infos">
+                        <h4>
+                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                            Nous contacter
+                        </h4>
+                        <p>
+                            En cas de décès, contactez rapidement le secrétariat
+                            ou le prêtre pour organiser les célébrations funèbres.
+                            La paroisse accompagne les familles dans ces moments
+                            douloureux avec toute la sollicitude de l'Église.
+                        </p>
+                    </div>
+                    <div class="sacrement-boutons">
+                        <a href="tel:+261XXXXXXXXX" class="btn btn-primaire btn-sm">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            Appeler le secrétariat
+                        </a>
+                        <a
+                            href="https://wa.me/261XXXXXXXXX"
+                            class="btn btn-whatsapp btn-sm"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Citation -->
+    <section class="section-citation-sacrements" aria-label="Citation biblique">
+        <div class="container">
+            <span class="croix-deco fade-in" style="color:var(--or-clair);" aria-hidden="true">✝</span>
+            <p class="citation-sacrements-texte fade-in">
+                «&nbsp;Je suis le chemin, la vérité et la vie.
+                Nul ne vient au Père que par moi.&nbsp;»
+            </p>
+            <p class="citation-sacrements-ref fade-in">— Jean 14, 6</p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-cta-sacrements" aria-labelledby="titre-cta-sacrements">
+        <div class="container">
+            <span class="croix-deco fade-in" aria-hidden="true">✝</span>
+            <h2 class="section-titre fade-in" id="titre-cta-sacrements">
+                Nous sommes là pour vous accompagner
+            </h2>
+            <p class="section-sous-titre fade-in">
+                Pour toute question sur les sacrements, contactez-nous
+            </p>
+
+            <div class="cta-sacrements-grille">
+                <div class="cta-sacrement-carte fade-in delai-1">
+                    <span class="cta-sacrement-icone" aria-hidden="true">
+                        <i class="fas fa-phone"></i>
+                    </span>
+                    <h3 class="cta-sacrement-titre">Secrétariat</h3>
+                    <p class="cta-sacrement-texte">
+                        Lun — Ven : 08h00 — 12h00<br/>
+                        Samedi : 08h00 — 11h00
+                    </p>
+                    <a href="tel:+261XXXXXXXXX" class="btn btn-primaire btn-sm btn-plein">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        +261 XX XX XXX XX
+                    </a>
+                </div>
+
+                <div class="cta-sacrement-carte fade-in delai-2">
+                    <span class="cta-sacrement-icone" aria-hidden="true">
+                        <i class="fab fa-whatsapp"></i>
+                    </span>
+                    <h3 class="cta-sacrement-titre">WhatsApp</h3>
+                    <p class="cta-sacrement-texte">
+                        Envoyez-nous un message à tout moment.
+                        Nous vous répondrons dès que possible.
+                    </p>
+                    <a
+                        href="https://wa.me/261XXXXXXXXX"
+                        class="btn btn-whatsapp btn-sm btn-plein"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        Écrire sur WhatsApp
+                    </a>
+                </div>
+
+                <div class="cta-sacrement-carte fade-in delai-3">
+                    <span class="cta-sacrement-icone" aria-hidden="true">
+                        <i class="fas fa-envelope"></i>
+                    </span>
+                    <h3 class="cta-sacrement-titre">Formulaire</h3>
+                    <p class="cta-sacrement-texte">
+                        Utilisez notre formulaire de contact pour toute
+                        demande d'information sur les sacrements.
+                    </p>
+                    <a href="contact.html" class="btn btn-contour btn-sm btn-plein">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        <span data-i18n="nav.contact">Nous contacter</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grille">
+            <div>
+                <div class="footer-logo">
+                    <a href="index.html" class="logo" aria-label="Accueil">
+                        <span class="logo-croix" style="color:var(--or-clair);" aria-hidden="true">✝</span>
+                        <span class="logo-texte">
+                            <span class="logo-principal" style="color:var(--blanc);">SCB Ambatomena</span>
+                            <span class="logo-secondaire" style="color:rgba(255,255,255,0.6);">Fianarantsoa — Madagascar</span>
+                        </span>
+                    </a>
+                </div>
+                <p class="footer-description" data-i18n="footer.description">
+                    Communauté catholique au cœur de Fianarantsoa,
+                    unie dans la prière, la charité et l'annonce de l'Évangile.
+                </p>
+                <div class="footer-reseaux" style="margin-top:1.5rem;">
+                    <a href="#" class="footer-reseau-btn" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="#" class="footer-reseau-btn" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/261XXXXXXXXX" class="footer-reseau-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.nav.titre">Navigation</h3>
+                <ul class="footer-nav">
+                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" data-i18n="nav.don">Faire un don</a></li>
+                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.horaires.titre">Horaires</h3>
+                <div class="footer-horaires">
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.dom">Dimanche</span>
+                        <span>07h00 — 09h30 — 16h00</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.sem">Semaine</span>
+                        <span>06h30 (Lun—Ven) — 07h00 (Sam)</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.conf">Confessions</span>
+                        <span>Samedi 15h00 — 17h00</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.contact.titre">Contact</h3>
+                <div class="footer-info">
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <a href="tel:+261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;">+261 XX XX XXX XX</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <a href="https://wa.me/261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;" target="_blank" rel="noopener noreferrer">+261 XX XX XXX XX</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:contact@saintcharlesambatomena.org" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.8rem;">contact@saintcharlesambatomena.org</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bas">
+            <p class="footer-copyright" data-i18n="footer.droits">
+                © 2025 Paroisse Saint Charles Borromée Ambatomena — Tous droits réservés
+            </p>
+            <ul class="footer-liens-legaux">
+                <li><a href="mentions-legales.html" data-i18n="footer.mentions">Mentions légales</a></li>
+                <li><a href="confidentialite.html" data-i18n="footer.confidentialite">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+<script src="js/lang.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+
+</body>
+</html>
