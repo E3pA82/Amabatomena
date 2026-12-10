@@ -9,3 +9,5 @@ Disallow: /outils/
 Disallow: /confirmation-don.html
 Disallow: /suivi-don.html
 Disallow: /echec-paiement.html
+
+Sitemap: https://saintcharlesambatomena.org/sitemap.xml

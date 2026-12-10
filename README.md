@@ -65,7 +65,8 @@ vers le secrétariat.
 | `data/actualites.json` | Métadonnées des actualités |
 | `outils/verification-dons.html` | Outil interne du secrétariat (**non publié** via `netlify.toml`) |
 | `css/don-pages.css` | Styles des pages de don, suivi, légales et actualités |
-| `netlify.toml`, `robots.txt`, `favicon.svg` | Déploiement, sécurité, indexation, icône |
+| `netlify.toml`, `robots.txt`, `sitemap.xml`, `favicon.svg` | Déploiement, sécurité, indexation, icône |
+| `assets/images/` | Illustrations provisoires (à remplacer par les photos de la paroisse) |
 
 ---
 
@@ -84,10 +85,12 @@ applique les en-têtes de sécurité et bloque `/outils/`.
 - [x] RIB BOA, IBAN et BIC
 - [x] Responsable de publication
 - [x] Textes des 5 actualités
-- [ ] Confirmer l'adresse e-mail et l'IBAN auprès de la banque
+- [x] Adresse e-mail et IBAN confirmés, domaine `saintcharlesambatomena.org`
+- [ ] Déployer sur Netlify et vérifier que `/outils/` renvoie une 404
+- [ ] Valider les horaires de messes affichés
 - [ ] Liens de paiement diaspora (quand un prestataire sera ouvert)
-- [ ] Photos réelles de la paroisse (illustrations provisoires en place)
-- [ ] Domaine définitif et vérification de `/outils/` après déploiement
+- [ ] Photos réelles de la paroisse (15 illustrations provisoires en place)
+- [ ] Adresses Facebook / YouTube (icônes encore sur `#`)
 
 Détail et points ouverts : [`docs/etat-du-site.md`](docs/etat-du-site.md).
 

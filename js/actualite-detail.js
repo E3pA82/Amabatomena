@@ -76,6 +76,29 @@
         var filCategorie = document.querySelector('#fil-categorie');
         if (filCategorie) filCategorie.textContent = article.categorie_label || 'Actualité';
 
+        // URL canonique et métadonnées de partage pour chaque article
+        var adresse = 'https://saintcharlesambatomena.org/actualite-detail.html?id=' +
+            encodeURIComponent(article.id);
+
+        var canonique = document.querySelector('link[rel="canonical"]');
+        if (canonique) canonique.setAttribute('href', adresse);
+
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl) ogUrl.setAttribute('content', adresse);
+
+        var ogTitre = document.querySelector('meta[property="og:title"]');
+        if (ogTitre) ogTitre.setAttribute('content', article.titre);
+
+        var ogDescription = document.querySelector('meta[property="og:description"]');
+        if (ogDescription) ogDescription.setAttribute('content', tronquer(article.resume || article.titre, 180));
+
+        if (article.image) {
+            var ogImage = document.querySelector('meta[property="og:image"]');
+            if (ogImage) {
+                ogImage.setAttribute('content', 'https://saintcharlesambatomena.org/' + article.image);
+            }
+        }
+
         var contenuHTML = '';
 
         if (Array.isArray(article.contenu) && article.contenu.length > 0) {

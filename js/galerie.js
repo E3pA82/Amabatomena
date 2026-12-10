@@ -52,6 +52,14 @@ const DonneesAlbums = {
             { src: 'assets/images/chorale.jpg', alt: 'Chants pendant la procession', legende: 'Chants et prières' },
             { src: 'assets/images/eglise-exterieur.jpg', alt: 'Rassemblement devant l’église', legende: 'Devant l’église' }
         ]
+    },
+    7: {
+        titre: 'Actions caritatives',
+        images: [
+            { src: 'assets/images/charite.jpg', alt: 'Distribution de colis alimentaires', legende: 'Distribution aux familles' },
+            { src: 'assets/images/catechese-enfants.jpg', alt: 'Enfants et bénévoles réunis', legende: 'Accueil des enfants' },
+            { src: 'assets/images/procession.jpg', alt: 'Marche de solidarité', legende: 'Marche et partage' }
+        ]
     }
 };
 
