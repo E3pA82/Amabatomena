@@ -1,0 +1,94 @@
+{
+  "version": 2,
+  "note": "Actualités de la paroisse. Le champ 'contenu' contient les paragraphes affichés sur actualite-detail.html ; 'titre' dans un bloc crée un intertitre. Les textes doivent rester factuels : ne renseigner que ce que la paroisse a réellement annoncé.",
+  "articles": [
+    {
+      "id": "chantier-salle-oeuvre",
+      "titre": "La salle d'œuvre en construction",
+      "categorie": "annonces",
+      "categorie_label": "Annonces",
+      "date": "2026-12-08",
+      "date_label": "8 décembre 2026",
+      "image": "assets/images/chantier-salle.jpg",
+      "image_alt": "Chantier de la salle d'œuvre de la paroisse",
+      "resume": "Les travaux de la salle d'œuvre avancent : les murs s'élèvent et le chantier mobilise ouvriers, bénévoles et donateurs. Un lieu qui servira à toute la communauté.",
+      "contenu": [
+        "La paroisse construit sa salle d'œuvre. Les travaux sont en cours : les murs montent, les matériaux arrivent au rythme des ressources disponibles, et les ouvriers travaillent sur place.",
+        "Cette salle n'est pas un bâtiment de plus : c'est un outil pour la vie paroissiale. Elle permettra d'accueillir les groupes de catéchèse, les réunions des mouvements, les répétitions de la chorale, les repas communautaires et les familles lors des grandes fêtes, sans dépendre du temps qu'il fait.",
+        "Le chantier avance grâce aux dons, aux matériaux offerts et au travail de nombreuses personnes. La paroisse remercie chaleureusement tous ceux qui participent, de près ou de loin, à cette construction.",
+        "Chacun peut soutenir le chantier : par un don en argent (MVola, virement bancaire ou, depuis l'étranger, carte ou PayPal), par un don de matériaux, ou par du temps lors des journées de travail collectif.",
+        "Pour connaître l'état exact des travaux, les besoins du moment ou organiser un don de matériaux, contactez le secrétariat de la paroisse."
+      ]
+    },
+    {
+      "id": "preparer-noel-avent",
+      "titre": "Préparer Noël : vivre l'Avent à la paroisse",
+      "categorie": "liturgie",
+      "categorie_label": "Liturgie",
+      "date": "2026-12-01",
+      "date_label": "1 décembre 2026",
+      "image": "assets/images/avent-couronne.jpg",
+      "image_alt": "Couronne de l'Avent et crèche dans l'église",
+      "resume": "L'Avent a commencé : quatre semaines pour se préparer à Noël. La paroisse invite chacun à la prière, au partage et au sacrement de la réconciliation.",
+      "contenu": [
+        "Avec le premier dimanche de l'Avent, l'Église entre dans le temps de la préparation à Noël. Quatre semaines pour ralentir, prier et préparer son cœur, avant la fête de la naissance du Christ.",
+        "La couronne de l'Avent est installée dans l'église : chaque dimanche, un cierge de plus est allumé, signe de la lumière qui grandit jusqu'à Noël. Les familles sont invitées à vivre ce geste chez elles, simplement, autour d'un temps de prière.",
+        "L'Avent est aussi un temps de conversion. Le sacrement de la réconciliation est proposé à ceux qui le souhaitent : renseignez-vous auprès du secrétariat ou auprès d'un prêtre pour connaître les jours et heures de confession.",
+        "Noël est enfin une fête de partage. La paroisse invite chacun à penser aux familles les plus éprouvées du quartier, et à préparer avec générosité la collecte de Noël.",
+        "Les horaires des célébrations de Noël et du Nouvel An seront communiqués par le secrétariat et affichés sur la page Horaires du site."
+      ]
+    },
+    {
+      "id": "vers-les-100-ans-de-la-paroisse",
+      "titre": "Vers les 100 ans de la paroisse",
+      "categorie": "vie",
+      "categorie_label": "Vie paroissiale",
+      "date": "2026-11-25",
+      "date_label": "25 novembre 2026",
+      "image": "assets/images/procession.jpg",
+      "image_alt": "Procession des fidèles de la paroisse",
+      "resume": "La paroisse prépare la fête de son centenaire. Un appel est lancé : photos, archives, récits et témoignages de ceux qui ont vécu son histoire.",
+      "contenu": [
+        "La paroisse prépare la célébration de son centenaire. Cent ans de vie chrétienne, de baptêmes, de mariages, de funérailles, de catéchèse et de services rendus au quartier : un anniversaire qui appartient à toute la communauté.",
+        "Pour préparer cette fête, la paroisse fait appel à la mémoire de chacun. Photos anciennes, images de fêtes, coupures de presse, registres, souvenirs de chorale, récits de familles : tous les documents et témoignages sont bienvenus. Ils permettront de reconstituer l'histoire de la paroisse et de la partager avec les plus jeunes.",
+        "Un comité de préparation est constitué pour coordonner le programme, les célébrations, les animations et l'accueil des invités. Les personnes qui souhaitent s'y joindre sont les bienvenues.",
+        "La date et le programme détaillé de la fête du centenaire seront annoncés dès qu'ils seront arrêtés, sur ce site et par le secrétariat.",
+        "Vous avez une photo, un document ou un souvenir à partager ? Contactez le secrétariat de la paroisse."
+      ]
+    },
+    {
+      "id": "jmj-2027-tamatave",
+      "titre": "JMJ 2027 à Tamatave : les jeunes de la paroisse se préparent",
+      "categorie": "jeunesse",
+      "categorie_label": "Jeunesse",
+      "date": "2026-11-18",
+      "date_label": "18 novembre 2026",
+      "image": "assets/images/jeunes-jmj.jpg",
+      "image_alt": "Jeunes de la paroisse réunis en préparation",
+      "resume": "Les jeunes de la paroisse se préparent aux Journées mondiales de la jeunesse de Tamatave : rencontres, formation et préparation du voyage.",
+      "contenu": [
+        "Les Journées mondiales de la jeunesse se préparent aussi à Ambatomena. Une équipe de jeunes de la paroisse participe à la préparation du rassemblement de Tamatave et invite tous les jeunes qui le souhaitent à les rejoindre.",
+        "Les rencontres de préparation sont l'occasion de relire le thème de ces journées, de prier ensemble, de mieux se connaître et de préparer concrètement le séjour : transport, hébergement, participation aux activités et vie de groupe.",
+        "Participer à une JMJ, c'est vivre quelques jours avec des jeunes venus de toute l'île, découvrir d'autres paroisses et revenir avec une expérience de foi et de fraternité à partager.",
+        "Les jeunes intéressés sont invités à se faire connaître auprès du responsable des jeunes de la paroisse pour les prochaines réunions, les modalités d'inscription et la préparation du déplacement."
+      ]
+    },
+    {
+      "id": "jmj-2027-coree-du-sud",
+      "titre": "JMJ 2027 en Corée du Sud : un appel pour les jeunes",
+      "categorie": "jeunesse",
+      "categorie_label": "Jeunesse",
+      "date": "2026-11-10",
+      "date_label": "10 novembre 2026",
+      "image": "assets/images/rassemblement-jeunes.jpg",
+      "image_alt": "Veillée de jeunes lors d'un rassemblement",
+      "resume": "Les Journées mondiales de la jeunesse se tiendront en 2027 en Corée du Sud. La paroisse réfléchit à l'envoi d'une délégation et accompagne les jeunes dans ce projet.",
+      "contenu": [
+        "Les prochaines Journées mondiales de la jeunesse se dérouleront en 2027 en Corée du Sud, à Séoul. Pour les jeunes de la paroisse, c'est une occasion rare de vivre une rencontre mondiale avec le pape et des jeunes du monde entier.",
+        "Un tel voyage ne s'improvise pas. La paroisse accompagne les jeunes qui souhaitent se préparer : discernement personnel, constitution du dossier, démarches de passeport, recherche de soutiens et préparation spirituelle.",
+        "Les familles et les paroissiens peuvent soutenir ce projet, par la prière, par un accompagnement concret et par des dons qui aideront les jeunes à financer leur participation.",
+        "Les jeunes intéressés sont invités à rencontrer le responsable des jeunes de la paroisse pour en parler et connaître les étapes du projet."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <title>Suivre une déclaration de don — Paroisse Saint Charles Borromée Ambatomena</title>
+    <meta name="description" content="Consultez le statut de votre déclaration de don à la Paroisse Saint Charles Borromée Ambatomena. Statut affiché uniquement après vérification manuelle du paiement." />
+    <meta name="robots" content="noindex, follow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Inter:wght@300;400;500;600&amp;family=Lora:ital,wght@0,400;1,400;1,600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/don-pages.css" />
+</head>
+
+<body>
+
+<a class="lien-evitement" href="#contenu-principal">Aller au contenu principal</a>
+
+<!-- Header -->
+<header class="header scrolled" id="header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="Paroisse Saint Charles Borromée - Accueil">
+                <span class="logo-croix" aria-hidden="true">✝</span>
+                <span class="logo-texte">
+                    <span class="logo-principal">SCB Ambatomena</span>
+                    <span class="logo-secondaire">Fianarantsoa — Madagascar</span>
+                </span>
+            </a>
+            <nav aria-label="Navigation principale">
+                <ul class="nav nav-desktop">
+                    <li><a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" class="nav-lien" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" class="nav-lien" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" class="nav-lien" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" class="nav-lien" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" class="nav-lien btn-don actif" data-i18n="nav.don">♥ Faire un don</a></li>
+                    <li><a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="selecteur-langue selecteur-langue-desktop" role="group" aria-label="Choisir la langue">
+                <button class="btn-langue actif" data-langue="fr">FR</button>
+                <button class="btn-langue" data-langue="mg">MG</button>
+                <button class="btn-langue" data-langue="en">EN</button>
+            </div>
+            <button class="menu-hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-mobile">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Menu mobile -->
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu mobile">
+    <a href="index.html" class="nav-lien" data-i18n="nav.accueil">Accueil</a>
+    <a href="paroisse.html" class="nav-lien" data-i18n="nav.paroisse">La Paroisse</a>
+    <a href="horaires.html" class="nav-lien" data-i18n="nav.horaires">Horaires</a>
+    <a href="sacrements.html" class="nav-lien" data-i18n="nav.sacrements">Sacrements</a>
+    <a href="actualites.html" class="nav-lien" data-i18n="nav.actualites">Actualités</a>
+    <a href="galerie.html" class="nav-lien" data-i18n="nav.galerie">Galerie</a>
+    <a href="don.html" class="nav-lien" data-i18n="nav.don">Faire un don</a>
+    <a href="contact.html" class="nav-lien" data-i18n="nav.contact">Contact</a>
+    <div class="menu-mobile-langue" role="group" aria-label="Choisir la langue">
+        <button class="btn-langue actif" data-langue="fr">FR</button>
+        <button class="btn-langue" data-langue="mg">MG</button>
+        <button class="btn-langue" data-langue="en">EN</button>
+    </div>
+</nav>
+
+<main id="contenu-principal">
+
+        <section class="banniere-page banniere-compacte" aria-label="Suivi d'une déclaration de don">
+            <img
+                class="banniere-image"
+                src="assets/images/eglise-exterieur.jpg"
+                alt=""
+                loading="eager"
+            />
+            <div class="banniere-overlay" aria-hidden="true"></div>
+            <div class="banniere-contenu">
+                <span class="croix-deco" aria-hidden="true">✝</span>
+                <h1 class="banniere-titre">Suivre un don</h1>
+                <nav class="fil-ariane" aria-label="Fil d'Ariane">
+                    <a href="index.html" data-i18n="nav.accueil">Accueil</a>
+                    <span aria-hidden="true">›</span>
+                    <a href="don.html" data-i18n="nav.don">Faire un don</a>
+                    <span aria-hidden="true">›</span>
+                    <span>Suivi</span>
+                </nav>
+            </div>
+        </section>
+
+        <section class="section-suivi" aria-labelledby="titre-suivi">
+            <div class="container">
+                <div class="suivi-carte">
+
+                    <h2 id="titre-suivi">Où en est mon don ?</h2>
+                    <p class="suivi-intro">
+                        Saisissez la référence reçue lors de votre déclaration
+                        (format <strong>SCB-XXXXXX-XXXX</strong>). Le registre
+                        affiche le statut <strong>après contrôle manuel</strong> du
+                        paiement par le secrétariat : aucun statut n'est estimé
+                        automatiquement.
+                    </p>
+
+                    <form id="formulaire-suivi" class="form-suivi" novalidate>
+                        <label class="form-label" for="suivi-reference" style="position:absolute;left:-9999px;">
+                            Référence de déclaration
+                        </label>
+                        <input
+                            type="text"
+                            id="suivi-reference"
+                            name="reference"
+                            class="form-input"
+                            placeholder="SCB-251210-AB12"
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-describedby="aide-reference"
+                        />
+                        <button type="submit" class="btn btn-primaire">
+                            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                            Vérifier
+                        </button>
+                    </form>
+                    <p class="aide-champ" id="aide-reference" style="margin-top:calc(-1 * var(--espace-md));margin-bottom:var(--espace-lg);">
+                        La référence figure dans le récapitulatif affiché après
+                        l'envoi de votre déclaration.
+                    </p>
+
+                    <div class="suivi-resultat" id="resultat-suivi" aria-live="polite">
+                        <div class="suivi-etat">
+                            <h3>
+                                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                                En attente de recherche
+                            </h3>
+                            <p>Saisissez votre référence pour consulter le statut de
+                                votre déclaration.</p>
+                        </div>
+                    </div>
+
+                    <div class="suivi-legende">
+                        <h3>Signification des statuts</h3>
+                        <ul>
+                            <li>
+                                <span class="badge-etat badge-attente">En attente de vérification</span>
+                                — déclaration reçue, paiement non encore contrôlé.
+                            </li>
+                            <li>
+                                <span class="badge-etat badge-verifie">Don vérifié</span>
+                                — paiement retrouvé sur le compte de la paroisse.
+                            </li>
+                            <li>
+                                <span class="badge-etat badge-rejete">Paiement non retrouvé</span>
+                                — aucune opération correspondante : contactez le secrétariat.
+                            </li>
+                        </ul>
+                        <p class="aide-champ" style="margin-top:var(--espace-md);">
+                            Le registre est mis à jour par le secrétariat. Seules les
+                            références déjà contrôlées y figurent : une déclaration
+                            récente peut donc rester absente quelques jours.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="confirmation-liens" style="margin-top:var(--espace-xl);">
+                    <a href="don.html" class="lien-secondaire">
+                        <i class="fas fa-heart" aria-hidden="true"></i> Faire un don
+                    </a>
+                    <a href="contact.html" class="lien-secondaire">
+                        <i class="fas fa-envelope" aria-hidden="true"></i> Contacter le secrétariat
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grille">
+            <div>
+                <div class="footer-logo">
+                    <a href="index.html" class="logo" aria-label="Accueil">
+                        <span class="logo-croix" style="color:var(--or-clair);" aria-hidden="true">✝</span>
+                        <span class="logo-texte">
+                            <span class="logo-principal" style="color:var(--blanc);">SCB Ambatomena</span>
+                            <span class="logo-secondaire" style="color:rgba(255,255,255,0.6);">Fianarantsoa — Madagascar</span>
+                        </span>
+                    </a>
+                </div>
+                <p class="footer-description" data-i18n="footer.description">
+                    Communauté catholique au cœur de Fianarantsoa,
+                    unie dans la prière, la charité et l'annonce de l'Évangile.
+                </p>
+                <div class="footer-reseaux" style="margin-top:1.5rem;">
+                    <a href="#" class="footer-reseau-btn" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="#" class="footer-reseau-btn" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/261341060286" class="footer-reseau-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.nav.titre">Navigation</h3>
+                <ul class="footer-nav">
+                    <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
+                    <li><a href="paroisse.html" data-i18n="nav.paroisse">La Paroisse</a></li>
+                    <li><a href="horaires.html" data-i18n="nav.horaires">Horaires</a></li>
+                    <li><a href="sacrements.html" data-i18n="nav.sacrements">Sacrements</a></li>
+                    <li><a href="actualites.html" data-i18n="nav.actualites">Actualités</a></li>
+                    <li><a href="galerie.html" data-i18n="nav.galerie">Galerie</a></li>
+                    <li><a href="don.html" data-i18n="nav.don">Faire un don</a></li>
+                    <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.horaires.titre">Horaires</h3>
+                <div class="footer-horaires">
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.dom">Dimanche</span>
+                        <span>07h00 — 09h30 — 16h00</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.sem">Semaine</span>
+                        <span>06h30 (Lun—Ven) — 07h00 (Sam)</span>
+                    </div>
+                    <div class="footer-horaire-ligne">
+                        <span class="footer-horaire-type" data-i18n="footer.horaires.conf">Confessions</span>
+                        <span>Samedi 15h00 — 17h00</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-titre-col" data-i18n="footer.contact.titre">Contact</h3>
+                <div class="footer-info">
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <a href="tel:+261341060286" style="color:rgba(255,255,255,0.75);text-decoration:none;">+261 34 10 602 86</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <a href="https://wa.me/261341060286" style="color:rgba(255,255,255,0.75);text-decoration:none;" target="_blank" rel="noopener noreferrer">+261 34 10 602 86</a>
+                    </div>
+                    <div class="footer-info-ligne">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <a href="mailto:paroasystcharlesborromee@gmail.com" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.8rem;">paroasystcharlesborromee@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bas">
+            <p class="footer-copyright" data-i18n="footer.droits">
+                © 2025 Paroisse Saint Charles Borromée Ambatomena — Tous droits réservés
+            </p>
+            <ul class="footer-liens-legaux">
+                <li><a href="mentions-legales.html" data-i18n="footer.mentions">Mentions légales</a></li>
+                <li><a href="confidentialite.html" data-i18n="footer.confidentialite">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+<script src="js/lang.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/config-paiement.js"></script>
+<script src="js/suivi-don.js"></script>
+
+</body>
+</html>

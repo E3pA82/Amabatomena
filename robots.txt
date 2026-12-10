@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Outil interne du secrétariat : jamais accessible en production
+# (bloqué aussi côté serveur dans netlify.toml)
+Disallow: /outils/
+
+# Pages de parcours de don : non pertinentes pour les moteurs
+Disallow: /confirmation-don.html
+Disallow: /suivi-don.html
+Disallow: /echec-paiement.html
+
+Sitemap: https://saintcharlesambatomena.org/sitemap.xml

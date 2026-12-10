@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+
+    <title>Vérification des dons — outil interne | Paroisse Saint Charles Borromée</title>
+    <meta name="description" content="Outil interne du secrétariat pour consigner les vérifications de dons et produire le registre public des statuts." />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/don-pages.css" />
+
+    <style>
+        .outils-page {
+            background: var(--ivoire);
+            min-height: 100vh;
+            padding: var(--espace-2xl) 0 var(--espace-4xl);
+        }
+
+        .outils-barre {
+            background: var(--rouge-profond);
+            color: rgba(255,255,255,0.85);
+            font-size: var(--text-xs);
+            padding: var(--espace-sm) 0;
+            text-align: center;
+        }
+
+        .outils-entete {
+            max-width: 980px;
+            margin: 0 auto var(--espace-xl);
+        }
+
+        .outils-entete h1 {
+            font-family: var(--font-titre);
+            font-size: var(--text-3xl);
+            color: var(--rouge-profond);
+            margin: var(--espace-md) 0 var(--espace-sm);
+        }
+
+        .outils-entete > p {
+            font-size: var(--text-sm);
+            color: var(--gris-texte);
+            line-height: 1.8;
+            max-width: 760px;
+        }
+
+        .outils-carte {
+            max-width: 980px;
+            margin: 0 auto var(--espace-xl);
+            background: var(--blanc);
+            border: 1px solid var(--gris-bordure);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--ombre-legere);
+            padding: var(--espace-2xl);
+        }
+
+        .outils-carte h2 {
+            font-family: var(--font-titre);
+            font-size: var(--text-xl);
+            color: var(--gris-texte);
+            margin-bottom: var(--espace-sm);
+        }
+
+        .outils-carte > p {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            line-height: 1.7;
+            margin-bottom: var(--espace-lg);
+        }
+
+        .outils-carte .encart-alerte {
+            margin-bottom: var(--espace-lg);
+        }
+
+        .outils-ligne {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--espace-md);
+            align-items: flex-end;
+        }
+
+        .outils-ligne .form-groupe {
+            flex: 1 1 220px;
+            margin-bottom: 0;
+        }
+
+        .outils-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--espace-sm);
+            margin-top: var(--espace-md);
+        }
+
+        .outils-retour {
+            margin-top: var(--espace-lg);
+            padding: var(--espace-md) var(--espace-lg);
+            border-radius: var(--radius-md);
+            font-size: var(--text-sm);
+            line-height: 1.6;
+        }
+
+        .outils-retour-ok {
+            background: #F0FFF4;
+            border: 1px solid #9AE6B4;
+            color: #22543D;
+        }
+
+        .outils-retour-erreur {
+            background: #FFF5F5;
+            border: 1px solid #FEB2B2;
+            color: #9B2C2C;
+        }
+
+        .outils-tableau-enveloppe {
+            overflow-x: auto;
+            margin-top: var(--espace-lg);
+            border: 1px solid var(--gris-bordure);
+            border-radius: var(--radius-md);
+        }
+
+        .outils-tableau {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: var(--text-sm);
+        }
+
+        .outils-tableau th,
+        .outils-tableau td {
+            padding: 0.6rem var(--espace-md);
+            text-align: left;
+            border-bottom: 1px solid var(--gris-bordure);
+            white-space: nowrap;
+        }
+
+        .outils-tableau th {
+            background: var(--ivoire);
+            font-size: var(--text-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gris-clair);
+        }
+
+        .outils-tableau td code {
+            font-size: var(--text-xs);
+            letter-spacing: 0.03em;
+        }
+
+        .outils-tableau .btn-copier-mini {
+            color: #9B2C2C;
+            background: #FFF5F5;
+            border-color: #FEB2B2;
+        }
+
+        .outils-vide {
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            font-style: italic;
+        }
+
+        #apercu-json,
+        #message-donateur {
+            width: 100%;
+            min-height: 260px;
+            font-family: 'SFMono-Regular', Consolas, monospace;
+            font-size: var(--text-xs);
+            line-height: 1.6;
+            padding: var(--espace-md);
+            border: 2px solid var(--gris-bordure);
+            border-radius: var(--radius-md);
+            background: #FBF9F5;
+            color: var(--gris-texte);
+            resize: vertical;
+        }
+
+        #message-donateur {
+            min-height: 220px;
+            font-family: var(--font-corps);
+            font-size: var(--text-sm);
+        }
+
+        .outils-etat {
+            font-size: var(--text-xs);
+            color: var(--gris-clair);
+            margin-top: var(--espace-sm);
+        }
+
+        .outils-etapes {
+            margin: 0 0 var(--espace-lg);
+            padding-left: 1.2rem;
+            font-size: var(--text-sm);
+            color: var(--gris-clair);
+            line-height: 1.8;
+        }
+
+        .outils-etapes li {
+            margin-bottom: var(--espace-xs);
+        }
+
+        .outils-input-fichier {
+            font-size: var(--text-sm);
+            color: var(--gris-texte);
+        }
+
+        @media (max-width: 767px) {
+            .outils-carte {
+                padding: var(--espace-lg);
+            }
+        }
+
+        /* --- Reçu simple --- */
+        .recu-apercu {
+            margin-top: var(--espace-xl);
+        }
+
+        .recu {
+            background: #FFFFFF;
+            border: 1px solid var(--gris-bordure);
+            border-top: 6px solid var(--rouge-profond);
+            border-radius: var(--radius-md);
+            padding: var(--espace-2xl);
+            max-width: 720px;
+            margin: 0 auto;
+            color: var(--gris-texte);
+        }
+
+        .recu-entete {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--espace-lg);
+            align-items: flex-start;
+            border-bottom: 1px solid var(--gris-bordure);
+            padding-bottom: var(--espace-lg);
+            margin-bottom: var(--espace-lg);
+        }
+
+        .recu-paroisse {
+            font-family: var(--font-titre);
+            font-size: var(--text-xl);
+            color: var(--rouge-profond);
+            margin: 0 0 2px;
+            line-height: 1.3;
+        }
+
+        .recu-lieu {
+            font-size: var(--text-xs);
+            color: var(--gris-clair);
+            margin: 0;
+        }
+
+        .recu-numero {
+            text-align: right;
+            font-size: var(--text-xs);
+            color: var(--gris-clair);
+            line-height: 1.6;
+        }
+
+        .recu-numero strong {
+            display: block;
+            font-family: monospace;
+            font-size: var(--text-sm);
+            color: var(--gris-texte);
+        }
+
+        .recu-titre {
+            text-align: center;
+            font-family: var(--font-titre);
+            font-size: var(--text-2xl);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gris-texte);
+            margin: var(--espace-md) 0 var(--espace-xs);
+        }
+
+        .recu-sous-titre {
+            text-align: center;
+            font-size: var(--text-xs);
+            color: var(--gris-clair);
+            margin: 0 0 var(--espace-xl);
+        }
+
+        .recu-details {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: var(--espace-lg);
+        }
+
+        .recu-details th,
+        .recu-details td {
+            text-align: left;
+            padding: 0.65rem 0;
+            border-bottom: 1px dashed var(--gris-bordure);
+            font-size: var(--text-sm);
+            vertical-align: top;
+        }
+
+        .recu-details th {
+            width: 38%;
+            color: var(--gris-clair);
+            font-weight: 600;
+        }
+
+        .recu-details td {
+            color: var(--gris-texte);
+            font-weight: 600;
+        }
+
+        .recu-montant {
+            font-size: var(--text-lg) !important;
+            color: var(--rouge-profond) !important;
+        }
+
+        .recu-mention {
+            font-size: var(--text-xs);
+            color: var(--gris-clair);
+            line-height: 1.7;
+            border-top: 1px solid var(--gris-bordure);
+            padding-top: var(--espace-md);
+            margin-bottom: var(--espace-lg);
+        }
+
+        .recu-signatures {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--espace-xl);
+            margin-top: var(--espace-xl);
+            font-size: var(--text-xs);
+            color: var(--gris-clair);
+        }
+
+        .recu-signature {
+            flex: 1;
+            border-top: 1px solid var(--gris-texte);
+            padding-top: var(--espace-xs);
+            text-align: center;
+        }
+
+        @media print {
+            .outils-barre,
+            .outils-entete,
+            .confirmation-liens {
+                display: none !important;
+            }
+
+            .outils-carte:not(#carte-recu) {
+                display: none !important;
+            }
+
+            #carte-recu {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            #carte-recu > h2,
+            #carte-recu > p,
+            #carte-recu > .outils-ligne,
+            #carte-recu > .outils-etat,
+            #recu-actions {
+                display: none !important;
+            }
+
+            .outils-page {
+                background: #FFFFFF !important;
+                padding: 0 !important;
+            }
+
+            .recu {
+                border: none !important;
+                border-top: 6px solid #8B1E1E !important;
+                box-shadow: none !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<a class="lien-evitement" href="#contenu-principal">Aller au contenu principal</a>
+
+<div class="outils-barre">
+    <i class="fas fa-lock" aria-hidden="true"></i>
+    Outil interne du secrétariat — page non indexée, sans lien public
+</div>
+
+<main class="outils-page" id="contenu-principal">
+    <div class="container">
+
+        <div class="outils-entete">
+            <span class="badge-etat badge-attente">
+                <i class="fas fa-user-shield" aria-hidden="true"></i>
+                Accès réservé
+            </span>
+            <h1>Vérification des dons</h1>
+            <p>
+                Cette page aide le secrétariat à consigner une vérification
+                <strong>déjà réalisée</strong> sur le relevé MVola, le tableau
+                Stripe&nbsp;/&nbsp;PayPal ou le relevé bancaire.
+                Elle produit ensuite le fichier <code>data/statuts-dons.json</code>
+                consulté par les donateurs sur la page de suivi, ainsi qu'un
+                <strong>reçu simple</strong> imprimable pour les dons vérifiés.
+            </p>
+        </div>
+
+        <!-- AVERTISSEMENT SÉCURITÉ -->
+        <section class="outils-carte" aria-labelledby="titre-securite">
+            <h2 id="titre-securite">Avant de commencer</h2>
+            <div class="encart-alerte">
+                <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+                <div>
+                    <strong>Cette page n'est pas destinée au public.</strong>
+                    <span>
+                        Sur Netlify, <code>netlify.toml</code> renvoie une erreur 404
+                        pour <code>/outils/*</code> : la page reste utilisable en local.
+                        Si vous hébergez ailleurs, supprimez ce dossier du site publié.
+                        Elle ne contient aucune donnée de donateur et n'envoie rien
+                        sur Internet.
+                        Le fichier <code>data/statuts-dons.json</code> ne doit jamais
+                        contenir de nom, e-mail, téléphone, montant ni référence de
+                        transaction.
+                    </span>
+                </div>
+            </div>
+            <ol class="outils-etapes">
+                <li>Retrouver la déclaration du donateur (WhatsApp, e-mail ou service de réception).</li>
+                <li>Rechercher la transaction sur le relevé de l'opérateur ou de la banque.</li>
+                <li>Comparer : montant, date, heure, nom du payeur et référence de transaction.</li>
+                <li>Enregistrer ici le statut correspondant, puis publier le fichier JSON.</li>
+            </ol>
+            <p class="outils-etat">
+                Un don ne passe à « vérifié » que si les fonds ont réellement été
+                retrouvés. En cas de doute, laisser « en attente de vérification ».
+            </p>
+        </section>
+
+        <!-- ÉTAPE 1 : CHARGER -->
+        <section class="outils-carte" aria-labelledby="titre-charger">
+            <h2 id="titre-charger">1. Charger le registre actuel</h2>
+            <p>
+                Sélectionnez le fichier <code>data/statuts-dons.json</code> existant,
+                ou chargez-le directement depuis le site. Le registre est conservé
+                uniquement dans la mémoire de cette page.
+            </p>
+            <div class="outils-ligne">
+                <div class="form-groupe">
+                    <label class="form-label" for="fichier-registre">Fichier statuts-dons.json</label>
+                    <input type="file" id="fichier-registre" class="outils-input-fichier" accept="application/json,.json" />
+                </div>
+                <button type="button" class="btn btn-contour" id="btn-charger-site">
+                    <i class="fas fa-cloud-arrow-down" aria-hidden="true"></i>
+                    Charger depuis le site
+                </button>
+            </div>
+            <p class="outils-etat" id="etat-registre">Aucun registre chargé.</p>
+        </section>
+
+        <!-- ÉTAPE 2 : AJOUTER -->
+        <section class="outils-carte" aria-labelledby="titre-ajouter">
+            <h2 id="titre-ajouter">2. Enregistrer une vérification</h2>
+            <p>
+                Saisissez la référence de déclaration communiquée au donateur
+                (format <code>SCB-XXXXXX-XXXX</code>), le statut issu de votre
+                contrôle et la date de ce contrôle.
+            </p>
+
+            <form id="formulaire-ajout" novalidate>
+                <div class="outils-ligne">
+                    <div class="form-groupe">
+                        <label class="form-label" for="verif-reference">Référence de déclaration</label>
+                        <input type="text" id="verif-reference" class="form-input" placeholder="SCB-251210-AB12" autocomplete="off" spellcheck="false" required />
+                    </div>
+                    <div class="form-groupe">
+                        <label class="form-label" for="verif-statut">Statut après contrôle</label>
+                        <select id="verif-statut" class="form-select">
+                            <option value="verifie">Don vérifié — paiement retrouvé</option>
+                            <option value="rejete">Paiement non retrouvé</option>
+                            <option value="en_attente_verification">En attente de vérification</option>
+                        </select>
+                    </div>
+                    <div class="form-groupe">
+                        <label class="form-label" for="verif-date">Date du contrôle</label>
+                        <input type="date" id="verif-date" class="form-input" required />
+                    </div>
+                </div>
+                <div class="outils-actions">
+                    <button type="submit" class="btn btn-primaire">
+                        <i class="fas fa-plus" aria-hidden="true"></i>
+                        Ajouter au registre
+                    </button>
+                </div>
+            </form>
+
+            <div id="liste-ajouts"></div>
+        </section>
+
+        <!-- ÉTAPE 3 : PUBLIER -->
+        <section class="outils-carte" aria-labelledby="titre-publier">
+            <h2 id="titre-publier">3. Publier le registre</h2>
+            <p>
+                Vérifiez l'aperçu ci-dessous, puis téléchargez le fichier et
+                remplacez <code>data/statuts-dons.json</code> sur le site. La page
+                <a href="../suivi-don.html">suivi-don.html</a> lira automatiquement
+                les nouveaux statuts.
+            </p>
+            <textarea id="apercu-json" readonly aria-label="Aperçu du registre JSON"></textarea>
+            <div class="outils-actions">
+                <button type="button" class="btn btn-primaire" id="btn-telecharger">
+                    <i class="fas fa-download" aria-hidden="true"></i>
+                    Télécharger statuts-dons.json
+                </button>
+                <button type="button" class="btn btn-contour" id="btn-copier-json">
+                    <i class="fas fa-copy" aria-hidden="true"></i>
+                    Copier le JSON
+                </button>
+                <button type="button" class="btn btn-contour" id="btn-vider">
+                    <i class="fas fa-trash" aria-hidden="true"></i>
+                    Vider le registre
+                </button>
+            </div>
+            <div class="outils-retour" id="retour-outil" role="status" aria-live="polite" hidden></div>
+        </section>
+
+        <!-- ÉTAPE 4 : MESSAGE -->
+        <section class="outils-carte" aria-labelledby="titre-message">
+            <h2 id="titre-message">4. Répondre au donateur</h2>
+            <p>
+                Message prêt à copier après l'enregistrement du statut. Adaptez-le
+                au canal utilisé (WhatsApp ou e-mail).
+            </p>
+            <div class="outils-ligne">
+                <div class="form-groupe">
+                    <label class="form-label" for="select-message">Référence</label>
+                    <select id="select-message" class="form-select">
+                        <option value="">Choisir une référence…</option>
+                    </select>
+                </div>
+            </div>
+            <div style="margin-top:var(--espace-md);">
+                <textarea id="message-donateur" readonly aria-label="Message au donateur"></textarea>
+            </div>
+            <div class="outils-actions">
+                <button type="button" class="btn btn-contour" id="btn-copier-message">
+                    <i class="fas fa-copy" aria-hidden="true"></i>
+                    Copier le message
+                </button>
+                <a href="../suivi-don.html" class="btn btn-contour">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    Ouvrir la page de suivi
+                </a>
+            </div>
+        </section>
+
+
+        <!-- ÉTAPE 5 : REÇU SIMPLE -->
+        <section class="outils-carte" id="carte-recu" aria-labelledby="titre-recu">
+            <h2 id="titre-recu">5. Reçu simple (après vérification)</h2>
+            <p>
+                À n'utiliser que pour une déclaration dont le statut est
+                <strong>« Don vérifié »</strong>. Le reçu est produit dans cette page,
+                sans être enregistré ni envoyé. Il atteste la réception du don et
+                <strong>ne constitue pas un reçu fiscal</strong>.
+            </p>
+
+            <div class="outils-ligne">
+                <div class="form-groupe">
+                    <label class="form-label" for="recu-reference">Déclaration vérifiée</label>
+                    <select id="recu-reference" class="form-select">
+                        <option value="">Choisir une référence vérifiée…</option>
+                    </select>
+                </div>
+                <div class="form-groupe">
+                    <label class="form-label" for="recu-nom">Nom du donateur</label>
+                    <input type="text" id="recu-nom" class="form-input" placeholder="Tel qu'indiqué dans la déclaration" autocomplete="off" />
+                </div>
+            </div>
+
+            <div class="outils-ligne" style="margin-top:var(--espace-md);">
+                <div class="form-groupe">
+                    <label class="form-label" for="recu-montant">Montant reçu</label>
+                    <input type="number" id="recu-montant" class="form-input" min="0" step="any" placeholder="Ex : 10000" />
+                </div>
+                <div class="form-groupe">
+                    <label class="form-label" for="recu-devise">Devise</label>
+                    <select id="recu-devise" class="form-select">
+                        <option value="MGA">MGA (Ar)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="USD">USD ($)</option>
+                    </select>
+                </div>
+                <div class="form-groupe">
+                    <label class="form-label" for="recu-date">Date de réception</label>
+                    <input type="date" id="recu-date" class="form-input" />
+                </div>
+                <button type="button" class="btn btn-primaire" id="btn-generer-recu">
+                    <i class="fas fa-file-lines" aria-hidden="true"></i>
+                    Générer le reçu
+                </button>
+            </div>
+
+            <p class="outils-etat" id="recu-etat">
+                Sélectionnez une référence vérifiée pour activer le reçu.
+            </p>
+
+            <div class="recu-apercu" id="recu-imprimable" hidden>
+                <!-- Reçu généré par js/verification-dons.js -->
+            </div>
+
+            <div class="outils-actions" id="recu-actions" hidden>
+                <button type="button" class="btn btn-contour" id="btn-imprimer-recu">
+                    <i class="fas fa-print" aria-hidden="true"></i>
+                    Imprimer / Enregistrer en PDF
+                </button>
+                <button type="button" class="btn btn-contour" id="btn-effacer-recu">
+                    <i class="fas fa-eraser" aria-hidden="true"></i>
+                    Effacer l'aperçu
+                </button>
+            </div>
+        </section>
+
+        <div class="confirmation-liens">
+            <a href="../don.html" class="lien-secondaire">
+                <i class="fas fa-heart" aria-hidden="true"></i> Page de don publique
+            </a>
+            <a href="../index.html" class="lien-secondaire">
+                <i class="fas fa-house" aria-hidden="true"></i> Accueil du site
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<script src="../js/config-paiement.js"></script>
+<script src="../js/verification-dons.js"></script>
+
+</body>
+</html>

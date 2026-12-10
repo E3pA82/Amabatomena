@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "devise": "MGA",
+  "mis_a_jour": "",
+  "note": "Registre public des declarations verifiees. NE JAMAIS y mettre de nom, e-mail, telephone, montant ni reference de transaction. Le secretariat y ajoute uniquement la reference de declaration et son statut apres controle effectif du paiement. Fichier alimente avec outils/verification-dons.html.",
+  "statuts_possibles": {
+    "en_attente_verification": "Declaration recue, paiement non encore controle",
+    "verifie": "Paiement retrouve et controle par le secretariat",
+    "rejete": "Paiement non retrouve : le donateur doit contacter le secretariat"
+  },
+  "declarations": []
+}
