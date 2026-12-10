@@ -1,0 +1,67 @@
+# ============================================================
+# NETLIFY — Paroisse Saint Charles Borromée Ambatomena
+# Site statique : aucun build, publication de la racine.
+# ============================================================
+
+[build]
+  publish = "."
+  command = ""
+
+# ------------------------------------------------------------
+# 1. PROTECTION DE L'OUTIL INTERNE
+# outils/verification-dons.html ne doit jamais être public :
+# il permet de modifier le registre des statuts.
+# Le dossier reste dans le dépôt pour un usage local.
+# ------------------------------------------------------------
+
+[[redirects]]
+  from = "/outils"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/outils/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# ------------------------------------------------------------
+# 2. EN-TÊTES DE SÉCURITÉ
+# ------------------------------------------------------------
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=()"
+    Strict-Transport-Security = "max-age=31536000"
+    # CSP : scripts uniquement locaux, styles en ligne autorisés (le site
+    # utilise des attributs style et des blocs <style>), polices Google /
+    # Font Awesome, images distantes (placehold.co).
+    # ⚠️ Si vous ajoutez un endpoint de réception des déclarations
+    # (Formspree, Apps Script, n8n…), ajoutez son domaine dans connect-src.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+
+[[headers]]
+  for = "/data/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Pages de suivi et de confirmation : jamais indexées, même si les balises
+# meta robots venaient à être retirées par erreur.
+[[headers]]
+  for = "/confirmation-don.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/suivi-don.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/echec-paiement.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

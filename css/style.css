@@ -1227,3 +1227,30 @@
        margin: var(--espace-lg) auto;
        border-radius: var(--radius-full);
    }
+/* ============================================
+   LIEN D'ÉVITEMENT (accessibilité clavier)
+   ============================================ */
+
+.lien-evitement {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 12000;
+    display: inline-block;
+    padding: 0.85rem 1.25rem;
+    background: var(--rouge-profond);
+    color: var(--blanc, #FFFFFF);
+    font-family: var(--font-corps);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 0 0 var(--radius-md) 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.lien-evitement:focus,
+.lien-evitement:focus-visible {
+    left: 0;
+    outline: 3px solid var(--or-doux, #D6A84F);
+    outline-offset: 2px;
+}

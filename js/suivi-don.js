@@ -27,7 +27,7 @@
             icone: 'fas fa-circle-check',
             texte: 'Le paiement correspondant a été retrouvé et contrôlé par le ' +
                 'secrétariat. Votre don est reconnu : merci pour votre générosité. ' +
-                'Un reçu peut vous être délivré sur demande.'
+                'Un reçu simple peut vous être délivré sur demande.'
         },
         rejete: {
             libelle: 'Paiement non retrouvé',

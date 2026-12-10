@@ -20,6 +20,17 @@ navigateur ne connaît que la *déclaration* faite par le donateur. Le statut
 du don ne change qu'après contrôle humain de la réception effective des
 fonds.
 
+### Décisions retenues pour la mise en ligne
+
+| Sujet | Décision | Conséquence |
+|---|---|---|
+| Prestataire carte | Aucun compte ouvert pour l'instant | Les boutons carte/PayPal restent désactivés jusqu'à réception des liens |
+| Réception des déclarations | **WhatsApp** (repli e-mail) | Aucun endpoint à configurer ; le donateur envoie le récapitulatif pré-rempli |
+| Hébergement | **Netlify** | `netlify.toml` : en-têtes de sécurité, cache, blocage de `/outils/` |
+| Reçus | **Reçu simple** après vérification | Généré dans l'outil interne, imprimable en PDF, sans valeur fiscale |
+| Outil interne | Exclu du site publié | `/outils/*` renvoie une 404 côté Netlify ; usage local uniquement |
+| Coordonnées | Partiellement disponibles | Tout ce qui manque reste affiché « à confirmer », jamais inventé |
+
 ---
 
 ## 2. Fichiers concernés
@@ -118,10 +129,15 @@ encart d'alerte s'affiche tant que le compte n'est pas renseigné.
 
 ### 3.4 Réception des déclarations (optionnel mais recommandé)
 
-Par défaut, le formulaire **prépare** un message WhatsApp (ou un e-mail)
-récapitulatif que le donateur envoie lui-même au secrétariat. Pour une
-réception automatique, renseigner un endpoint qui accepte un POST JSON
-(Formspree, Google Apps Script, n8n, petite API interne…) :
+**Canal retenu : WhatsApp.** Le formulaire prépare un message récapitulatif
+que le donateur envoie lui-même au secrétariat depuis WhatsApp ; l'e-mail
+reste disponible en repli. Rien n'est enregistré automatiquement côté
+paroisse tant que le message n'est pas envoyé.
+
+Si un jour une réception automatique est souhaitée, renseigner un endpoint
+qui accepte un POST JSON (Formspree, Google Apps Script, n8n, petite API
+interne…). Il faudra alors ajouter son domaine dans `connect-src` de la CSP
+(`netlify.toml`) :
 
 ```js
 declaration: {
@@ -194,7 +210,10 @@ réception de la déclaration, rien de plus.
    - saisir la référence, choisir le statut et la date du contrôle ;
    - télécharger le fichier puis le déposer dans `data/`.
 5. **Répondre au donateur** : l'outil génère un message prêt à copier.
-6. **Délivrer un reçu** si demandé, en rappelant la référence.
+6. **Délivrer un reçu simple** si demandé, en rappelant la référence :
+   section « 5. Reçu simple » de l'outil. Le reçu n'est généré que pour une
+   référence au statut `verifie` ; il porte le numéro `RECU-<référence>`,
+   mentionne qu'il **ne vaut pas reçu fiscal**, et s'imprime en PDF.
 
 ### Statuts
 
@@ -253,13 +272,29 @@ Pour aller plus loin (recommandé si le volume de dons augmente) :
 
 ## 8. Vérifications avant mise en ligne
 
-- [ ] `diaspora.carte.liens` renseigné (test d'un paiement de 1 € réel)
-- [ ] `diaspora.paypal.url` renseigné si PayPal est utilisé
+Contenu et coordonnées :
+
+- [ ] `paroisse.whatsapp` renseigné (canal de réception des déclarations)
+- [ ] `paroisse.email` et `paroisse.telephone` valides
 - [ ] numéros Mobile Money et titulaire exacts
 - [ ] RIB complet (banque, agence, titulaire, compte, clé, IBAN)
-- [ ] `paroisse.whatsapp` et `paroisse.email` valides
-- [ ] endpoint de déclaration configuré et testé (ou fallback WhatsApp validé)
+- [ ] `diaspora.carte.liens` renseigné quand un prestataire sera ouvert
+- [ ] `diaspora.paypal.url` si PayPal est utilisé
+- [ ] virement international (IBAN/BIC) si proposé
+
+Pages et fonctions :
+
+- [ ] mentions légales et politique de confidentialité complétées (champs
+      surlignés `[À COMPLÉTER]`)
+- [ ] actualités : résumés vérifiés, textes complets ajoutés dans
+      `data/actualites.json` (champ `contenu`)
 - [ ] `data/statuts-dons.json` présent et valide
-- [ ] `outils/verification-dons.html` **non accessible** publiquement
-- [ ] test complet : don → déclaration → statut en attente → vérification →
-      statut vérifié → page de suivi
+
+Déploiement Netlify :
+
+- [ ] `netlify.toml` pris en compte (aucun build, publication de la racine)
+- [ ] `https://<site>/outils/verification-dons.html` renvoie bien une 404
+- [ ] en-têtes de sécurité visibles (CSP, HSTS, X-Robots-Tag)
+- [ ] `robots.txt` accessible
+- [ ] test complet : don → déclaration → WhatsApp → statut en attente →
+      vérification → statut vérifié → page de suivi → reçu simple

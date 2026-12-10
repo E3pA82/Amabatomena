@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "note": "Metadonnees des actualites affichees sur actualites.html et index.html. Le champ 'contenu' (liste de paragraphes) reste a remplir par la paroisse : la page actualite-detail.html affiche le resume et un avis de publication tant qu'il est vide. Ne pas inventer de contenu.",
+  "articles": [
+    {
+      "id": "fete-paroissiale-du-15-aout-2025-programme-complet",
+      "titre": "Fête paroissiale du 15 août 2025 — Programme complet",
+      "categorie": "evenements",
+      "categorie_label": "Événements",
+      "date": "2025-07-01",
+      "date_label": "1 juillet 2025",
+      "image": "https://placehold.co/900x600/8B1E1E/FAF7F0?text=Fête+15+Août+2025",
+      "image_alt": "Fête paroissiale du 15 août 2025",
+      "resume": "Découvrez le programme complet de la grande fête paroissiale de l'Assomption. Messe solennelle présidée par l'Évêque, procession mariale, animations culturelles, prestations des chorales et repas communautaire. Toute la communauté est invitée à participer à cet événement exceptionnel.",
+      "contenu": []
+    },
+    {
+      "id": "bapteme-des-catechumenes-adultes-a-la-vigile-pascale",
+      "titre": "Baptême des catéchumènes adultes à la Vigile pascale",
+      "categorie": "liturgie",
+      "categorie_label": "Liturgie",
+      "date": "2025-06-22",
+      "date_label": "22 juin 2025",
+      "image": "https://placehold.co/800x500/B32424/FAF7F0?text=Baptêmes+2025",
+      "image_alt": "Baptême des catéchumènes adultes",
+      "resume": "Lors de la veillée pascale, plusieurs catéchumènes adultes ont reçu le sacrement du baptême. Un moment de grande joie et d'émotion pour toute la communauté.",
+      "contenu": []
+    },
+    {
+      "id": "retraite-spirituelle-des-jeunes-de-la-paroisse",
+      "titre": "Retraite spirituelle des jeunes de la paroisse",
+      "categorie": "jeunesse",
+      "categorie_label": "Jeunesse",
+      "date": "2025-06-15",
+      "date_label": "15 juin 2025",
+      "image": "https://placehold.co/800x500/D6A84F/FAF7F0?text=Retraite+Jeunes",
+      "image_alt": "Retraite spirituelle des jeunes",
+      "resume": "Une belle retraite de trois jours a réuni les jeunes de la paroisse pour un temps de ressourcement, de prière et de partage fraternel en pleine nature.",
+      "contenu": []
+    },
+    {
+      "id": "collecte-pour-les-familles-vulnerables-du-quartier",
+      "titre": "Collecte pour les familles vulnérables du quartier",
+      "categorie": "charite",
+      "categorie_label": "Charité",
+      "date": "2025-06-10",
+      "date_label": "10 juin 2025",
+      "image": "https://placehold.co/800x500/8B1E1E/E8C97A?text=Collecte+Charité",
+      "image_alt": "Collecte pour les familles vulnérables",
+      "resume": "La paroisse organise une collecte de vivres, de vêtements et de médicaments pour soutenir les familles dans le besoin du quartier d'Ambatomena.",
+      "contenu": []
+    },
+    {
+      "id": "horaires-et-programme-special-pour-la-pentecote",
+      "titre": "Horaires et programme spécial pour la Pentecôte",
+      "categorie": "liturgie",
+      "categorie_label": "Liturgie",
+      "date": "2025-06-01",
+      "date_label": "1 juin 2025",
+      "image": "https://placehold.co/800x500/2E2E2E/FAF7F0?text=Pentecôte+2025",
+      "image_alt": "Horaires Pentecôte 2025",
+      "resume": "La paroisse vous invite à la célébration solennelle de la Pentecôte. Découvrez les horaires spéciaux et le programme de cette belle fête liturgique.",
+      "contenu": []
+    },
+    {
+      "id": "rentree-catechetique-2025-2026-inscriptions-ouvertes",
+      "titre": "Rentrée catéchétique 2025-2026 — Inscriptions ouvertes",
+      "categorie": "catechese",
+      "categorie_label": "Catéchèse",
+      "date": "2025-05-28",
+      "date_label": "28 mai 2025",
+      "image": "https://placehold.co/800x500/D6A84F/8B1E1E?text=Catéchèse+2025",
+      "image_alt": "Rentrée catéchétique 2025-2026",
+      "resume": "Les inscriptions pour la catéchèse 2025-2026 sont ouvertes pour tous les enfants, jeunes et adultes. Venez vous inscrire au secrétariat paroissial.",
+      "contenu": []
+    },
+    {
+      "id": "message-pastoral-de-l-eveque-du-diocese-de-fianarantsoa",
+      "titre": "Message pastoral de l'Évêque du Diocèse de Fianarantsoa",
+      "categorie": "diocese",
+      "categorie_label": "Diocèse",
+      "date": "2025-05-20",
+      "date_label": "20 mai 2025",
+      "image": "https://placehold.co/800x500/B32424/E8C97A?text=Diocèse+News",
+      "image_alt": "Nouvelles du Diocèse de Fianarantsoa",
+      "resume": "L'Évêque du Diocèse de Fianarantsoa adresse un message pastoral à toutes les paroisses du diocèse pour le temps ordinaire 2025.",
+      "contenu": []
+    },
+    {
+      "id": "debut-des-travaux-de-renovation-de-l-eglise",
+      "titre": "Début des travaux de rénovation de l'église",
+      "categorie": "annonces",
+      "categorie_label": "Annonces",
+      "date": "2025-05-10",
+      "date_label": "10 mai 2025",
+      "image": "https://placehold.co/800x500/8B1E1E/FAF7F0?text=Annonce+Travaux",
+      "image_alt": "Travaux de rénovation de l'église",
+      "resume": "La paroisse est heureuse d'annoncer le début des travaux de rénovation de l'église paroissiale. Votre soutien financier est précieux pour mener à bien ce projet.",
+      "contenu": []
+    },
+    {
+      "id": "assemblee-paroissiale-annuelle-compte-rendu",
+      "titre": "Assemblée paroissiale annuelle — Compte-rendu",
+      "categorie": "vie",
+      "categorie_label": "Vie paroissiale",
+      "date": "2025-05-05",
+      "date_label": "5 mai 2025",
+      "image": "https://placehold.co/800x500/2E2E2E/E8C97A?text=Vie+Paroissiale",
+      "image_alt": "Assemblée paroissiale annuelle",
+      "resume": "L'assemblée paroissiale annuelle s'est tenue avec une belle participation des fidèles. Bilan de l'année, projets pour 2025-2026 et élection du nouveau conseil pastoral.",
+      "contenu": []
+    }
+  ]
+}

@@ -117,6 +117,45 @@
             });
         }
 
+        // Reçu simple
+        var champDateRecu = document.querySelector('#recu-date');
+        if (champDateRecu) {
+            champDateRecu.value = aujourdhuiISO();
+            champDateRecu.setAttribute('max', aujourdhuiISO());
+        }
+
+        var boutonRecu = document.querySelector('#btn-generer-recu');
+        if (boutonRecu) {
+            boutonRecu.addEventListener('click', genererRecu);
+        }
+
+        var boutonImprimerRecu = document.querySelector('#btn-imprimer-recu');
+        if (boutonImprimerRecu) {
+            boutonImprimerRecu.addEventListener('click', function () {
+                window.print();
+            });
+        }
+
+        var boutonEffacerRecu = document.querySelector('#btn-effacer-recu');
+        if (boutonEffacerRecu) {
+            boutonEffacerRecu.addEventListener('click', effacerRecu);
+        }
+
+        var selectRecu = document.querySelector('#recu-reference');
+        if (selectRecu) {
+            selectRecu.addEventListener('change', function () {
+                var entree = registre.declarations.find(function (d) {
+                    return d.reference === selectRecu.value;
+                });
+                informerRecu(
+                    entree
+                        ? 'Référence vérifiée le ' + formaterDate(entree.date_verification) + '.'
+                        : 'Sélectionnez une référence vérifiée pour activer le reçu.',
+                    'ok'
+                );
+            });
+        }
+
         rafraichir();
     });
 
@@ -232,6 +271,7 @@
         afficherApercu();
         afficherSelecteurMessage();
         afficherMessage();
+        afficherSelecteurRecu();
 
         var etat = document.querySelector('#etat-registre');
         if (etat) {
@@ -365,6 +405,193 @@
         }
 
         zone.value = lignes.join('\n');
+    }
+
+    /* ========================================
+       REÇU SIMPLE
+       ======================================== */
+
+    function afficherSelecteurRecu() {
+        var select = document.querySelector('#recu-reference');
+        if (!select) return;
+
+        var ancienne = select.value;
+        var verifiees = registre.declarations.filter(function (d) {
+            return d.statut === 'verifie';
+        });
+
+        select.innerHTML = '<option value="">Choisir une référence vérifiée…</option>' +
+            verifiees.map(function (d) {
+                return '<option value="' + echapper(d.reference) + '">' +
+                    echapper(d.reference) + ' — vérifié le ' +
+                    echapper(d.date_verification || '—') + '</option>';
+            }).join('');
+
+        if (ancienne) select.value = ancienne;
+
+        var bouton = document.querySelector('#btn-generer-recu');
+        if (bouton) bouton.disabled = verifiees.length === 0;
+
+        if (verifiees.length === 0) {
+            informerRecu(
+                'Aucune référence vérifiée dans le registre chargé : ' +
+                'un reçu ne peut pas être généré.',
+                'erreur'
+            );
+        }
+    }
+
+    function genererRecu() {
+        var select = document.querySelector('#recu-reference');
+        var champNom = document.querySelector('#recu-nom');
+        var champMontant = document.querySelector('#recu-montant');
+        var champDevise = document.querySelector('#recu-devise');
+        var champDate = document.querySelector('#recu-date');
+        var zone = document.querySelector('#recu-imprimable');
+        var actions = document.querySelector('#recu-actions');
+
+        if (!select || !champNom || !champMontant || !zone) return;
+
+        var reference = select.value;
+        var entree = registre.declarations.find(function (d) {
+            return d.reference === reference && d.statut === 'verifie';
+        });
+
+        if (!entree) {
+            informerRecu(
+                'Reçu impossible : la référence sélectionnée n\'est pas marquée ' +
+                '« Don vérifié ». Vérifiez d\'abord la transaction, enregistrez le ' +
+                'statut, puis générez le reçu.',
+                'erreur'
+            );
+            return;
+        }
+
+        var nom = champNom.value.trim();
+        if (nom.length < 2) {
+            informerRecu('Indiquez le nom du donateur tel qu\'il figure dans la déclaration.', 'erreur');
+            champNom.focus();
+            return;
+        }
+
+        var montant = parseFloat(String(champMontant.value).replace(/\s/g, '').replace(',', '.'));
+        if (!isFinite(montant) || montant <= 0) {
+            informerRecu('Indiquez le montant effectivement reçu (supérieur à zéro).', 'erreur');
+            champMontant.focus();
+            return;
+        }
+
+        var devise = (champDevise && champDevise.value) || 'MGA';
+        var dateReception = (champDate && champDate.value) || aujourdhuiISO();
+
+        if (dateReception > aujourdhuiISO()) {
+            informerRecu('La date de réception ne peut pas être dans le futur.', 'erreur');
+            return;
+        }
+
+        var paroisse = (window.SCB_PAIEMENT || {}).paroisse || {};
+        var nomParoisse = paroisse.nom || 'Paroisse Saint Charles Borromée Ambatomena';
+        var ville = paroisse.ville || 'Fianarantsoa, Madagascar';
+        var numeroRecu = 'RECU-' + entree.reference;
+
+        zone.innerHTML =
+            '<article class="recu">' +
+                '<div class="recu-entete">' +
+                    '<div>' +
+                        '<p class="recu-paroisse">' + echapper(nomParoisse) + '</p>' +
+                        '<p class="recu-lieu">' + echapper(ville) + '</p>' +
+                    '</div>' +
+                    '<div class="recu-numero">' +
+                        'Reçu n°<strong>' + echapper(numeroRecu) + '</strong>' +
+                        'Émis le ' + echapper(formaterDate(aujourdhuiISO())) +
+                    '</div>' +
+                '</div>' +
+
+                '<h3 class="recu-titre">Reçu de don</h3>' +
+                '<p class="recu-sous-titre">Reçu simple — ne vaut pas reçu fiscal</p>' +
+
+                '<table class="recu-details">' +
+                    '<tbody>' +
+                        '<tr><th>Reçu de</th><td>' + echapper(nom) + '</td></tr>' +
+                        '<tr><th>Montant reçu</th><td class="recu-montant">' +
+                            echapper(formaterMontant(montant, devise)) + '</td></tr>' +
+                        '<tr><th>Date de réception</th><td>' +
+                            echapper(formaterDate(dateReception)) + '</td></tr>' +
+                        '<tr><th>Référence de déclaration</th><td>' +
+                            echapper(entree.reference) + '</td></tr>' +
+                        '<tr><th>Vérification</th><td>Effectuée le ' +
+                            echapper(formaterDate(entree.date_verification)) + '</td></tr>' +
+                    '</tbody>' +
+                '</table>' +
+
+                '<p class="recu-mention">' +
+                    'La paroisse atteste avoir reçu le don mentionné ci-dessus, ' +
+                    'après vérification de la transaction. Ce document est un reçu ' +
+                    'simple : il ne constitue pas un reçu fiscal et ne peut pas être ' +
+                    'utilisé pour une déduction fiscale. Il est établi à la demande ' +
+                    'du donateur.' +
+                '</p>' +
+
+                '<div class="recu-signatures">' +
+                    '<div class="recu-signature">Le donateur</div>' +
+                    '<div class="recu-signature">Pour la paroisse<br>(signature et cachet)</div>' +
+                '</div>' +
+            '</article>';
+
+        zone.hidden = false;
+        if (actions) actions.hidden = false;
+
+        informerRecu('Reçu généré pour ' + entree.reference + '. Vérifiez l\'aperçu avant impression.', 'ok');
+
+        if (typeof zone.scrollIntoView === 'function') {
+            zone.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function effacerRecu() {
+        var zone = document.querySelector('#recu-imprimable');
+        var actions = document.querySelector('#recu-actions');
+        if (zone) {
+            zone.innerHTML = '';
+            zone.hidden = true;
+        }
+        if (actions) actions.hidden = true;
+        informerRecu('Aperçu du reçu effacé. Aucune donnée n\'a été enregistrée.', 'ok');
+    }
+
+    function informerRecu(message, type) {
+        var zone = document.querySelector('#recu-etat');
+        if (!zone) return;
+        zone.textContent = message;
+        zone.style.color = type === 'erreur' ? '#9B2C2C' : '';
+    }
+
+    function aujourdhuiISO() {
+        var d = new Date();
+        return d.getFullYear() + '-' +
+            String(d.getMonth() + 1).padStart(2, '0') + '-' +
+            String(d.getDate()).padStart(2, '0');
+    }
+
+    function formaterMontant(montant, devise) {
+        var nombre = Number(montant);
+        if (!isFinite(nombre)) nombre = 0;
+
+        if (devise === 'MGA') {
+            return new Intl.NumberFormat('fr-MG', {
+                maximumFractionDigits: 0
+            }).format(nombre) + ' Ar';
+        }
+
+        try {
+            return new Intl.NumberFormat('fr-FR', {
+                style: 'currency',
+                currency: devise,
+                maximumFractionDigits: nombre % 1 === 0 ? 0 : 2
+            }).format(nombre);
+        } catch (e) {
+            return nombre + ' ' + devise;
+        }
     }
 
     /* ========================================
