@@ -466,7 +466,7 @@
     <section class="banniere-page" aria-label="Bannière Actualités">
         <img
             class="banniere-image"
-            src="https://placehold.co/1920x600/8B1E1E/FAF7F0?text=Actualités"
+            src="assets/images/chorale.jpg"
             alt="Actualités de la paroisse"
             loading="eager"
         />
@@ -510,30 +510,25 @@
                 role="group"
                 aria-label="Filtrer par catégorie"
             >
-                <button class="actu-filtre actif" data-categorie="tous" data-i18n="actualites.filtres.tous">Tous</button>
+                <button class="actu-filtre actif" data-categorie="tous" data-i18n="actualites.categorie.tous">Tous</button>
                 <button class="actu-filtre" data-categorie="annonces" data-i18n="actualites.categorie.annonces">Annonces</button>
                 <button class="actu-filtre" data-categorie="liturgie" data-i18n="actualites.categorie.liturgie">Liturgie</button>
                 <button class="actu-filtre" data-categorie="jeunesse" data-i18n="actualites.categorie.jeunesse">Jeunesse</button>
-                <button class="actu-filtre" data-categorie="catechese" data-i18n="actualites.categorie.catechese">Catéchèse</button>
-                <button class="actu-filtre" data-categorie="charite" data-i18n="actualites.categorie.charite">Charité</button>
-                <button class="actu-filtre" data-categorie="evenements" data-i18n="actualites.categorie.evenements">Événements</button>
-                <button class="actu-filtre" data-categorie="diocese" data-i18n="actualites.categorie.diocese">Diocèse</button>
                 <button class="actu-filtre" data-categorie="vie" data-i18n="actualites.categorie.vie">Vie paroissiale</button>
             </div>
 
             <!-- Grille -->
             <div class="actualites-grille-page" id="actualites-grille">
-
-                <!-- À la une -->
+                <!-- La salle d&#x27;œuvre en construction -->
                 <article
                     class="actu-carte-page actu-une fade-in"
-                    data-categorie="evenements"
+                    data-categorie="annonces"
                 >
                     <div class="actu-img-conteneur">
                         <img
                             class="actu-img"
-                            src="https://placehold.co/900x600/8B1E1E/FAF7F0?text=Fête+15+Août+2025"
-                            alt="Fête paroissiale du 15 août 2025"
+                            src="assets/images/chantier-salle.jpg"
+                            alt="Chantier de la salle d&#x27;œuvre de la paroisse"
                             loading="eager"
                         />
                     </div>
@@ -543,25 +538,20 @@
                             À la une
                         </span>
                         <div class="actu-meta-page">
-                            <span class="actu-cat evenements">Événements</span>
+                            <span class="actu-cat annonces">Annonces</span>
                             <span class="actu-date-page">
                                 <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                1 juillet 2025
+                                8 décembre 2026
                             </span>
                         </div>
                         <h2 class="actu-titre-page">
-                            Fête paroissiale du 15 août 2025 — Programme complet
+                            La salle d&#x27;œuvre en construction
                         </h2>
                         <p class="actu-resume-page">
-                            Découvrez le programme complet de la grande fête
-                            paroissiale de l'Assomption. Messe solennelle présidée
-                            par l'Évêque, procession mariale, animations culturelles,
-                            prestations des chorales et repas communautaire.
-                            Toute la communauté est invitée à participer à cet
-                            événement exceptionnel.
+                            Les travaux de la salle d&#x27;œuvre avancent : les murs s&#x27;élèvent et le chantier mobilise ouvriers, bénévoles et donateurs. Un lieu qui servira à toute la communauté.
                         </p>
                         <div class="actu-footer">
-                            <a href="actualite-detail.html?id=fete-paroissiale-du-15-aout-2025-programme-complet" class="actu-lire-btn" data-i18n="actualites.lire">
+                            <a href="actualite-detail.html?id=chantier-salle-oeuvre" class="actu-lire-btn" data-i18n="actualites.lire">
                                 Lire la suite
                                 <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </a>
@@ -576,134 +566,7 @@
                         </div>
                     </div>
                 </article>
-
-                <!-- Actualité 2 -->
-                <article
-                    class="actu-carte-page fade-in delai-1"
-                    data-categorie="sacrements"
-                >
-                    <div class="actu-img-conteneur">
-                        <img
-                            class="actu-img"
-                            src="https://placehold.co/800x500/B32424/FAF7F0?text=Baptêmes+2025"
-                            alt="Baptême des catéchumènes adultes"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div class="actu-corps-page">
-                        <div class="actu-meta-page">
-                            <span class="actu-cat liturgie">Liturgie</span>
-                            <span class="actu-date-page">
-                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                22 juin 2025
-                            </span>
-                        </div>
-                        <h3 class="actu-titre-page">
-                            Baptême des catéchumènes adultes à la Vigile pascale
-                        </h3>
-                        <p class="actu-resume-page">
-                            Lors de la veillée pascale, plusieurs catéchumènes
-                            adultes ont reçu le sacrement du baptême. Un moment
-                            de grande joie et d'émotion pour toute la communauté.
-                        </p>
-                        <div class="actu-footer">
-                            <a href="actualite-detail.html?id=bapteme-des-catechumenes-adultes-a-la-vigile-pascale" class="actu-lire-btn" data-i18n="actualites.lire">
-                                Lire la suite
-                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                            </a>
-                            <div class="actu-partager">
-                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Actualité 3 -->
-                <article
-                    class="actu-carte-page fade-in delai-2"
-                    data-categorie="jeunesse"
-                >
-                    <div class="actu-img-conteneur">
-                        <img
-                            class="actu-img"
-                            src="https://placehold.co/800x500/D6A84F/FAF7F0?text=Retraite+Jeunes"
-                            alt="Retraite spirituelle des jeunes"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div class="actu-corps-page">
-                        <div class="actu-meta-page">
-                            <span class="actu-cat jeunesse">Jeunesse</span>
-                            <span class="actu-date-page">
-                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                15 juin 2025
-                            </span>
-                        </div>
-                        <h3 class="actu-titre-page">
-                            Retraite spirituelle des jeunes de la paroisse
-                        </h3>
-                        <p class="actu-resume-page">
-                            Une belle retraite de trois jours a réuni les jeunes
-                            de la paroisse pour un temps de ressourcement,
-                            de prière et de partage fraternel en pleine nature.
-                        </p>
-                        <div class="actu-footer">
-                            <a href="actualite-detail.html?id=retraite-spirituelle-des-jeunes-de-la-paroisse" class="actu-lire-btn" data-i18n="actualites.lire">
-                                Lire la suite
-                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                            </a>
-                            <div class="actu-partager">
-                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Actualité 4 -->
-                <article
-                    class="actu-carte-page fade-in delai-1"
-                    data-categorie="charite"
-                >
-                    <div class="actu-img-conteneur">
-                        <img
-                            class="actu-img"
-                            src="https://placehold.co/800x500/8B1E1E/E8C97A?text=Collecte+Charité"
-                            alt="Collecte pour les familles vulnérables"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div class="actu-corps-page">
-                        <div class="actu-meta-page">
-                            <span class="actu-cat charite">Charité</span>
-                            <span class="actu-date-page">
-                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                10 juin 2025
-                            </span>
-                        </div>
-                        <h3 class="actu-titre-page">
-                            Collecte pour les familles vulnérables du quartier
-                        </h3>
-                        <p class="actu-resume-page">
-                            La paroisse organise une collecte de vivres,
-                            de vêtements et de médicaments pour soutenir
-                            les familles dans le besoin du quartier d'Ambatomena.
-                        </p>
-                        <div class="actu-footer">
-                            <a href="actualite-detail.html?id=collecte-pour-les-familles-vulnerables-du-quartier" class="actu-lire-btn" data-i18n="actualites.lire">
-                                Lire la suite
-                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                            </a>
-                            <div class="actu-partager">
-                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Actualité 5 -->
+                <!-- Préparer Noël : vivre l&#x27;Avent à la paroisse -->
                 <article
                     class="actu-carte-page fade-in delai-2"
                     data-categorie="liturgie"
@@ -711,8 +574,8 @@
                     <div class="actu-img-conteneur">
                         <img
                             class="actu-img"
-                            src="https://placehold.co/800x500/2E2E2E/FAF7F0?text=Pentecôte+2025"
-                            alt="Horaires Pentecôte 2025"
+                            src="assets/images/avent-couronne.jpg"
+                            alt="Couronne de l&#x27;Avent et crèche dans l&#x27;église"
                             loading="lazy"
                         />
                     </div>
@@ -721,157 +584,32 @@
                             <span class="actu-cat liturgie">Liturgie</span>
                             <span class="actu-date-page">
                                 <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                1 juin 2025
+                                1 décembre 2026
                             </span>
                         </div>
                         <h3 class="actu-titre-page">
-                            Horaires et programme spécial pour la Pentecôte
+                            Préparer Noël : vivre l&#x27;Avent à la paroisse
                         </h3>
                         <p class="actu-resume-page">
-                            La paroisse vous invite à la célébration solennelle
-                            de la Pentecôte. Découvrez les horaires spéciaux
-                            et le programme de cette belle fête liturgique.
+                            L&#x27;Avent a commencé : quatre semaines pour se préparer à Noël. La paroisse invite chacun à la prière, au partage et au sacrement de la réconciliation.
                         </p>
                         <div class="actu-footer">
-                            <a href="actualite-detail.html?id=horaires-et-programme-special-pour-la-pentecote" class="actu-lire-btn" data-i18n="actualites.lire">
+                            <a href="actualite-detail.html?id=preparer-noel-avent" class="actu-lire-btn" data-i18n="actualites.lire">
                                 Lire la suite
                                 <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </a>
                             <div class="actu-partager">
-                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                </a>
+                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
                 </article>
-
-                <!-- Actualité 6 -->
-                <article
-                    class="actu-carte-page fade-in delai-3"
-                    data-categorie="catechese"
-                >
-                    <div class="actu-img-conteneur">
-                        <img
-                            class="actu-img"
-                            src="https://placehold.co/800x500/D6A84F/8B1E1E?text=Catéchèse+2025"
-                            alt="Rentrée catéchétique 2025-2026"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div class="actu-corps-page">
-                        <div class="actu-meta-page">
-                            <span class="actu-cat catechese">Catéchèse</span>
-                            <span class="actu-date-page">
-                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                28 mai 2025
-                            </span>
-                        </div>
-                        <h3 class="actu-titre-page">
-                            Rentrée catéchétique 2025-2026 — Inscriptions ouvertes
-                        </h3>
-                        <p class="actu-resume-page">
-                            Les inscriptions pour la catéchèse 2025-2026
-                            sont ouvertes pour tous les enfants, jeunes et adultes.
-                            Venez vous inscrire au secrétariat paroissial.
-                        </p>
-                        <div class="actu-footer">
-                            <a href="actualite-detail.html?id=rentree-catechetique-2025-2026-inscriptions-ouvertes" class="actu-lire-btn" data-i18n="actualites.lire">
-                                Lire la suite
-                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                            </a>
-                            <div class="actu-partager">
-                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Actualité 7 -->
-                <article
-                    class="actu-carte-page fade-in delai-1"
-                    data-categorie="diocese"
-                >
-                    <div class="actu-img-conteneur">
-                        <img
-                            class="actu-img"
-                            src="https://placehold.co/800x500/B32424/E8C97A?text=Diocèse+News"
-                            alt="Nouvelles du Diocèse de Fianarantsoa"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div class="actu-corps-page">
-                        <div class="actu-meta-page">
-                            <span class="actu-cat diocese">Diocèse</span>
-                            <span class="actu-date-page">
-                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                20 mai 2025
-                            </span>
-                        </div>
-                        <h3 class="actu-titre-page">
-                            Message pastoral de l'Évêque du Diocèse de Fianarantsoa
-                        </h3>
-                        <p class="actu-resume-page">
-                            L'Évêque du Diocèse de Fianarantsoa adresse un message
-                            pastoral à toutes les paroisses du diocèse pour
-                            le temps ordinaire 2025.
-                        </p>
-                        <div class="actu-footer">
-                            <a href="actualite-detail.html?id=message-pastoral-de-l-eveque-du-diocese-de-fianarantsoa" class="actu-lire-btn" data-i18n="actualites.lire">
-                                Lire la suite
-                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                            </a>
-                            <div class="actu-partager">
-                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Actualité 8 -->
-                <article
-                    class="actu-carte-page fade-in delai-2"
-                    data-categorie="annonces"
-                >
-                    <div class="actu-img-conteneur">
-                        <img
-                            class="actu-img"
-                            src="https://placehold.co/800x500/8B1E1E/FAF7F0?text=Annonce+Travaux"
-                            alt="Travaux de rénovation de l'église"
-                            loading="lazy"
-                        />
-                    </div>
-                    <div class="actu-corps-page">
-                        <div class="actu-meta-page">
-                            <span class="actu-cat annonces">Annonces</span>
-                            <span class="actu-date-page">
-                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                10 mai 2025
-                            </span>
-                        </div>
-                        <h3 class="actu-titre-page">
-                            Début des travaux de rénovation de l'église
-                        </h3>
-                        <p class="actu-resume-page">
-                            La paroisse est heureuse d'annoncer le début des travaux
-                            de rénovation de l'église paroissiale. Votre soutien
-                            financier est précieux pour mener à bien ce projet.
-                        </p>
-                        <div class="actu-footer">
-                            <a href="actualite-detail.html?id=debut-des-travaux-de-renovation-de-l-eglise" class="actu-lire-btn" data-i18n="actualites.lire">
-                                Lire la suite
-                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                            </a>
-                            <div class="actu-partager">
-                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Actualité 9 -->
+                <!-- Vers les 100 ans de la paroisse -->
                 <article
                     class="actu-carte-page fade-in delai-3"
                     data-categorie="vie"
@@ -879,8 +617,8 @@
                     <div class="actu-img-conteneur">
                         <img
                             class="actu-img"
-                            src="https://placehold.co/800x500/2E2E2E/E8C97A?text=Vie+Paroissiale"
-                            alt="Assemblée paroissiale annuelle"
+                            src="assets/images/procession.jpg"
+                            alt="Procession des fidèles de la paroisse"
                             loading="lazy"
                         />
                     </div>
@@ -889,26 +627,113 @@
                             <span class="actu-cat vie">Vie paroissiale</span>
                             <span class="actu-date-page">
                                 <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                5 mai 2025
+                                25 novembre 2026
                             </span>
                         </div>
                         <h3 class="actu-titre-page">
-                            Assemblée paroissiale annuelle — Compte-rendu
+                            Vers les 100 ans de la paroisse
                         </h3>
                         <p class="actu-resume-page">
-                            L'assemblée paroissiale annuelle s'est tenue avec
-                            une belle participation des fidèles. Bilan de l'année,
-                            projets pour 2025-2026 et élection du nouveau
-                            conseil pastoral.
+                            La paroisse prépare la fête de son centenaire. Un appel est lancé : photos, archives, récits et témoignages de ceux qui ont vécu son histoire.
                         </p>
                         <div class="actu-footer">
-                            <a href="actualite-detail.html?id=assemblee-paroissiale-annuelle-compte-rendu" class="actu-lire-btn" data-i18n="actualites.lire">
+                            <a href="actualite-detail.html?id=vers-les-100-ans-de-la-paroisse" class="actu-lire-btn" data-i18n="actualites.lire">
                                 Lire la suite
                                 <i class="fas fa-arrow-right" aria-hidden="true"></i>
                             </a>
                             <div class="actu-partager">
-                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                </a>
+                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <!-- JMJ 2027 à Tamatave : les jeunes de la paroisse se préparent -->
+                <article
+                    class="actu-carte-page fade-in delai-1"
+                    data-categorie="jeunesse"
+                >
+                    <div class="actu-img-conteneur">
+                        <img
+                            class="actu-img"
+                            src="assets/images/jeunes-jmj.jpg"
+                            alt="Jeunes de la paroisse réunis en préparation"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="actu-corps-page">
+                        <div class="actu-meta-page">
+                            <span class="actu-cat jeunesse">Jeunesse</span>
+                            <span class="actu-date-page">
+                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                18 novembre 2026
+                            </span>
+                        </div>
+                        <h3 class="actu-titre-page">
+                            JMJ 2027 à Tamatave : les jeunes de la paroisse se préparent
+                        </h3>
+                        <p class="actu-resume-page">
+                            Les jeunes de la paroisse se préparent aux Journées mondiales de la jeunesse de Tamatave : rencontres, formation et préparation du voyage.
+                        </p>
+                        <div class="actu-footer">
+                            <a href="actualite-detail.html?id=jmj-2027-tamatave" class="actu-lire-btn" data-i18n="actualites.lire">
+                                Lire la suite
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <div class="actu-partager">
+                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                </a>
+                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <!-- JMJ 2027 en Corée du Sud : un appel pour les jeunes -->
+                <article
+                    class="actu-carte-page fade-in delai-2"
+                    data-categorie="jeunesse"
+                >
+                    <div class="actu-img-conteneur">
+                        <img
+                            class="actu-img"
+                            src="assets/images/chorale.jpg"
+                            alt="Groupe de jeunes de la paroisse rassemblé dans l&#x27;église"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="actu-corps-page">
+                        <div class="actu-meta-page">
+                            <span class="actu-cat jeunesse">Jeunesse</span>
+                            <span class="actu-date-page">
+                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                10 novembre 2026
+                            </span>
+                        </div>
+                        <h3 class="actu-titre-page">
+                            JMJ 2027 en Corée du Sud : un appel pour les jeunes
+                        </h3>
+                        <p class="actu-resume-page">
+                            Les Journées mondiales de la jeunesse se tiendront en 2027 en Corée du Sud. La paroisse réfléchit à l&#x27;envoi d&#x27;une délégation et accompagne les jeunes dans ce projet.
+                        </p>
+                        <div class="actu-footer">
+                            <a href="actualite-detail.html?id=jmj-2027-coree-du-sud" class="actu-lire-btn" data-i18n="actualites.lire">
+                                Lire la suite
+                                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                            </a>
+                            <div class="actu-partager">
+                                <a href="#" class="actu-partager-btn facebook" aria-label="Partager sur Facebook">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                </a>
+                                <a href="#" class="actu-partager-btn whatsapp" aria-label="Partager sur WhatsApp">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -957,7 +782,7 @@
                         Facebook
                     </a>
                     <a
-                        href="https://wa.me/261XXXXXXXXX"
+                        href="https://wa.me/261341060286"
                         class="btn btn-whatsapp"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -998,7 +823,7 @@
                 <div class="footer-reseaux" style="margin-top:1.5rem;">
                     <a href="#" class="footer-reseau-btn" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
                     <a href="#" class="footer-reseau-btn" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
-                    <a href="https://wa.me/261XXXXXXXXX" class="footer-reseau-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/261341060286" class="footer-reseau-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                 </div>
             </div>
 
@@ -1039,15 +864,15 @@
                 <div class="footer-info">
                     <div class="footer-info-ligne">
                         <i class="fas fa-phone" aria-hidden="true"></i>
-                        <a href="tel:+261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;">+261 XX XX XXX XX</a>
+                        <a href="tel:+261341060286" style="color:rgba(255,255,255,0.75);text-decoration:none;">+261 34 10 602 86</a>
                     </div>
                     <div class="footer-info-ligne">
                         <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                        <a href="https://wa.me/261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;" target="_blank" rel="noopener noreferrer">+261 XX XX XXX XX</a>
+                        <a href="https://wa.me/261341060286" style="color:rgba(255,255,255,0.75);text-decoration:none;" target="_blank" rel="noopener noreferrer">+261 34 10 602 86</a>
                     </div>
                     <div class="footer-info-ligne">
                         <i class="fas fa-envelope" aria-hidden="true"></i>
-                        <a href="mailto:contact@saintcharlesambatomena.org" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.8rem;">contact@saintcharlesambatomena.org</a>
+                        <a href="mailto:paroasystcharlesborromee@gmail.com" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.8rem;">paroasystcharlesborromee@gmail.com</a>
                     </div>
                 </div>
             </div>

@@ -32,8 +32,7 @@ Principes :
 - **Diaspora (EUR/USD)** : liens de paiement hébergés (Stripe, PayPal…)
   accessibles par de simples boutons `<a href>`. Aucune donnée bancaire ne
   passe par le site.
-- **Madagascar (MGA)** : MVola / Yas, Orange Money, Airtel Money et virement
-  bancaire (RIB).
+- **Madagascar (MGA)** : MVola / Yas et virement bancaire (RIB BOA).
 - **Aucune confirmation automatique** : le formulaire crée une déclaration au
   statut « en attente de vérification ». Le don n'est reconnu qu'après
   contrôle manuel de la transaction par le secrétariat.
@@ -80,12 +79,17 @@ applique les en-têtes de sécurité et bloque `/outils/`.
 
 ## À compléter avant publication
 
-- [ ] Coordonnées réelles dans `js/config-paiement.js` (WhatsApp, e-mail,
-      numéros Mobile Money, RIB)
+- [x] Coordonnées réelles (WhatsApp, téléphone, e-mail, adresse)
+- [x] Numéro MVola et titulaire
+- [x] RIB BOA, IBAN et BIC
+- [x] Responsable de publication
+- [x] Textes des 5 actualités
+- [ ] Confirmer l'adresse e-mail et l'IBAN auprès de la banque
 - [ ] Liens de paiement diaspora (quand un prestataire sera ouvert)
-- [ ] Champs `[À COMPLÉTER]` des mentions légales et de la confidentialité
-- [ ] Textes des actualités dans `data/actualites.json` (champ `contenu`)
-- [ ] Vérification de l'accès à `/outils/` après déploiement
+- [ ] Photos réelles de la paroisse (illustrations provisoires en place)
+- [ ] Domaine définitif et vérification de `/outils/` après déploiement
+
+Détail et points ouverts : [`docs/etat-du-site.md`](docs/etat-du-site.md).
 
 ---
 

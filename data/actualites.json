@@ -1,114 +1,94 @@
 {
-  "version": 1,
-  "note": "Metadonnees des actualites affichees sur actualites.html et index.html. Le champ 'contenu' (liste de paragraphes) reste a remplir par la paroisse : la page actualite-detail.html affiche le resume et un avis de publication tant qu'il est vide. Ne pas inventer de contenu.",
+  "version": 2,
+  "note": "Actualités de la paroisse. Le champ 'contenu' contient les paragraphes affichés sur actualite-detail.html ; 'titre' dans un bloc crée un intertitre. Les textes doivent rester factuels : ne renseigner que ce que la paroisse a réellement annoncé.",
   "articles": [
     {
-      "id": "fete-paroissiale-du-15-aout-2025-programme-complet",
-      "titre": "Fête paroissiale du 15 août 2025 — Programme complet",
-      "categorie": "evenements",
-      "categorie_label": "Événements",
-      "date": "2025-07-01",
-      "date_label": "1 juillet 2025",
-      "image": "https://placehold.co/900x600/8B1E1E/FAF7F0?text=Fête+15+Août+2025",
-      "image_alt": "Fête paroissiale du 15 août 2025",
-      "resume": "Découvrez le programme complet de la grande fête paroissiale de l'Assomption. Messe solennelle présidée par l'Évêque, procession mariale, animations culturelles, prestations des chorales et repas communautaire. Toute la communauté est invitée à participer à cet événement exceptionnel.",
-      "contenu": []
-    },
-    {
-      "id": "bapteme-des-catechumenes-adultes-a-la-vigile-pascale",
-      "titre": "Baptême des catéchumènes adultes à la Vigile pascale",
-      "categorie": "liturgie",
-      "categorie_label": "Liturgie",
-      "date": "2025-06-22",
-      "date_label": "22 juin 2025",
-      "image": "https://placehold.co/800x500/B32424/FAF7F0?text=Baptêmes+2025",
-      "image_alt": "Baptême des catéchumènes adultes",
-      "resume": "Lors de la veillée pascale, plusieurs catéchumènes adultes ont reçu le sacrement du baptême. Un moment de grande joie et d'émotion pour toute la communauté.",
-      "contenu": []
-    },
-    {
-      "id": "retraite-spirituelle-des-jeunes-de-la-paroisse",
-      "titre": "Retraite spirituelle des jeunes de la paroisse",
-      "categorie": "jeunesse",
-      "categorie_label": "Jeunesse",
-      "date": "2025-06-15",
-      "date_label": "15 juin 2025",
-      "image": "https://placehold.co/800x500/D6A84F/FAF7F0?text=Retraite+Jeunes",
-      "image_alt": "Retraite spirituelle des jeunes",
-      "resume": "Une belle retraite de trois jours a réuni les jeunes de la paroisse pour un temps de ressourcement, de prière et de partage fraternel en pleine nature.",
-      "contenu": []
-    },
-    {
-      "id": "collecte-pour-les-familles-vulnerables-du-quartier",
-      "titre": "Collecte pour les familles vulnérables du quartier",
-      "categorie": "charite",
-      "categorie_label": "Charité",
-      "date": "2025-06-10",
-      "date_label": "10 juin 2025",
-      "image": "https://placehold.co/800x500/8B1E1E/E8C97A?text=Collecte+Charité",
-      "image_alt": "Collecte pour les familles vulnérables",
-      "resume": "La paroisse organise une collecte de vivres, de vêtements et de médicaments pour soutenir les familles dans le besoin du quartier d'Ambatomena.",
-      "contenu": []
-    },
-    {
-      "id": "horaires-et-programme-special-pour-la-pentecote",
-      "titre": "Horaires et programme spécial pour la Pentecôte",
-      "categorie": "liturgie",
-      "categorie_label": "Liturgie",
-      "date": "2025-06-01",
-      "date_label": "1 juin 2025",
-      "image": "https://placehold.co/800x500/2E2E2E/FAF7F0?text=Pentecôte+2025",
-      "image_alt": "Horaires Pentecôte 2025",
-      "resume": "La paroisse vous invite à la célébration solennelle de la Pentecôte. Découvrez les horaires spéciaux et le programme de cette belle fête liturgique.",
-      "contenu": []
-    },
-    {
-      "id": "rentree-catechetique-2025-2026-inscriptions-ouvertes",
-      "titre": "Rentrée catéchétique 2025-2026 — Inscriptions ouvertes",
-      "categorie": "catechese",
-      "categorie_label": "Catéchèse",
-      "date": "2025-05-28",
-      "date_label": "28 mai 2025",
-      "image": "https://placehold.co/800x500/D6A84F/8B1E1E?text=Catéchèse+2025",
-      "image_alt": "Rentrée catéchétique 2025-2026",
-      "resume": "Les inscriptions pour la catéchèse 2025-2026 sont ouvertes pour tous les enfants, jeunes et adultes. Venez vous inscrire au secrétariat paroissial.",
-      "contenu": []
-    },
-    {
-      "id": "message-pastoral-de-l-eveque-du-diocese-de-fianarantsoa",
-      "titre": "Message pastoral de l'Évêque du Diocèse de Fianarantsoa",
-      "categorie": "diocese",
-      "categorie_label": "Diocèse",
-      "date": "2025-05-20",
-      "date_label": "20 mai 2025",
-      "image": "https://placehold.co/800x500/B32424/E8C97A?text=Diocèse+News",
-      "image_alt": "Nouvelles du Diocèse de Fianarantsoa",
-      "resume": "L'Évêque du Diocèse de Fianarantsoa adresse un message pastoral à toutes les paroisses du diocèse pour le temps ordinaire 2025.",
-      "contenu": []
-    },
-    {
-      "id": "debut-des-travaux-de-renovation-de-l-eglise",
-      "titre": "Début des travaux de rénovation de l'église",
+      "id": "chantier-salle-oeuvre",
+      "titre": "La salle d'œuvre en construction",
       "categorie": "annonces",
       "categorie_label": "Annonces",
-      "date": "2025-05-10",
-      "date_label": "10 mai 2025",
-      "image": "https://placehold.co/800x500/8B1E1E/FAF7F0?text=Annonce+Travaux",
-      "image_alt": "Travaux de rénovation de l'église",
-      "resume": "La paroisse est heureuse d'annoncer le début des travaux de rénovation de l'église paroissiale. Votre soutien financier est précieux pour mener à bien ce projet.",
-      "contenu": []
+      "date": "2026-12-08",
+      "date_label": "8 décembre 2026",
+      "image": "assets/images/chantier-salle.jpg",
+      "image_alt": "Chantier de la salle d'œuvre de la paroisse",
+      "resume": "Les travaux de la salle d'œuvre avancent : les murs s'élèvent et le chantier mobilise ouvriers, bénévoles et donateurs. Un lieu qui servira à toute la communauté.",
+      "contenu": [
+        "La paroisse construit sa salle d'œuvre. Les travaux sont en cours : les murs montent, les matériaux arrivent au rythme des ressources disponibles, et les ouvriers travaillent sur place.",
+        "Cette salle n'est pas un bâtiment de plus : c'est un outil pour la vie paroissiale. Elle permettra d'accueillir les groupes de catéchèse, les réunions des mouvements, les répétitions de la chorale, les repas communautaires et les familles lors des grandes fêtes, sans dépendre du temps qu'il fait.",
+        "Le chantier avance grâce aux dons, aux matériaux offerts et au travail de nombreuses personnes. La paroisse remercie chaleureusement tous ceux qui participent, de près ou de loin, à cette construction.",
+        "Chacun peut soutenir le chantier : par un don en argent (MVola, virement bancaire ou, depuis l'étranger, carte ou PayPal), par un don de matériaux, ou par du temps lors des journées de travail collectif.",
+        "Pour connaître l'état exact des travaux, les besoins du moment ou organiser un don de matériaux, contactez le secrétariat de la paroisse."
+      ]
     },
     {
-      "id": "assemblee-paroissiale-annuelle-compte-rendu",
-      "titre": "Assemblée paroissiale annuelle — Compte-rendu",
+      "id": "preparer-noel-avent",
+      "titre": "Préparer Noël : vivre l'Avent à la paroisse",
+      "categorie": "liturgie",
+      "categorie_label": "Liturgie",
+      "date": "2026-12-01",
+      "date_label": "1 décembre 2026",
+      "image": "assets/images/avent-couronne.jpg",
+      "image_alt": "Couronne de l'Avent et crèche dans l'église",
+      "resume": "L'Avent a commencé : quatre semaines pour se préparer à Noël. La paroisse invite chacun à la prière, au partage et au sacrement de la réconciliation.",
+      "contenu": [
+        "Avec le premier dimanche de l'Avent, l'Église entre dans le temps de la préparation à Noël. Quatre semaines pour ralentir, prier et préparer son cœur, avant la fête de la naissance du Christ.",
+        "La couronne de l'Avent est installée dans l'église : chaque dimanche, un cierge de plus est allumé, signe de la lumière qui grandit jusqu'à Noël. Les familles sont invitées à vivre ce geste chez elles, simplement, autour d'un temps de prière.",
+        "L'Avent est aussi un temps de conversion. Le sacrement de la réconciliation est proposé à ceux qui le souhaitent : renseignez-vous auprès du secrétariat ou auprès d'un prêtre pour connaître les jours et heures de confession.",
+        "Noël est enfin une fête de partage. La paroisse invite chacun à penser aux familles les plus éprouvées du quartier, et à préparer avec générosité la collecte de Noël.",
+        "Les horaires des célébrations de Noël et du Nouvel An seront communiqués par le secrétariat et affichés sur la page Horaires du site."
+      ]
+    },
+    {
+      "id": "vers-les-100-ans-de-la-paroisse",
+      "titre": "Vers les 100 ans de la paroisse",
       "categorie": "vie",
       "categorie_label": "Vie paroissiale",
-      "date": "2025-05-05",
-      "date_label": "5 mai 2025",
-      "image": "https://placehold.co/800x500/2E2E2E/E8C97A?text=Vie+Paroissiale",
-      "image_alt": "Assemblée paroissiale annuelle",
-      "resume": "L'assemblée paroissiale annuelle s'est tenue avec une belle participation des fidèles. Bilan de l'année, projets pour 2025-2026 et élection du nouveau conseil pastoral.",
-      "contenu": []
+      "date": "2026-11-25",
+      "date_label": "25 novembre 2026",
+      "image": "assets/images/procession.jpg",
+      "image_alt": "Procession des fidèles de la paroisse",
+      "resume": "La paroisse prépare la fête de son centenaire. Un appel est lancé : photos, archives, récits et témoignages de ceux qui ont vécu son histoire.",
+      "contenu": [
+        "La paroisse prépare la célébration de son centenaire. Cent ans de vie chrétienne, de baptêmes, de mariages, de funérailles, de catéchèse et de services rendus au quartier : un anniversaire qui appartient à toute la communauté.",
+        "Pour préparer cette fête, la paroisse fait appel à la mémoire de chacun. Photos anciennes, images de fêtes, coupures de presse, registres, souvenirs de chorale, récits de familles : tous les documents et témoignages sont bienvenus. Ils permettront de reconstituer l'histoire de la paroisse et de la partager avec les plus jeunes.",
+        "Un comité de préparation est constitué pour coordonner le programme, les célébrations, les animations et l'accueil des invités. Les personnes qui souhaitent s'y joindre sont les bienvenues.",
+        "La date et le programme détaillé de la fête du centenaire seront annoncés dès qu'ils seront arrêtés, sur ce site et par le secrétariat.",
+        "Vous avez une photo, un document ou un souvenir à partager ? Contactez le secrétariat de la paroisse."
+      ]
+    },
+    {
+      "id": "jmj-2027-tamatave",
+      "titre": "JMJ 2027 à Tamatave : les jeunes de la paroisse se préparent",
+      "categorie": "jeunesse",
+      "categorie_label": "Jeunesse",
+      "date": "2026-11-18",
+      "date_label": "18 novembre 2026",
+      "image": "assets/images/jeunes-jmj.jpg",
+      "image_alt": "Jeunes de la paroisse réunis en préparation",
+      "resume": "Les jeunes de la paroisse se préparent aux Journées mondiales de la jeunesse de Tamatave : rencontres, formation et préparation du voyage.",
+      "contenu": [
+        "Les Journées mondiales de la jeunesse se préparent aussi à Ambatomena. Une équipe de jeunes de la paroisse participe à la préparation du rassemblement de Tamatave et invite tous les jeunes qui le souhaitent à les rejoindre.",
+        "Les rencontres de préparation sont l'occasion de relire le thème de ces journées, de prier ensemble, de mieux se connaître et de préparer concrètement le séjour : transport, hébergement, participation aux activités et vie de groupe.",
+        "Participer à une JMJ, c'est vivre quelques jours avec des jeunes venus de toute l'île, découvrir d'autres paroisses et revenir avec une expérience de foi et de fraternité à partager.",
+        "Les jeunes intéressés sont invités à se faire connaître auprès du responsable des jeunes de la paroisse pour les prochaines réunions, les modalités d'inscription et la préparation du déplacement."
+      ]
+    },
+    {
+      "id": "jmj-2027-coree-du-sud",
+      "titre": "JMJ 2027 en Corée du Sud : un appel pour les jeunes",
+      "categorie": "jeunesse",
+      "categorie_label": "Jeunesse",
+      "date": "2026-11-10",
+      "date_label": "10 novembre 2026",
+      "image": "assets/images/chorale.jpg",
+      "image_alt": "Groupe de jeunes de la paroisse rassemblé dans l'église",
+      "resume": "Les Journées mondiales de la jeunesse se tiendront en 2027 en Corée du Sud. La paroisse réfléchit à l'envoi d'une délégation et accompagne les jeunes dans ce projet.",
+      "contenu": [
+        "Les prochaines Journées mondiales de la jeunesse se dérouleront en 2027 en Corée du Sud, à Séoul. Pour les jeunes de la paroisse, c'est une occasion rare de vivre une rencontre mondiale avec le pape et des jeunes du monde entier.",
+        "Un tel voyage ne s'improvise pas. La paroisse accompagne les jeunes qui souhaitent se préparer : discernement personnel, constitution du dossier, démarches de passeport, recherche de soutiens et préparation spirituelle.",
+        "Les familles et les paroissiens peuvent soutenir ce projet, par la prière, par un accompagnement concret et par des dons qui aideront les jeunes à financer leur participation.",
+        "Les jeunes intéressés sont invités à rencontrer le responsable des jeunes de la paroisse pour en parler et connaître les étapes du projet."
+      ]
     }
   ]
 }

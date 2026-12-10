@@ -39,8 +39,6 @@
     var MOYENS = {
         local: [
             { id: 'mvola', label: 'MVola / Yas' },
-            { id: 'orange', label: 'Orange Money' },
-            { id: 'airtel', label: 'Airtel Money' },
             { id: 'virement_local', label: 'Virement bancaire (RIB)' }
         ],
         diaspora: [

@@ -27,14 +27,15 @@ window.SCB_PAIEMENT = {
     paroisse: {
         nom: 'Paroisse Saint Charles Borromée Ambatomena',
         ville: 'Fianarantsoa, Madagascar',
-        email: 'contact@saintcharlesambatomena.org',
+        adresse: 'Ambatomena, Fianarantsoa 301, Madagascar',
+        email: 'paroasystcharlesborromee@gmail.com',
 
         // Numéro WhatsApp du secrétariat, format international sans « + ».
-        // Exemple : '261341234567'. Laisser des X = canal non configuré.
-        whatsapp: '261XXXXXXXXX',
-        whatsappAffiche: '+261 XX XXX XX XX',
+        // Laisser des X = canal non configuré.
+        whatsapp: '261341060286',
+        whatsappAffiche: '+261 34 10 602 86',
 
-        telephone: '+261 XX XX XXX XX',
+        telephone: '+261 34 10 602 86',
 
         // Délai indicatif de vérification manuelle (affiché au donateur).
         delaiVerificationJours: 2
@@ -77,10 +78,10 @@ window.SCB_PAIEMENT = {
 
         virement: {
             actif: true,
-            titulaire: '',
-            banque: '',
-            iban: '',
-            bic: '',
+            titulaire: 'ECAR PAROISSE SAINT CHARLES (Ambozontany)',
+            banque: 'BANK OF AFRICA (BOA) — Fianarantsoa, Madagascar',
+            iban: 'MG46 0000 9020 0010 4334 1000 675',
+            bic: 'AFRIMGMG',
             // Frais / précisions affichés sous l'IBAN
             note: 'Merci d’indiquer « DON + votre nom » en référence du virement.'
         }
@@ -103,8 +104,8 @@ window.SCB_PAIEMENT = {
                 operateur: 'Telma',
                 couleur: '#E30613',
                 icone: 'fas fa-mobile-alt',
-                numero: '034 XX XXX XX',
-                titulaire: '',
+                numero: '034 10 602 86',
+                titulaire: 'Jean de la Croix',
                 ussd: '*111#',
                 instructions: [
                     'Composez *111# sur votre téléphone',
@@ -114,54 +115,21 @@ window.SCB_PAIEMENT = {
                     'Validez avec votre code secret',
                     'Notez la référence de la transaction reçue par SMS'
                 ]
-            },
-            {
-                id: 'orange',
-                nom: 'Orange Money',
-                operateur: 'Orange',
-                couleur: '#FF6600',
-                icone: 'fas fa-mobile-alt',
-                numero: '032 XX XXX XX',
-                titulaire: '',
-                ussd: '#144#',
-                instructions: [
-                    'Composez #144# sur votre téléphone',
-                    'Choisissez « Transfert d’argent »',
-                    'Entrez le numéro de la paroisse',
-                    'Entrez le montant de votre don',
-                    'Validez avec votre code secret',
-                    'Notez la référence de la transaction reçue par SMS'
-                ]
-            },
-            {
-                id: 'airtel',
-                nom: 'Airtel Money',
-                operateur: 'Airtel',
-                couleur: '#E30613',
-                icone: 'fas fa-mobile-alt',
-                numero: '033 XX XXX XX',
-                titulaire: '',
-                ussd: '*400#',
-                instructions: [
-                    'Composez *400# sur votre téléphone',
-                    'Choisissez « Envoyer de l’argent »',
-                    'Entrez le numéro de la paroisse',
-                    'Entrez le montant de votre don',
-                    'Validez la transaction',
-                    'Notez la référence de la transaction reçue par SMS'
-                ]
             }
         ],
 
         rib: {
             actif: true,
-            banque: '',
-            agence: '',
-            titulaire: 'Paroisse Saint Charles Borromée Ambatomena',
-            numeroCompte: '',
-            cleRib: '',
-            iban: '',
-            swift: '',
+            banque: 'BANK OF AFRICA (BOA) — Fianarantsoa',
+            agence: 'Code banque 00009 · Guichet 02000',
+            titulaire: 'ECAR PAROISSE SAINT CHARLES (Ambozontany)',
+            numeroCompte: '10433410006',
+            cleRib: '75',
+            // IBAN reconstitué à partir du RIB BOA (MG + 00009 02000
+            // 10433410006 75), clé de contrôle vérifiée (mod 97 = 1).
+            // À faire reconfirmer par la banque avant diffusion large.
+            iban: 'MG46 0000 9020 0010 4334 1000 675',
+            swift: 'AFRIMGMG',
             note: 'Merci d’indiquer « DON + votre nom » en libellé du virement.'
         }
     },

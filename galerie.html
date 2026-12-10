@@ -382,6 +382,31 @@
                 grid-template-columns: repeat(2, 1fr);
             }
         }
+
+        /* --- Note : photos d'illustration --- */
+        .note-illustration {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--espace-md);
+            background: var(--ivoire);
+            border: 1px dashed var(--or-doux);
+            border-radius: var(--radius-md);
+            padding: var(--espace-lg);
+            margin-bottom: var(--espace-xl);
+            font-size: var(--text-sm);
+            color: var(--gris-texte);
+            line-height: 1.7;
+        }
+
+        .note-illustration i {
+            color: var(--or-doux);
+            margin-top: 3px;
+            font-size: 1.1rem;
+        }
+
+        .note-illustration strong {
+            color: var(--rouge-profond);
+        }
     </style>
 </head>
 
@@ -457,7 +482,7 @@
     <section class="banniere-page" aria-label="Bannière Galerie">
         <img
             class="banniere-image"
-            src="https://placehold.co/1920x600/8B1E1E/FAF7F0?text=Galerie"
+            src="assets/images/procession.jpg"
             alt="Galerie de la paroisse"
             loading="eager"
         />
@@ -493,6 +518,17 @@
             >
                 Les moments de grâce de notre communauté
             </p>
+
+            <div class="note-illustration" role="note">
+                <i class="fas fa-camera" aria-hidden="true"></i>
+                <div>
+                    <strong>Photos d'illustration provisoires.</strong>
+                    <span>
+                        Ces images seront remplacées par les photos réelles de la
+                        paroisse. Pour proposer des photos, contactez le secrétariat.
+                    </span>
+                </div>
+            </div>
 
             <!-- Filtres -->
             <div
@@ -530,49 +566,28 @@
                 </button>
                 <button
                     class="galerie-filtre"
-                    data-categorie="actions"
-                    data-i18n="galerie.categorie.actions"
-                >
-                    Actions sociales
-                </button>
-                <button
-                    class="galerie-filtre"
                     data-categorie="fetes"
                     data-i18n="galerie.categorie.fetes"
                 >
                     Fêtes
-                </button>
-                <button
-                    class="galerie-filtre"
-                    data-categorie="pelerinages"
-                    data-i18n="galerie.categorie.pelerinages"
-                >
-                    Pèlerinages
-                </button>
-                <button
-                    class="galerie-filtre"
-                    data-categorie="archives"
-                    data-i18n="galerie.categorie.archives"
-                >
-                    Archives
                 </button>
             </div>
 
             <!-- Grille albums -->
             <div class="albums-grille" id="albums-grille">
 
-                <!-- Album 1 — Pâques 2025 -->
+                <!-- Album 1 — Messe dominicale -->
                 <article
-                    class="galerie-album fade-in delai-1"
+                    class="galerie-album fade-in delai-2"
                     data-categorie="messes"
                     data-album-id="1"
-                    data-album-titre="Messe de Pâques 2025"
+                    data-album-titre="Messe dominicale"
                 >
                     <div class="album-image-conteneur">
                         <img
                             class="album-image-principale"
-                            src="https://placehold.co/800x500/8B1E1E/FAF7F0?text=Pâques+2025"
-                            alt="Messe de Pâques 2025"
+                            src="assets/images/interieur-messe.jpg"
+                            alt="Messe dominicale"
                             loading="lazy"
                         />
                         <div class="album-overlay" aria-hidden="true">
@@ -583,26 +598,24 @@
                         </div>
                         <span class="album-badge-count">
                             <i class="fas fa-camera" aria-hidden="true"></i>
-                            8 photos
+                            3 photos
                         </span>
                         <span class="album-categorie-badge">Messes</span>
                     </div>
                     <div class="album-corps">
-                        <h3 class="album-titre">Messe de Pâques 2025</h3>
+                        <h3 class="album-titre">Messe dominicale</h3>
                         <div class="album-meta">
                             <span>
                                 <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                Avril 2025
+                                Dimanche
                             </span>
                             <span>
                                 <i class="fas fa-images" aria-hidden="true"></i>
-                                8 photos
+                                3 photos
                             </span>
                         </div>
                         <p class="album-description">
-                            La grande célébration de la Résurrection du Seigneur.
-                            Veillée pascale, baptêmes des catéchumènes
-                            et messe solennelle de Pâques.
+                            La messe du dimanche rassemble la communauté : lectures, homélie, prière universelle et communion.
                         </p>
                         <span class="album-lien" data-i18n="galerie.voir">
                             Voir l'album
@@ -611,68 +624,18 @@
                     </div>
                 </article>
 
-                <!-- Album 2 — Jeunesse -->
-                <article
-                    class="galerie-album fade-in delai-2"
-                    data-categorie="jeunesse"
-                    data-album-id="2"
-                    data-album-titre="Activités des jeunes — Mars 2025"
-                >
-                    <div class="album-image-conteneur">
-                        <img
-                            class="album-image-principale"
-                            src="https://placehold.co/800x500/D6A84F/FAF7F0?text=Jeunesse+2025"
-                            alt="Activités des jeunes Mars 2025"
-                            loading="lazy"
-                        />
-                        <div class="album-overlay" aria-hidden="true">
-                            <span class="album-overlay-texte">
-                                <i class="fas fa-images"></i>
-                                Voir l'album
-                            </span>
-                        </div>
-                        <span class="album-badge-count">
-                            <i class="fas fa-camera" aria-hidden="true"></i>
-                            12 photos
-                        </span>
-                        <span class="album-categorie-badge">Jeunesse</span>
-                    </div>
-                    <div class="album-corps">
-                        <h3 class="album-titre">Activités des jeunes — Mars 2025</h3>
-                        <div class="album-meta">
-                            <span>
-                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                Mars 2025
-                            </span>
-                            <span>
-                                <i class="fas fa-images" aria-hidden="true"></i>
-                                12 photos
-                            </span>
-                        </div>
-                        <p class="album-description">
-                            Weekend de retraite et activités de l'aumônerie
-                            des jeunes. Temps de prière, d'échanges
-                            et de fraternité.
-                        </p>
-                        <span class="album-lien" data-i18n="galerie.voir">
-                            Voir l'album
-                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                        </span>
-                    </div>
-                </article>
-
-                <!-- Album 3 — Pèlerinage -->
+                <!-- Album 2 — Chorale paroissiale -->
                 <article
                     class="galerie-album fade-in delai-3"
-                    data-categorie="pelerinages"
-                    data-album-id="3"
-                    data-album-titre="Pèlerinage diocésain 2025"
+                    data-categorie="messes"
+                    data-album-id="2"
+                    data-album-titre="Chorale paroissiale"
                 >
                     <div class="album-image-conteneur">
                         <img
                             class="album-image-principale"
-                            src="https://placehold.co/800x500/B32424/FAF7F0?text=Pèlerinage+2025"
-                            alt="Pèlerinage diocésain 2025"
+                            src="assets/images/chorale.jpg"
+                            alt="Chorale paroissiale"
                             loading="lazy"
                         />
                         <div class="album-overlay" aria-hidden="true">
@@ -683,26 +646,24 @@
                         </div>
                         <span class="album-badge-count">
                             <i class="fas fa-camera" aria-hidden="true"></i>
-                            15 photos
+                            3 photos
                         </span>
-                        <span class="album-categorie-badge">Pèlerinages</span>
+                        <span class="album-categorie-badge">Messes</span>
                     </div>
                     <div class="album-corps">
-                        <h3 class="album-titre">Pèlerinage diocésain 2025</h3>
+                        <h3 class="album-titre">Chorale paroissiale</h3>
                         <div class="album-meta">
                             <span>
                                 <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                Février 2025
+                                Toute l’année
                             </span>
                             <span>
                                 <i class="fas fa-images" aria-hidden="true"></i>
-                                15 photos
+                                3 photos
                             </span>
                         </div>
                         <p class="album-description">
-                            Participation au grand pèlerinage annuel
-                            du Diocèse de Fianarantsoa. Une marche de foi
-                            en communion avec tous les fidèles du diocèse.
+                            Les chorales de la paroisse accompagnent les célébrations et préparent les grandes fêtes.
                         </p>
                         <span class="album-lien" data-i18n="galerie.voir">
                             Voir l'album
@@ -711,18 +672,18 @@
                     </div>
                 </article>
 
-                <!-- Album 4 — Sacrements -->
+                <!-- Album 3 — Baptêmes et catéchèse -->
                 <article
                     class="galerie-album fade-in delai-1"
                     data-categorie="sacrements"
-                    data-album-id="4"
-                    data-album-titre="Baptêmes et Confirmations 2024"
+                    data-album-id="3"
+                    data-album-titre="Baptêmes et catéchèse"
                 >
                     <div class="album-image-conteneur">
                         <img
                             class="album-image-principale"
-                            src="https://placehold.co/800x500/2E2E2E/FAF7F0?text=Sacrements+2024"
-                            alt="Baptêmes et Confirmations 2024"
+                            src="assets/images/bapteme.jpg"
+                            alt="Baptêmes et catéchèse"
                             loading="lazy"
                         />
                         <div class="album-overlay" aria-hidden="true">
@@ -733,26 +694,24 @@
                         </div>
                         <span class="album-badge-count">
                             <i class="fas fa-camera" aria-hidden="true"></i>
-                            10 photos
+                            3 photos
                         </span>
                         <span class="album-categorie-badge">Sacrements</span>
                     </div>
                     <div class="album-corps">
-                        <h3 class="album-titre">Baptêmes et Confirmations 2024</h3>
+                        <h3 class="album-titre">Baptêmes et catéchèse</h3>
                         <div class="album-meta">
                             <span>
                                 <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                Décembre 2024
+                                Toute l’année
                             </span>
                             <span>
                                 <i class="fas fa-images" aria-hidden="true"></i>
-                                10 photos
+                                3 photos
                             </span>
                         </div>
                         <p class="album-description">
-                            Célébration des sacrements de l'initiation
-                            chrétienne pour les enfants et adultes
-                            de la paroisse en fin d'année 2024.
+                            Baptêmes des enfants et des adultes, et vie des groupes de catéchèse de la paroisse.
                         </p>
                         <span class="album-lien" data-i18n="galerie.voir">
                             Voir l'album
@@ -761,18 +720,18 @@
                     </div>
                 </article>
 
-                <!-- Album 5 — Actions sociales -->
+                <!-- Album 4 — Mariages -->
                 <article
                     class="galerie-album fade-in delai-2"
-                    data-categorie="actions"
-                    data-album-id="5"
-                    data-album-titre="Actions caritatives 2024"
+                    data-categorie="sacrements"
+                    data-album-id="4"
+                    data-album-titre="Mariages"
                 >
                     <div class="album-image-conteneur">
                         <img
                             class="album-image-principale"
-                            src="https://placehold.co/800x500/8B1E1E/E8C97A?text=Charité+2024"
-                            alt="Actions caritatives 2024"
+                            src="assets/images/mariage.jpg"
+                            alt="Mariages"
                             loading="lazy"
                         />
                         <div class="album-overlay" aria-hidden="true">
@@ -783,26 +742,24 @@
                         </div>
                         <span class="album-badge-count">
                             <i class="fas fa-camera" aria-hidden="true"></i>
-                            9 photos
+                            3 photos
                         </span>
-                        <span class="album-categorie-badge">Actions sociales</span>
+                        <span class="album-categorie-badge">Sacrements</span>
                     </div>
                     <div class="album-corps">
-                        <h3 class="album-titre">Actions caritatives 2024</h3>
+                        <h3 class="album-titre">Mariages</h3>
                         <div class="album-meta">
                             <span>
                                 <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                Novembre 2024
+                                Toute l’année
                             </span>
                             <span>
                                 <i class="fas fa-images" aria-hidden="true"></i>
-                                9 photos
+                                3 photos
                             </span>
                         </div>
                         <p class="album-description">
-                            Distribution de vivres et de vêtements
-                            aux familles dans le besoin du quartier
-                            d'Ambatomena et des environs.
+                            Célébrations de mariage à la paroisse, préparées avec les couples et leurs familles.
                         </p>
                         <span class="album-lien" data-i18n="galerie.voir">
                             Voir l'album
@@ -811,18 +768,18 @@
                     </div>
                 </article>
 
-                <!-- Album 6 — Fête paroissiale -->
+                <!-- Album 5 — Jeunes et JMJ -->
                 <article
                     class="galerie-album fade-in delai-3"
-                    data-categorie="fetes"
-                    data-album-id="6"
-                    data-album-titre="Fête de l'Assomption 2024"
+                    data-categorie="jeunesse"
+                    data-album-id="5"
+                    data-album-titre="Jeunes et JMJ"
                 >
                     <div class="album-image-conteneur">
                         <img
                             class="album-image-principale"
-                            src="https://placehold.co/800x500/D6A84F/8B1E1E?text=Assomption+2024"
-                            alt="Fête de l'Assomption 2024"
+                            src="assets/images/jeunes-jmj.jpg"
+                            alt="Jeunes et JMJ"
                             loading="lazy"
                         />
                         <div class="album-overlay" aria-hidden="true">
@@ -833,26 +790,72 @@
                         </div>
                         <span class="album-badge-count">
                             <i class="fas fa-camera" aria-hidden="true"></i>
-                            20 photos
+                            3 photos
+                        </span>
+                        <span class="album-categorie-badge">Jeunesse</span>
+                    </div>
+                    <div class="album-corps">
+                        <h3 class="album-titre">Jeunes et JMJ</h3>
+                        <div class="album-meta">
+                            <span>
+                                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                2026
+                            </span>
+                            <span>
+                                <i class="fas fa-images" aria-hidden="true"></i>
+                                3 photos
+                            </span>
+                        </div>
+                        <p class="album-description">
+                            Rencontres des jeunes de la paroisse et préparation des Journées mondiales de la jeunesse.
+                        </p>
+                        <span class="album-lien" data-i18n="galerie.voir">
+                            Voir l'album
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </article>
+
+                <!-- Album 6 — Processions et fêtes -->
+                <article
+                    class="galerie-album fade-in delai-1"
+                    data-categorie="fetes"
+                    data-album-id="6"
+                    data-album-titre="Processions et fêtes"
+                >
+                    <div class="album-image-conteneur">
+                        <img
+                            class="album-image-principale"
+                            src="assets/images/procession.jpg"
+                            alt="Processions et fêtes"
+                            loading="lazy"
+                        />
+                        <div class="album-overlay" aria-hidden="true">
+                            <span class="album-overlay-texte">
+                                <i class="fas fa-images"></i>
+                                Voir l'album
+                            </span>
+                        </div>
+                        <span class="album-badge-count">
+                            <i class="fas fa-camera" aria-hidden="true"></i>
+                            3 photos
                         </span>
                         <span class="album-categorie-badge">Fêtes</span>
                     </div>
                     <div class="album-corps">
-                        <h3 class="album-titre">Fête de l'Assomption 2024</h3>
+                        <h3 class="album-titre">Processions et fêtes</h3>
                         <div class="album-meta">
                             <span>
                                 <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                                Août 2024
+                                2026
                             </span>
                             <span>
                                 <i class="fas fa-images" aria-hidden="true"></i>
-                                20 photos
+                                3 photos
                             </span>
                         </div>
                         <p class="album-description">
-                            Grande fête paroissiale du 15 août.
-                            Messe solennelle, procession mariale,
-                            animations culturelles et repas communautaire.
+                            Processions mariales et grandes fêtes de l’année paroissiale, au rythme de la communauté.
                         </p>
                         <span class="album-lien" data-i18n="galerie.voir">
                             Voir l'album
@@ -934,7 +937,7 @@
                         <span data-i18n="nav.contact">Nous contacter</span>
                     </a>
                     <a
-                        href="https://wa.me/261XXXXXXXXX"
+                        href="https://wa.me/261341060286"
                         class="btn btn-whatsapp"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -994,7 +997,7 @@
                 <div class="footer-reseaux" style="margin-top:1.5rem;">
                     <a href="#" class="footer-reseau-btn" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
                     <a href="#" class="footer-reseau-btn" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
-                    <a href="https://wa.me/261XXXXXXXXX" class="footer-reseau-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/261341060286" class="footer-reseau-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                 </div>
             </div>
 
@@ -1035,15 +1038,15 @@
                 <div class="footer-info">
                     <div class="footer-info-ligne">
                         <i class="fas fa-phone" aria-hidden="true"></i>
-                        <a href="tel:+261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;">+261 XX XX XXX XX</a>
+                        <a href="tel:+261341060286" style="color:rgba(255,255,255,0.75);text-decoration:none;">+261 34 10 602 86</a>
                     </div>
                     <div class="footer-info-ligne">
                         <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                        <a href="https://wa.me/261XXXXXXXXX" style="color:rgba(255,255,255,0.75);text-decoration:none;" target="_blank" rel="noopener noreferrer">+261 XX XX XXX XX</a>
+                        <a href="https://wa.me/261341060286" style="color:rgba(255,255,255,0.75);text-decoration:none;" target="_blank" rel="noopener noreferrer">+261 34 10 602 86</a>
                     </div>
                     <div class="footer-info-ligne">
                         <i class="fas fa-envelope" aria-hidden="true"></i>
-                        <a href="mailto:contact@saintcharlesambatomena.org" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.8rem;">contact@saintcharlesambatomena.org</a>
+                        <a href="mailto:paroasystcharlesborromee@gmail.com" style="color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.8rem;">paroasystcharlesborromee@gmail.com</a>
                     </div>
                 </div>
             </div>

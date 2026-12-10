@@ -3,68 +3,54 @@
    GALERIE PAGE — Données albums et modal
    ============================================ */
 
+/* Photos d'illustration provisoires — à remplacer par les photos de la paroisse. */
 const DonneesAlbums = {
     1: {
-        titre: 'Messe de Pâques 2025',
+        titre: 'Messe dominicale',
         images: [
-            { src: 'https://placehold.co/800x600/8B1E1E/FAF7F0?text=Pâques+1', alt: 'Veillée pascale', legende: 'Veillée pascale' },
-            { src: 'https://placehold.co/800x600/9A2020/FAF7F0?text=Pâques+2', alt: 'Baptême catéchumènes', legende: 'Baptême des catéchumènes' },
-            { src: 'https://placehold.co/800x600/B32424/FAF7F0?text=Pâques+3', alt: 'Messe solennelle', legende: 'Messe solennelle de Pâques' },
-            { src: 'https://placehold.co/800x600/8B1E1E/E8C97A?text=Pâques+4', alt: 'Procession', legende: 'Procession pascale' },
-            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Pâques+5', alt: 'Communion', legende: 'Première communion' },
-            { src: 'https://placehold.co/800x600/2E2E2E/FAF7F0?text=Pâques+6', alt: 'Assemblée', legende: 'L\'assemblée des fidèles' },
-            { src: 'https://placehold.co/800x600/8B1E1E/FAF7F0?text=Pâques+7', alt: 'Enfants de chœur', legende: 'Les enfants de chœur' },
-            { src: 'https://placehold.co/800x600/B32424/E8C97A?text=Pâques+8', alt: 'Chorale', legende: 'La chorale paroissiale' }
+            { src: 'assets/images/interieur-messe.jpg', alt: 'Nef de l\'église pendant la messe', legende: 'Assemblée dominicale' },
+            { src: 'assets/images/chorale.jpg', alt: 'Chorale animant la célébration', legende: 'Chorale paroissiale' },
+            { src: 'assets/images/eglise-exterieur.jpg', alt: 'Église de la paroisse', legende: 'Parvis de l’église' }
         ]
     },
     2: {
-        titre: 'Activités des jeunes — Mars 2025',
+        titre: 'Chorale paroissiale',
         images: [
-            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Jeunes+1', alt: 'Retraite jeunes', legende: 'Retraite spirituelle' },
-            { src: 'https://placehold.co/800x600/E8C97A/2E2E2E?text=Jeunes+2', alt: 'Prière jeunes', legende: 'Temps de prière' },
-            { src: 'https://placehold.co/800x600/D6A84F/8B1E1E?text=Jeunes+3', alt: 'Partage', legende: 'Partage en groupe' },
-            { src: 'https://placehold.co/800x600/FAF7F0/8B1E1E?text=Jeunes+4', alt: 'Messe jeunes', legende: 'Messe des jeunes' },
-            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Jeunes+5', alt: 'Activité', legende: 'Activité créative' },
-            { src: 'https://placehold.co/800x600/8B1E1E/E8C97A?text=Jeunes+6', alt: 'Équipe', legende: 'L\'équipe d\'animation' }
+            { src: 'assets/images/chorale.jpg', alt: 'Chorale pendant la messe', legende: 'Répétition et service liturgique' },
+            { src: 'assets/images/interieur-messe.jpg', alt: 'Chœur de l\'église', legende: 'Devant l’autel' },
+            { src: 'assets/images/procession.jpg', alt: 'Chorale en procession', legende: 'Procession chantée' }
         ]
     },
     3: {
-        titre: 'Pèlerinage diocésain 2025',
+        titre: 'Baptêmes et catéchèse',
         images: [
-            { src: 'https://placehold.co/800x600/B32424/FAF7F0?text=Pèle+1', alt: 'Départ pèlerinage', legende: 'Départ du pèlerinage' },
-            { src: 'https://placehold.co/800x600/8B1E1E/FAF7F0?text=Pèle+2', alt: 'Marche', legende: 'La marche des pèlerins' },
-            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Pèle+3', alt: 'Célébration', legende: 'Célébration eucharistique' },
-            { src: 'https://placehold.co/800x600/2E2E2E/FAF7F0?text=Pèle+4', alt: 'Groupe paroisse', legende: 'Groupe de la paroisse' },
-            { src: 'https://placehold.co/800x600/B32424/E8C97A?text=Pèle+5', alt: 'Prière collective', legende: 'Prière collective' }
+            { src: 'assets/images/bapteme.jpg', alt: 'Baptême dans l’église', legende: 'Célébration du baptême' },
+            { src: 'assets/images/catechese-enfants.jpg', alt: 'Séance de catéchèse', legende: 'Catéchèse des enfants' },
+            { src: 'assets/images/interieur-messe.jpg', alt: 'Assemblée autour des fonts baptismaux', legende: 'Communauté rassemblée' }
         ]
     },
     4: {
-        titre: 'Baptêmes et Confirmations 2024',
+        titre: 'Mariages',
         images: [
-            { src: 'https://placehold.co/800x600/2E2E2E/FAF7F0?text=Sacr+1', alt: 'Baptême', legende: 'Cérémonie du baptême' },
-            { src: 'https://placehold.co/800x600/8B1E1E/FAF7F0?text=Sacr+2', alt: 'Confirmation', legende: 'Sacrement de la confirmation' },
-            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Sacr+3', alt: 'Famille', legende: 'Les familles' },
-            { src: 'https://placehold.co/800x600/B32424/FAF7F0?text=Sacr+4', alt: 'Imposition des mains', legende: 'Imposition des mains' }
+            { src: 'assets/images/mariage.jpg', alt: 'Échange des alliances', legende: 'Célébration de mariage' },
+            { src: 'assets/images/chorale.jpg', alt: 'Chorale lors d’un mariage', legende: 'Animation de la célébration' },
+            { src: 'assets/images/interieur-messe.jpg', alt: 'Église décorée pour un mariage', legende: 'Église ornée' }
         ]
     },
     5: {
-        titre: 'Actions caritatives 2024',
+        titre: 'Jeunes et JMJ',
         images: [
-            { src: 'https://placehold.co/800x600/8B1E1E/E8C97A?text=Cari+1', alt: 'Distribution', legende: 'Distribution de vivres' },
-            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Cari+2', alt: 'Bénévoles', legende: 'Les bénévoles de la paroisse' },
-            { src: 'https://placehold.co/800x600/B32424/FAF7F0?text=Cari+3', alt: 'Familles', legende: 'Familles bénéficiaires' },
-            { src: 'https://placehold.co/800x600/2E2E2E/E8C97A?text=Cari+4', alt: 'Préparation', legende: 'Préparation des colis' }
+            { src: 'assets/images/jeunes-jmj.jpg', alt: 'Jeunes réunis en préparation', legende: 'Rencontre des jeunes' },
+            { src: 'assets/images/chorale.jpg', alt: 'Temps de prière des jeunes', legende: 'Prière en groupe' },
+            { src: 'assets/images/procession.jpg', alt: 'Jeunes en marche', legende: 'Marche et pèlerinage' }
         ]
     },
     6: {
-        titre: 'Fête de l\'Assomption 2024',
+        titre: 'Processions et fêtes',
         images: [
-            { src: 'https://placehold.co/800x600/D6A84F/8B1E1E?text=Fête+1', alt: 'Procession', legende: 'Grande procession mariale' },
-            { src: 'https://placehold.co/800x600/8B1E1E/E8C97A?text=Fête+2', alt: 'Messe solennelle', legende: 'Messe solennelle du 15 août' },
-            { src: 'https://placehold.co/800x600/D6A84F/FAF7F0?text=Fête+3', alt: 'Décoration', legende: 'Décoration de l\'église' },
-            { src: 'https://placehold.co/800x600/B32424/E8C97A?text=Fête+4', alt: 'Animation', legende: 'Animations culturelles' },
-            { src: 'https://placehold.co/800x600/2E2E2E/FAF7F0?text=Fête+5', alt: 'Repas', legende: 'Repas communautaire' },
-            { src: 'https://placehold.co/800x600/8B1E1E/FAF7F0?text=Fête+6', alt: 'Groupe', legende: 'Photo de groupe' }
+            { src: 'assets/images/procession.jpg', alt: 'Procession mariale', legende: 'Procession de la Vierge' },
+            { src: 'assets/images/chorale.jpg', alt: 'Chants pendant la procession', legende: 'Chants et prières' },
+            { src: 'assets/images/eglise-exterieur.jpg', alt: 'Rassemblement devant l’église', legende: 'Devant l’église' }
         ]
     }
 };

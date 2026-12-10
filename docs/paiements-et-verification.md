@@ -13,7 +13,7 @@ Deux parcours distincts, adaptés aux profils de donateurs :
 | Profil | Devises | Moyens de paiement | Confirmation |
 |---|---|---|---|
 | Diaspora (étranger) | EUR, USD | Carte bancaire via **lien de paiement** hébergé (Stripe, PayPal), PayPal, virement international | Vérification manuelle de la transaction côté prestataire |
-| Madagascar | MGA (Ariary) | **MVola / Yas**, **Orange Money**, **Airtel Money**, **virement bancaire (RIB)** | Vérification manuelle sur le relevé opérateur / banque |
+| Madagascar | MGA (Ariary) | **MVola / Yas**, **virement bancaire** (RIB BOA) | Vérification manuelle sur le relevé opérateur / banque |
 
 **Règle absolue : aucune page du site ne confirme un paiement.** Le
 navigateur ne connaît que la *déclaration* faite par le donateur. Le statut
